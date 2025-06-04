@@ -1,0 +1,34 @@
+import math
+
+
+# Dimensões da janela de simulação
+WIDTH = 1000
+HEIGHT = 600
+CONTROL_WIDTH = 200
+
+
+# Dimensões do robô e reboque
+ROBOT_LENGTH = 40
+ROBOT_WIDTH = 40
+TRAILER_LENGTH = 40
+TRAILER_WIDTH = 40
+HITCH_ARM_LENGTH = 10
+
+
+# Parâmetros de movimento
+SPEED = 2.0
+ANGULAR_SPEED = 0.05
+
+
+# Parâmetros do Q-Learning
+GRID_WIDTH = 10
+GRID_HEIGHT = 10
+CELL_WIDTH = (WIDTH - CONTROL_WIDTH) / GRID_WIDTH
+CELL_HEIGHT = HEIGHT / GRID_HEIGHT
+NUM_ANGLES = 4
+ACTIONS = ['move_forward', 'turn_left', 'turn_right']
+LEARNING_RATE = 0.1
+DISCOUNT_FACTOR = 0.9
+INITIAL_EPSILON = 0.5
+MIN_EPSILON = 0.05
+EPSILON_DECAY = 1000

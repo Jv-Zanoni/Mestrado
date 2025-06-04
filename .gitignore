@@ -1,0 +1,19 @@
+
+
+# Ignorar pastas de build, instalação e logs do colcon
+build/
+install/
+log/
+
+# Ignorar demo e exemplos
+src/demos/
+src/examples
+
+# Ignorar arquivos Python compilados
+*.pyc
+__pycache__/
+
+
+# Ignorar arquivos temporários do sistema
+*.swp
+.DS_Store
