@@ -26,13 +26,14 @@ class RobotSim(Node):
         self.num_obstaculos = 3
         self.input_text = str(self.num_obstaculos)
         self.input_active = False
-        self.input_box = pygame.Rect(WIDTH - CONTROL_WIDTH + 20, 350, 160, 40)  # Ajustado para y=350
+        self.input_box = pygame.Rect(WIDTH - CONTROL_WIDTH + 20, 420, 160, 40)  # Ajustado para y=460
         self.total_trainings = 10
         self.input_trainings_text = str(self.total_trainings)
         self.input_trainings_active = False
-        self.input_trainings_box = pygame.Rect(WIDTH - CONTROL_WIDTH + 20, 420, 160, 40)  # Ajustado para y=420
+        self.input_trainings_box = pygame.Rect(WIDTH - CONTROL_WIDTH + 20, 490, 160, 40)  # Ajustado para y=500
         self.obstacles = []
         self.state = "waiting_start"
+        self.planning_mode = "q_learning"  # Modo padrão: Q-Learning
         self.timer = self.create_timer(0.03, self.update)
 
 
@@ -79,8 +80,7 @@ class RobotSim(Node):
     def gerar_obstaculos(self):
         """Gera obstáculos aleatórios."""
         self.obstacles = []
-        num_obs = 3 if self.training else self.num_obstaculos
-        for _ in range(num_obs):
+        for _ in range(self.num_obstaculos):
             w, h = random.randint(50, 120), random.randint(50, 120)
             x = random.randint(0, WIDTH - CONTROL_WIDTH - w)
             y = random.randint(0, HEIGHT - h)
@@ -106,7 +106,10 @@ class RobotSim(Node):
         """Inicia o processo de treinamento com o número de trajetórias definido."""
         self.training = True
         self.train_count = 0
-        self.num_obstaculos = 3
+        try:
+            self.num_obstaculos = max(0, int(self.input_text))
+        except ValueError:
+            self.num_obstaculos = 0
         self.input_text = str(self.num_obstaculos)
         try:
             self.total_trainings = max(1, int(self.input_trainings_text))
@@ -164,7 +167,7 @@ class RobotSim(Node):
         trailer_rect = pygame.Rect(0, 0, 0, 0)
 
 
-        # Move o robô e o trailer
+        # Move o robô e o trailer com base no modo de planejamento
         move_robot_and_trailer(self, robot_rect, trailer_rect, self.obstacles)
 
 

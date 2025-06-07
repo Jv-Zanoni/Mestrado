@@ -4,12 +4,16 @@ import pygame
 from .constants import WIDTH, CONTROL_WIDTH, HITCH_ARM_LENGTH, ROBOT_WIDTH, TRAILER_WIDTH
 
 
+
+
 def handle_events(node):
     """Lida com eventos do usuário (cliques, teclado)."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             rclpy.shutdown()
             pygame.quit()
+
+
 
 
         elif event.type == pygame.MOUSEBUTTONDOWN:
@@ -27,8 +31,14 @@ def handle_events(node):
                 node.input_trainings_active = False
 
 
+
+
             if mx >= WIDTH - CONTROL_WIDTH:
-                if 50 <= my <= 90:  # Botão "Iniciar"
+                if 20 <= my <= 60:  # Botão "Q-Learning"
+                    node.planning_mode = "q_learning"
+                elif 70 <= my <= 110:  # Botão "Straight Line"
+                    node.planning_mode = "straight_line"
+                elif 120 <= my <= 160:  # Botão "Iniciar"
                     try:
                         node.num_obstaculos = max(0, int(node.input_text))
                     except ValueError:
@@ -38,19 +48,21 @@ def handle_events(node):
                         node.gerar_obstaculos()
                     node.train_count = 0
                     node.state = "waiting_origin"
-                elif 105 <= my <= 145:  # Botão "Parar"
+                elif 170 <= my <= 210:  # Botão "Parar"
                     node.reset()
                     node.state = "waiting_start"
-                elif 160 <= my <= 200:  # Botão "Limpar Trajetória"
+                elif 220 <= my <= 260:  # Botão "Limpar Trajetória"
                     node.path.clear()
                     node.trailer_path.clear()
                     node.hitch_path.clear()
-                elif 215 <= my <= 255:  # Botão "Treinar"
+                elif 270 <= my <= 310:  # Botão "Treinar"
                     if not hasattr(node, 'training') or not node.training:
                         node.start_training()
-                elif 270 <= my <= 310 and node.training:  # Botão "Pular Treino"
+                elif 320 <= my <= 360 and node.training:  # Botão "Pular Treino"
                     node.skip_current_training()
                 return
+
+
 
 
             if node.state == "waiting_origin":
@@ -69,6 +81,8 @@ def handle_events(node):
             elif node.state == "moving":
                 node.goal_x, node.goal_y = mx, my
                 node.episode += 1
+
+
 
 
         elif event.type == pygame.KEYDOWN:
