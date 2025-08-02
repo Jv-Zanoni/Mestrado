@@ -1,0 +1,81 @@
+% ----------------------------------------------------------
+\chapter{Metodologia de Pesquisa}\label{cap:metodologiaPesquisa}
+% ----------------------------------------------------------
+
+%vou fazer isso com isso e aquilo
+%forma que vai fazer as coisas para atingir os resultados
+%Metodologia, materiais e métodos
+%Método só depois que o objetivo estiver concluído
+%Metodologia vai ser uma das últimas
+%Sequencia de passos para demonstrar que o objetivo proposto foi/vai ser atingido
+%Intuitivo de como vai resolver o problema
+
+%Para validar e demonstrar a aplicação de técnicas de aprendizado por reforço no planejamento de trajetórias adaptativas para robôs autônomos móveis articulados com reboque (AWMRT) em ambientes dinâmicos, a metodologia adotada é composta por uma sequência estruturada de etapas. Cada uma possui entradas bem definidas (como parâmetros, modelos, ambientes) e resultados esperados, que alimentam a etapa seguinte.
+
+Para validar e demonstrar a aplicação de técnicas de aprendizado por reforço no planejamento de trajetórias adaptativas para robôs autônomos móveis articulados com reboque (AWMRT) em ambientes dinâmicos, a metodologia adotada segue uma sequência de etapas que visam a implementação e avaliação do sistema proposto.
+
+%%Inicialmente, %considerando a viabilidade de implementar as técnicas aqui abordadas em microcontroladores para aplicações futuras, 
+%%realiza-se uma descrição do robô, %definição do ponto de vista de sistemas embarcados para descrever o robô. 
+%%esta etapa inclui a especificação e os requisitos do projeto, sendo fundamental para documentar as características que o sistema deve apresentar, isto é, os requisitos funcionais, não funcionais e como se comportar em termos de desempenho e confiabilidade. Na sequência, a modelagem é a próxima etapa no desenvolvimento, pois permite a representação formal e abstrata dos diversos componentes e comportamentos que compõem o sistema. Posteriormente, deve-se definir a arquitetura de software %e hardware,
+%%para permitir o desenvolvimento das interfaces e a programação do sistema. %microcontrolador 
+%%Sendo assim, adentra-se na próxima grande etapa do projeto, onde se deve aplicar o planejamento de trajetórias do robô. 
+
+%Inicialmente, realiza-se uma descrição do robô, esta etapa inclui a especificação e os requisitos do projeto, sendo fundamental para documentar as características que o sistema deve apresentar, isto é, os requisitos funcionais, não funcionais e como se comportar em termos de desempenho e confiabilidade. Na sequência, a modelagem é a próxima etapa no desenvolvimento, pois permite a representação formal e abstrata dos diversos componentes e comportamentos que compõem o sistema. Posteriormente, deve-se definir a arquitetura de software para permitir o desenvolvimento das interfaces e a programação do sistema. Sendo assim, adentra-se na próxima grande etapa do projeto, onde se deve aplicar o planejamento de trajetórias do robô.
+
+%%%%% ERA AQUI
+%%%%%Inicialmente, realiza-se uma descrição do robô, esta etapa inclui a especificação e os requisitos do projeto, sendo fundamental para documentar as características que o sistema deve apresentar, isto é, os requisitos funcionais, não funcionais e como se comportar em termos de desempenho e confiabilidade. Na sequência, a modelagem é a próxima etapa no desenvolvimento, pois com a definição dos requisitos é possível realizar a representação formal e abstrata dos diversos componentes e comportamentos que compõem o sistema. Posteriormente, deve-se definir a arquitetura de software para permitir o desenvolvimento das interfaces e a programação do sistema. Sendo assim, adentra-se na próxima grande etapa do projeto, onde se deve aplicar o planejamento de trajetórias do robô.
+
+A primeira etapa consiste na definição do sistema embarcado, cuja entrada é o escopo do projeto e as necessidades do robô. Nessa fase, especifica-se os requisitos funcionais e não funcionais do sistema, incluindo critérios de desempenho, confiabilidade e restrições cinemáticas. Como saída, tem-se um conjunto de requisitos que orientam a etapa subsequente.
+
+Com os requisitos definidos, realiza-se a modelagem do sistema. Essa etapa se incia com os requisitos previamente estabelecidos e tem como objetivo representar os principais componentes, relações e comportamentos do robô e do ambiente. Espera-se ao final um modelo que formaliza as interações do sistema, servindo como base para o desenvolvimento da arquitetura de software.
+
+Na sequência, desenvolve-se a arquitetura de software. Essa etapa tem como ponto de partida os modelos e especificações funcionais, e visa a definir as interfaces, os módulos de software e a estrutura geral do sistema, de modo a suportar a integração com o planejamento de trajetória e em especial o aprendizado por reforço.
+
+%inicia-se
+%espera-se ao final
+%Inicialmente, considerando a viabilidade de implementar as técnicas aqui abordadas em microcontroladores para aplicações futuras, realiza-se uma definição detalhada do ponto de vista de sistemas embarcados para descrever o robô. Esta etapa, inclui a especificação e os requisitos do projeto, sendo fundamental para documentar de forma clara e organizada as características que o sistema deve apresentar, isto é, os requisitos funcionais, não funcionais e como se comportar em termos de desempenho, confiabilidade e consumo de energia. Na sequência, a modelagem é a próxima etapa no desenvolvimento, pois permite a representação formal e abstrata dos diversos componentes e comportamentos que compõem o sistema. Posteriormente, deve-se definir a arquitetura de software e hardware, para permitir o desenvolvimento das interfaces e a programação do microcontrolador. Sendo assim, adentra-se na próxima grande etapa do projeto, onde se deve aplicar o planejamento de trajetórias do robô.   
+
+%%%%% ERA AQUI
+%%%%%No contexto de aprendizado por reforço, é necessário estabelecer os parâmetros que orientam a aprendizagem do robô, incluindo as definições dos estados do agente, as suas ações e recompensas. Cada ação do robô deve ser pensada para otimizar a trajetória de modo a evitar colisões e respeitar as restrições cinemáticas do sistema articulado. Nessa etapa, avalia-se a utilização de algoritmos com métodos baseados em valor como Q-learning, SARSA, Deep Q-Network, ou métodos baseados em política como Otimização de Política Proximal\sigla{PPO}{Otimização de Política Proximal} (PPO) e Gradiente de Política Determinística Profunda\sigla{DDPG}{Gradiente de Política Determinística Profunda}(DDPG), entre outros. Após definir o modelo, método, política e/ou função valor utilizadas no aprendizado por reforço, o mesmo é aplicado em software de simulação, onde o robô pode explorar diferentes trajetórias e ajustar suas decisões em tempo real. 
+
+Com a arquitetura estabelecida, passa-se ao planejamento de trajetória do robô, etapa em que se aplica o aprendizado por reforço ao problema de movimentação do AWMRT. A partir do modelo do robô, das restrições de movimento, do mapeamento do ambiente e dos pontos inicial e final, obtém-se a estratégia de planejamento, capaz de gerar trajetórias com base na interação com o ambiente.
+
+No contexto de aprendizado por reforço, é necessário estabelecer os parâmetros que orientam a aprendizagem do robô, incluindo as definições dos estados do agente, as suas ações e recompensas. Cada ação do robô deve ser pensada para otimizar a trajetória de modo a evitar colisões e respeitar as restrições cinemáticas do sistema articulado. Nessa etapa, avalia-se a utilização de algoritmos com métodos baseados em valor como Q-\textit{learning}, SARSA, \textit{Deep Q-Network}, ou métodos baseados em política como Otimização de Política Proximal\sigla{PPO}{Otimização de Política Proximal} (PPO) e Gradiente de Política Determinística Profunda\sigla{DDPG}{Gradiente de Política Determinística Profunda}(DDPG), entre outros. Após definir o modelo, método, política e/ou função valor utilizadas no aprendizado por reforço, aplica-se em software de simulação, onde o robô pode explorar diferentes trajetórias e ajustar suas decisões em tempo real. 
+
+%Esse agente é então integrado à etapa de simulação em software, onde se utiliza o ambiente ROS2 para criar cenários com obstáculos estáticos e dinâmicos. Como entrada, utiliza-se o agente treinado, os mapas do ambiente e os parâmetros do simulador. A saída são os dados gerados pelas simulações: trajetórias percorridas, interações com o ambiente e comportamentos aprendidos.
+
+Dessa forma, a próxima etapa consiste na simulação e validação do modelo no software escolhido, neste caso o ROS2, onde pode-se configurar cenários com obstáculos estáticos e dinâmicos para avaliar a capacidade do robô em navegar de forma adaptativa. Durante os testes de simulação, o comportamento do robô deve ser monitorado, permitindo ajustes na função de recompensa e nos seus parâmetros. A análise dos resultados inclui a medição da eficiência das trajetórias, o tempo de resposta a estímulos ambientais e as colisões evitadas, fornecendo uma base para avaliar o sistema e a eficácia das técnicas de aprendizado aplicadas.
+
+%Com base nas simulações, realiza-se a análise dos resultados, cujas entradas são os logs e métricas de desempenho do robô. Avalia-se a eficiência das trajetórias, o tempo de resposta a estímulos ambientais e o número de colisões evitadas. A saída é um conjunto de indicadores que quantificam a eficácia e robustez do sistema.
+
+%Por fim, na etapa de avaliação, validação e otimização, os dados coletados nas etapas anteriores são utilizados para verificar se o sistema atende aos requisitos definidos inicialmente. Como entrada, utiliza-se os resultados das simulações e critérios de desempenho. A saída inclui ajustes finos nos parâmetros do sistema, validação funcional e aplicação de testes (unitários, de integração, de estresse e de falhas), visando garantir a confiabilidade do sistema em diferentes condições operacionais.
+
+%Em seguida, implementa-se no microcontrolador a lógica de planejamento de trajetória baseada em aprendizado por reforço. 
+Em seguida, inicia-se então a fase de avaliação e validação, visando confirmar que o sistema atende aos requisitos estabelecidos. Posteriormente, pode-se aplicar uma etapa de otimização que foca em maximizar o desempenho e reduzir o consumo de recursos. Por fim, torna-se a verificar o cumprimento dos requisitos em condições controladas, aplicando testes de sistema e simulações para avaliar todo o processo de desenvolvimento e implementação da trajetória.
+
+%Na sequência, retorna-se ao microcontrolador onde a lógica de planejamento de trajetória com aprendizado por reforço é implementada. Por fim, inicia-se a avaliação e validação do sistema embarcado para garantir a eficácia, eficiência e confiabilidade. Esses processos asseguram que os requisitos especificados e o funcionamento do projeto está conforme o esperado. A otimização em sistemas embarcados é uma prática para maximizar o desempenho, minimizar o consumo de recursos e garantir que o sistema atenda aos requisitos específicos de eficiência. Por fim, a etapa de teste em sistemas embarcados verifica se o projeto atende aos requisitos especificados sob as condições previstas. O processo de teste envolve uma variedade de métodos e ferramentas que são aplicados desde a fase de desenvolvimento até a implementação final do sistema. Isso inclui a execução de testes unitários, testes de integração e testes de sistema, bem como a utilização de simulações e a injeção de falhas para avaliar a robustez.
+
+%A programação do microcontrolador incluirá ajustes para otimização dos tempos de resposta e controle dos atuadores, assegurando que as decisões tomadas pelo robô na simulação possam ser reproduzidas com precisão no ambiente real. Com isso, espera-se validar a capacidade do sistema de operar de forma autônoma em condições reais, mantendo a eficiência das trajetórias e a segurança operacional. A implementação no microcontrolador permitirá, assim, avaliar o desempenho do robô em seu ambiente final, garantindo a integração eficaz entre o modelo de aprendizado e o sistema embarcado.
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Demo_Sis}Demonstração do Sistema.}
+%	\begin{center}
+%		\includegraphics[width=\textwidth]{figuras/FluxoMeto1.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+A Figura \ref{fig:fluxo_meto} apresenta um diagrama com as principais etapas a serem implementadas na metodologia deste projeto de pesquisa.
+
+%A \autoref{fig:fluxo_meto} apresenta um fluxograma com as principais etapas metodológicas descritas.
+
+\begin{figure}[htb]
+	\caption{\label{fig:fluxo_meto}Diagrama da Metodologia.}
+	\begin{center}
+		\includegraphics[width=\textwidth]{figuras/FluxoMeto3.jpg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+
+%\section{Desenvolvimento da Trajetória}

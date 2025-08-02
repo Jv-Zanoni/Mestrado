@@ -1,0 +1,750 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Amayri e Bouguila 2010]{amayri2010study}
+\abntrefinfo{Amayri e Bouguila}{AMAYRI; BOUGUILA}{2010}
+{AMAYRI, O.; BOUGUILA, N. A study of spam filtering using support vector
+  machines.
+\emph{Artificial Intelligence Review}, Springer, v.~34, n.~1, p. 73--108,
+  2010.}
+
+\bibitem[Bagnell e Schneider 2001]{932842}
+\abntrefinfo{Bagnell e Schneider}{BAGNELL; SCHNEIDER}{2001}
+{BAGNELL, J.; SCHNEIDER, J. Autonomous helicopter control using reinforcement
+  learning policy search methods. In:  \emph{Proceedings 2001 ICRA. IEEE
+  International Conference on Robotics and Automation (Cat. No.01CH37164)}.
+  [S.l.: s.n.], 2001. v.~2, p. 1615--1620 vol.2.}
+
+\bibitem[Banks e Fienberg 2003]{dimensionalidade}
+\abntrefinfo{Banks e Fienberg}{BANKS; FIENBERG}{2003}
+{BANKS, D.~L.; FIENBERG, S.~E. Data mining, statistics. In:  MEYERS, R.~A.
+  (Ed.). \emph{Encyclopedia of Physical Science and Technology (Third
+  Edition)}. Third edition. New York: Academic Press, 2003. p. 247--261.
+ISBN 978-0-12-227410-7.}
+
+\bibitem[Bejar e Morán 2018]{caminhaoReboque}
+\abntrefinfo{Bejar e Morán}{BEJAR; MORáN}{2018}
+{BEJAR, E.; MORáN, A. Backing up control of a self-driving truck-trailer
+  vehicle with deep reinforcement learning and fuzzy logic. In:  \emph{2018
+  IEEE International Symposium on Signal Processing and Information Technology
+  (ISSPIT)}. [S.l.: s.n.], 2018. p. 202--207.}
+
+\bibitem[Bellman 1957]{bellman1957a}
+\abntrefinfo{Bellman}{BELLMAN}{1957a}
+{BELLMAN, R.~E. \emph{Dynamic Programming}. Princeton: Princeton University
+  Press, 1957.}
+
+\bibitem[Bellman 1957]{bellman1957b}
+\abntrefinfo{Bellman}{BELLMAN}{1957b}
+{BELLMAN, R.~E. A markov decision process.
+\emph{Journal of Mathematical Mechanics}, v.~6, p. 679--684, 1957.}
+
+\bibitem[Bertsekas 2023]{bertsekas}
+\abntrefinfo{Bertsekas}{BERTSEKAS}{2023}
+{BERTSEKAS, D.~P. \emph{A Course in Reinforcement Learning}. Belmont,
+  Massachusetts: Athena Scientific, 2023. Latest editorial and other changes
+  added on 10/10/2024.
+ISBN 978-1-886529-49-6.}
+
+\bibitem[Buduma e Locascio 2017]{buduma}
+\abntrefinfo{Buduma e Locascio}{BUDUMA; LOCASCIO}{2017}
+{BUDUMA, N.; LOCASCIO, N. \emph{Fundamentals of Deep Learning: Designing
+  Next-Generation Machine Intelligence Algorithms}. First edition. Sebastopol,
+  CA: O'Reilly Media, 2017.
+ISBN 978-1-491-92561-4.}
+
+\bibitem[Chang e Tian 2024]{HybridStar}
+\abntrefinfo{Chang e Tian}{CHANG; TIAN}{2024}
+{CHANG, T.; TIAN, G. Hybrid a-star path planning method based on hierarchical
+  clustering and trichotomy.
+\emph{Applied Sciences}, v.~14, n.~13, 2024.
+ISSN 2076-3417.}
+
+\bibitem[Chen, Chen e Lin 2020]{9069875}
+\abntrefinfo{Chen, Chen e Lin}{CHEN; CHEN; LIN}{2020}
+{CHEN, L.; CHEN, P.; LIN, Z. Artificial intelligence in education: A review.
+\emph{IEEE Access}, v.~8, p. 75264--75278, 2020.}
+
+\bibitem[Choi et al. 2012]{choi2012modified}
+\abntrefinfo{Choi et al.}{CHOI et al.}{2012}
+{CHOI, B. et al. A modified dynamic window approach in crowded indoor
+  environment for intelligent transport robot. In:  \emph{2012 12th
+  International Conference on Control, Automation and Systems (ICCAS)}. Jeju,
+  South Korea: IEEE, 2012. p. 1007--1009.
+ISBN 978-1-4673-2247-8.}
+
+\bibitem[Clifton e Laber 2020]{clifton2020qlearning}
+\abntrefinfo{Clifton e Laber}{CLIFTON; LABER}{2020}
+{CLIFTON, J.; LABER, E. Q-learning: Theory and applications.
+\emph{Annual Review of Statistics and Its Application}, Annual Reviews, v.~7,
+  p. 279--301, 2020.
+ISSN 2326-831X.}
+
+\bibitem[Dijkstra 1959]{dijkstra_original}
+\abntrefinfo{Dijkstra}{DIJKSTRA}{1959}
+{DIJKSTRA, E.~W. A note on two problems in connexion with graphs.
+\emph{Numerische Mathematik}, Springer, Berlin, Germany, v.~1, 1959.
+ISSN 0029-599X.}
+
+\bibitem[Ding et al. 2020]{ding2020introduction}
+\abntrefinfo{Ding et al.}{DING et al.}{2020}
+{DING, Z. et al. Introduction to reinforcement learning. In:  DONG, H.; DING,
+  Z.; ZHANG, S. (Ed.). \emph{Deep Reinforcement Learning: Fundamentals,
+  Research and Applications}. Berlin, Heidelberg: Springer, 2020. p. 47--123.}
+
+\bibitem[Eberhart e Kennedy 1995]{eberhart1995new}
+\abntrefinfo{Eberhart e Kennedy}{EBERHART; KENNEDY}{1995}
+{EBERHART, R.; KENNEDY, J. A new optimizer using particle swarm theory. In:
+  \emph{Proceedings of the Sixth International Symposium on Micro Machine and
+  Human Science (MHS'95)}. Nagoya, Japan: IEEE, 1995. p. 39--43.
+ISBN 0-7803-2676-8.}
+
+\bibitem[Edelkamp e Schr{\"o}dl 2011]{edelkamp2011heuristic}
+\abntrefinfo{Edelkamp e Schr{\"o}dl}{EDELKAMP; SCHR{\"O}DL}{2011}
+{EDELKAMP, S.; SCHR{\"O}DL, S. \emph{Heuristic search: theory and
+  applications}. [S.l.]: Elsevier, 2011.}
+
+\bibitem[Essaidi et al. 2020]{TP_AM_WithTrailer}
+\abntrefinfo{Essaidi et al.}{ESSAIDI et al.}{2020a}
+{ESSAIDI, A.~B. et al. Trajectory planning for autonomous wheeled mobile robots
+  with trailer.
+\emph{IFAC-PapersOnLine}, v.~53, n.~2, p. 9766--9771, 2020.
+ISSN 2405-8963.
+21st IFAC World Congress.}
+
+\bibitem[Essaidi et al. 2020]{essaidi_trajectory_2020}
+\abntrefinfo{Essaidi et al.}{ESSAIDI et al.}{2020b}
+{ESSAIDI, A.~B. et al. Trajectory {Planning} {For} {Autonomous} {Wheeled}
+  {Mobile} {Robots} {With} {Trailer}.
+\emph{IFAC-PapersOnLine}, v.~53, n.~2, p. 9766--9771, 2020.
+ISSN 24058963.}
+
+\bibitem[Farley e Clark 1954]{farley1954}
+\abntrefinfo{Farley e Clark}{FARLEY; CLARK}{1954}
+{FARLEY, B.~G.; CLARK, W.~A. Simulation of self-organizing systems by digital
+  computer.
+\emph{IRE Transactions on Information Theory}, v.~4, p. 76--84, 1954.}
+
+\bibitem[Ferguson, Likhachev e Stentz 2005]{ferguson_heuristic_2005}
+\abntrefinfo{Ferguson, Likhachev e Stentz}{FERGUSON; LIKHACHEV; STENTZ}{2005}
+{FERGUSON, D.; LIKHACHEV, M.; STENTZ, A. A guide to heuristic-based path
+  planning. In:  \emph{Proceedings of the International Workshop on Planning
+  under Uncertainty for Autonomous Systems, International Conference on
+  Automated Planning and Scheduling (ICAPS)}. Pittsburgh, PA, USA: [s.n.],
+  2005. p. 9--18.}
+
+\bibitem[Flach 2012]{flach2012machine}
+\abntrefinfo{Flach}{FLACH}{2012}
+{FLACH, P. \emph{Machine Learning: The Art and Science of Algorithms that Make
+  Sense of Data}. Cambridge: Cambridge University Press, 2012.
+ISBN 978-1-107-09639-4.}
+
+\bibitem[Fox, Burgard e Thrun 1997]{fox1997dynamic}
+\abntrefinfo{Fox, Burgard e Thrun}{FOX; BURGARD; THRUN}{1997}
+{FOX, D.; BURGARD, W.; THRUN, S. The dynamic window approach to collision
+  avoidance.
+\emph{IEEE Robotics \& Automation Magazine}, IEEE, v.~4, n.~1, p. 23--33, 1997.
+ISSN 1070-9932.}
+
+\bibitem[Franklin, Powell e Emami-Naeini 2010]{franklink}
+\abntrefinfo{Franklin, Powell e Emami-Naeini}{FRANKLIN; POWELL;
+  EMAMI-NAEINI}{2010}
+{FRANKLIN, G.~F.; POWELL, J.~D.; EMAMI-NAEINI, A. \emph{Feedback Control of
+  Dynamic Systems}. Sixth. Upper Saddle River, New Jersey: Pearson Education,
+  Inc., 2010.
+ISBN 978-0-13-601969-5.}
+
+\bibitem[Garcia e Rachelson 2013]{garciaMDP}
+\abntrefinfo{Garcia e Rachelson}{GARCIA; RACHELSON}{2013}
+{GARCIA, F.; RACHELSON, E. Markov decision processes.
+In:  \underline{\ \ \ \ \ \ \ \ }. \emph{Markov Decision Processes in
+  Artificial Intelligence}. [S.l.]: John Wiley & Sons, Ltd, 2013. cap.~1, p.
+  1--38.
+ISBN 9781118557426.}
+
+\bibitem[Gbadamosi e Aremu 2020]{dijkstra_4}
+\abntrefinfo{Gbadamosi e Aremu}{GBADAMOSI; AREMU}{2020}
+{GBADAMOSI, O.~A.; AREMU, D.~R. Design of a modified dijkstra’s algorithm for
+  finding alternate routes for shortest-path problems with huge costs. In:
+  \emph{2020 International Conference in Mathematics, Computer Engineering and
+  Computer Science (ICMCECS)}. Ayobo, Nigeria: IEEE, 2020. p.~1--6.}
+
+\bibitem[Ghosh et al. 2019]{8793896}
+\abntrefinfo{Ghosh et al.}{GHOSH et al.}{2019}
+{GHOSH, D. et al. Kinematic constraints based bi-directional rrt (kb-rrt) with
+  parameterized trajectories for robot path planning in cluttered environment.
+  In:  \emph{2019 International Conference on Robotics and Automation (ICRA)}.
+  [S.l.: s.n.], 2019. p. 8627--8633.}
+
+\bibitem[Goldberg 1989]{goldberg1989genetic}
+\abntrefinfo{Goldberg}{GOLDBERG}{1989}
+{GOLDBERG, D.~E. \emph{Genetic Algorithms in Search, Optimization, and Machine
+  Learning}. First. Reading, Massachusetts: Addison-Wesley Publishing Company,
+  1989.  (Artificial Intelligence).
+ISBN 0-201-15767-5.}
+
+\bibitem[Gonçalves 2019]{aquatic}
+\abntrefinfo{Gonçalves}{GONÇALVES}{2019}
+{GONçALVES, A.~R. \emph{Robôs no fundo do mar}. 2019.
+Acesso em: 30 jul. 2025.
+Dispon{\'\i}vel em: \url{https://www.comciencia.br/robos-no-fundo-do-mar/}.}
+
+\bibitem[Goodfellow, Bengio e Courville 2017]{deepLearning}
+\abntrefinfo{Goodfellow, Bengio e Courville}{GOODFELLOW; BENGIO;
+  COURVILLE}{2017}
+{GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. \emph{Deep Learning}. Cambridge, MA,
+  USA: MIT Press, 2017.
+ISBN 0262035618.}
+
+\bibitem[Gu et al. 2024]{10675394}
+\abntrefinfo{Gu et al.}{GU et al.}{2024}
+{GU, S. et al. A review of safe reinforcement learning: Methods, theories, and
+  applications.
+\emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, v.~46,
+  n.~12, p. 11216--11235, 2024.}
+
+\bibitem[Gul et al. 2021]{electronics10182250}
+\abntrefinfo{Gul et al.}{GUL et al.}{2021}
+{GUL, F. et al. A consolidated review of path planning and optimization
+  techniques: Technical perspectives and future directions.
+\emph{Electronics}, v.~10, n.~18, 2021.
+ISSN 2079-9292.}
+
+\bibitem[Gupta 2017]{gupta2017literature}
+\abntrefinfo{Gupta}{GUPTA}{2017}
+{GUPTA, N. A literature survey on artificial intelligence.
+\emph{International Journal of Engineering Research \& Technology (IJERT)},
+  v.~5, n.~19, p.~1--5, 2017.}
+
+\bibitem[Hady e Schwenker 2013]{Hady2013}
+\abntrefinfo{Hady e Schwenker}{HADY; SCHWENKER}{2013}
+{HADY, M. F.~A.; SCHWENKER, F. Semi-supervised learning.
+In:  \underline{\ \ \ \ \ \ \ \ }. \emph{Handbook on Neural Information
+  Processing}. Berlin, Heidelberg: Springer Berlin Heidelberg, 2013. p.
+  215--239.
+ISBN 978-3-642-36657-4.}
+
+\bibitem[Hoa et al. 2020]{RL_AMR_2}
+\abntrefinfo{Hoa et al.}{HOA et al.}{2020}
+{HOA, R. V. et al. Reinforcement learning based method for autonomous
+  navigation of mobile robots in unknown environments. In:  \emph{2020
+  International Conference on Advanced Mechatronic Systems (ICAMechS)}. [S.l.:
+  s.n.], 2020. p. 266--269.}
+
+\bibitem[Holland 1992]{holland1992adaptation}
+\abntrefinfo{Holland}{HOLLAND}{1992}
+{HOLLAND, J.~H. \emph{Adaptation in Natural and Artificial Systems: An
+  Introductory Analysis with Applications to Biology, Control, and Artificial
+  Intelligence}. 1st mit press ed.. ed. Cambridge, Massachusetts and London,
+  England: MIT Press, 1992. 211~p.  (A Bradford Book). Originally published in
+  1975 by The University of Michigan. This edition includes bibliographical
+  references and index.
+ISBN 9780262275552.}
+
+\bibitem[Howard 1960]{howard1960}
+\abntrefinfo{Howard}{HOWARD}{1960}
+{HOWARD, R.~A. \emph{Dynamic Programming and Markov Processes}. Cambridge, MA:
+  MIT Press, 1960.}
+
+\bibitem[Hu e Cheng 2023]{ArticulatedTrackedVehicleHybrid}
+\abntrefinfo{Hu e Cheng}{HU; CHENG}{2023}
+{HU, K.; CHENG, K. Trajectory planning for an articulated tracked vehicle and
+  tracking the trajectory via an adaptive model predictive control.
+\emph{Electronics}, v.~12, n.~9, 2023.
+ISSN 2079-9292.}
+
+\bibitem[Huang, Cao e Guo 2005]{RL_AMR}
+\abntrefinfo{Huang, Cao e Guo}{HUANG; CAO; GUO}{2005}
+{HUANG, B.-Q.; CAO, G.-Y.; GUO, M. Reinforcement learning neural network to the
+  problem of autonomous mobile robot obstacle avoidance. In:  \emph{2005
+  International Conference on Machine Learning and Cybernetics}. [S.l.: s.n.],
+  2005. v.~1, p. 85--89.}
+
+\bibitem[Inled Tecnologia 2020]{aereoex}
+\abntrefinfo{Inled Tecnologia}{INLED TECNOLOGIA}{2020}
+{INLED TECNOLOGIA. \emph{Blackbird: como os Robôs Aéreos estão revolucionando o monitoramento e segurança das empresas}. 2020.
+Acesso em: 30 jul. 2025.
+Dispon{\'\i}vel em: \url{https://mundogeo.com/2020/12/07/blackbird-como-os-robos-aereos-estao-revolucionando-o-monitoramento-e-seguranca-das-empresas/}.}
+
+\bibitem[Janet, Luo e Kay 1995]{janet_visibility_1995}
+\abntrefinfo{Janet, Luo e Kay}{JANET; LUO; KAY}{1995}
+{JANET, J.; LUO, R.; KAY, M. The essential visibility graph: An approach to
+  global motion planning for autonomous mobile robots. In:  \emph{Proceedings
+  of the 1995 IEEE International Conference on Robotics and Automation}.
+  Nagoya, Japan: IEEE, 1995. v.~2, p. 1958--1963.
+ISBN 0-7803-1965-6.
+ISSN 1050-4729.}
+
+\bibitem[Jia e Wang 2020]{9337653}
+\abntrefinfo{Jia e Wang}{JIA; WANG}{2020a}
+{JIA, J.; WANG, W. Review of reinforcement learning research. In:  \emph{2020
+  35th Youth Academic Annual Conference of Chinese Association of Automation
+  (YAC)}. [S.l.: s.n.], 2020. p. 186--191.}
+
+\bibitem[Jia e Wang 2020]{Jia}
+\abntrefinfo{Jia e Wang}{JIA; WANG}{2020b}
+{JIA, J.; WANG, W. Review of reinforcement learning research. In:  \emph{2020
+  35th Youth Academic Annual Conference of Chinese Association of Automation
+  (YAC)}. [S.l.: s.n.], 2020. p. 186--191.}
+
+\bibitem[Jing et al. 2020]{jing2020improved}
+\abntrefinfo{Jing et al.}{JING et al.}{2020}
+{JING, X. et al. Improved artificial potential field method applied for auv
+  path planning.
+\emph{Mathematical Problems in Engineering}, Hindawi, v.~2020, p. 6523158,
+  2020.}
+
+\bibitem[Kaelbling, Littman e Moore 1995]{kaelbling1995introducao}
+\abntrefinfo{Kaelbling, Littman e Moore}{KAELBLING; LITTMAN; MOORE}{1995}
+{KAELBLING, L.; LITTMAN, M.; MOORE, A. Uma introdução ao aprendizado por
+  reforço. In:  STEELS, L. (Ed.). \emph{A Biologia e Tecnologia de Agentes
+  Autônomos Inteligentes}. [S.l.]: Springer, Berlim, Heidelberg, 1995,
+  (Série NATO ASI, vol. 144).
+ISBN 978-3-642-79629-6.}
+
+\bibitem[Kang et al. 2021]{9560804}
+\abntrefinfo{Kang et al.}{KANG et al.}{2021}
+{KANG, Y. et al. Smooth-rrt*: Asymptotically optimal motion planning for mobile
+  robots under kinodynamic constraints. In:  \emph{2021 IEEE International
+  Conference on Robotics and Automation (ICRA)}. [S.l.: s.n.], 2021. p.
+  8402--8408.}
+
+\bibitem[Karaman e Frazzoli 2011]{amostragm}
+\abntrefinfo{Karaman e Frazzoli}{KARAMAN; FRAZZOLI}{2011}
+{KARAMAN, S.; FRAZZOLI, E. Sampling-based algorithms for optimal motion
+  planning.
+\emph{The International Journal of Robotics Research}, v.~30, n.~7, p.
+  846--894, 2011.}
+
+\bibitem[Karur et al. 2021]{planning_article}
+\abntrefinfo{Karur et al.}{KARUR et al.}{2021}
+{KARUR, K. et al. A survey of path planning algorithms for mobile robots.
+\emph{MDPI Vehicles}, v.~3, n.~3, p. 448--468, 2021.}
+
+\bibitem[Kathib 1986]{kathib1986real}
+\abntrefinfo{Kathib}{KATHIB}{1986}
+{KATHIB, O. Real-time obstacle avoidance for manipulators and mobile robots.
+  int.
+\emph{Journal Robotics Research}, v.~5, n.~1, p. 490--496, 1986.}
+
+\bibitem[Kaur et al. 2020]{kaur2020medical}
+\abntrefinfo{Kaur et al.}{KAUR et al.}{2020}
+{KAUR, S. et al. Medical diagnostic systems using artificial intelligence (ai)
+  algorithms: principles and perspectives.
+\emph{Ieee Access}, IEEE, v.~8, p. 228049--228069, 2020.}
+
+\bibitem[Khalidi, Gujarathi e Saha 2020]{khalidi_temporal_2020}
+\abntrefinfo{Khalidi, Gujarathi e Saha}{KHALIDI; GUJARATHI; SAHA}{2020}
+{KHALIDI, D.; GUJARATHI, D.; SAHA, I. T: A heuristic search based path planning
+  algorithm for temporal logic specifications. In:  \emph{Proceedings of the
+  2020 IEEE International Conference on Robotics and Automation (ICRA)}. Paris,
+  France: IEEE, 2020. p. 8476--8482.}
+
+\bibitem[Kirono et al. 2018]{kirono2018graph}
+\abntrefinfo{Kirono et al.}{KIRONO et al.}{2018}
+{KIRONO, S. et al. Graph-based modeling and dijkstra algorithm for searching
+  vehicle routes on highways.
+\emph{Int. J. Mech. Eng. Technol.(IJMET)}, v.~9, p. 1273--1280, 2018.}
+
+\bibitem[Klopf 1972]{klopf1972}
+\abntrefinfo{Klopf}{KLOPF}{1972}
+{KLOPF, A.~H. \emph{Brain Function and Adaptive Systems—A Heterostatic
+  Theory}.
+Bedford, MA, 1972. A summary appears in Proceedings of the International
+  Conference on Systems, Man, and Cybernetics, IEEE Systems, Man, and
+  Cybernetics Society, Dallas, TX, 1974.}
+
+\bibitem[Klopf 1975]{klopf1975}
+\abntrefinfo{Klopf}{KLOPF}{1975}
+{KLOPF, A.~H. A comparison of natural and artificial intelligence.
+\emph{SIGART Newsletter}, v.~53, p. 11--13, 1975.}
+
+\bibitem[Klopf 1982]{klopf1982}
+\abntrefinfo{Klopf}{KLOPF}{1982}
+{KLOPF, A.~H. \emph{The Hedonistic Neuron: A Theory of Memory, Learning, and
+  Intelligence}. Washington, DC: Hemisphere, 1982.}
+
+\bibitem[Kumar 2022]{kumar2022optimized}
+\abntrefinfo{Kumar}{KUMAR}{2022}
+{KUMAR, M. Optimized application of artificial intelligence (ai) in aviation
+  market.
+\emph{International Journal of Recent Research Aspects}, v.~9, n.~4, 2022.}
+
+\bibitem[Lathi 2005]{lathi}
+\abntrefinfo{Lathi}{LATHI}{2005}
+{LATHI, B.~P. \emph{Linear Systems and Signals}. Second. New York: Oxford
+  University Press, 2005.
+ISBN 0-19-515833-4.}
+
+\bibitem[LaValle 2006]{lavalle2006planning}
+\abntrefinfo{LaValle}{LAVALLE}{2006}
+{LAVALLE, S.~M. \emph{Planning Algorithms}. [S.l.]: Cambridge University Press,
+  2006.
+ISBN 0-521-86205-1.}
+
+\bibitem[LaValle e Jr 2001]{lavalle2001randomized}
+\abntrefinfo{LaValle e Jr}{LAVALLE; JR}{2001}
+{LAVALLE, S.~M.; JR, J.~J. K. Randomized kinodynamic planning.
+\emph{The International Journal of Robotics Research}, SAGE Publications,
+  v.~20, n.~5, p. 378--400, 2001.}
+
+\bibitem[Li 2018]{li2018deepreinforcementlearningoverview}
+\abntrefinfo{Li}{LI}{2018}
+{LI, Y. \emph{Deep Reinforcement Learning: An Overview}. 2018.}
+
+\bibitem[Lieto et al. 2018]{LIETO20181}
+\abntrefinfo{Lieto et al.}{LIETO et al.}{2018}
+{LIETO, A. et al. The role of cognitive architectures in general artificial
+  intelligence.
+\emph{Cognitive Systems Research}, v.~48, p.~1--3, 2018.
+ISSN 1389-0417.
+Cognitive Architectures for Artificial Minds.}
+
+\bibitem[Lim e Tsiotras 2021]{lim_generalized_2021}
+\abntrefinfo{Lim e Tsiotras}{LIM; TSIOTRAS}{2021}
+{LIM, J.; TSIOTRAS, P. A generalized a* algorithm for finding globally optimal
+  paths in weighted colored graphs. In:  \emph{Proceedings of the 2021 IEEE
+  International Conference on Robotics and Automation (ICRA)}. Xi'an, China:
+  IEEE, 2021. p. 7503--7509.}
+
+\bibitem[Lin et al. 2022]{Lin_MultiRobot}
+\abntrefinfo{Lin et al.}{LIN et al.}{2022}
+{LIN, S. et al. A review of path-planning approaches for multiple mobile
+  robots.
+\emph{Machines}, v.~10, n.~9, p.~773, 2022.}
+
+\bibitem[Liu et al. 2024]{Liu}
+\abntrefinfo{Liu et al.}{LIU et al.}{2024}
+{LIU, Y. et al. A review of sensing technologies for indoor autonomous mobile
+  robots.
+\emph{Sensors}, MDPI, v.~24, n.~4, p.~1222, 2024.
+Open Access under CC BY license.}
+
+\bibitem[Low, Ong e Low 2023]{low_empirical_2023}
+\abntrefinfo{Low, Ong e Low}{LOW; ONG; LOW}{2023a}
+{LOW, E.~S.; ONG, P.; LOW, C.~Y. An empirical evaluation of {Q}-learning in
+  autonomous mobile robots in static and dynamic environments using simulation.
+\emph{Decision Analytics Journal}, v.~8, p. 100314, set. 2023.
+ISSN 27726622.}
+
+\bibitem[Low, Ong e Low 2023]{Soong}
+\abntrefinfo{Low, Ong e Low}{LOW; ONG; LOW}{2023b}
+{LOW, E.~S.; ONG, P.; LOW, C.~Y. A modified q-learning path planning approach
+  using distortion concept and optimization in dynamic environment for
+  autonomous mobile robot.
+\emph{Computers & Industrial Engineering}, v.~181, p. 109338, 2023.
+ISSN 0360-8352.}
+
+\bibitem[Low, Ong e Low 2023]{low_modified_2023}
+\abntrefinfo{Low, Ong e Low}{LOW; ONG; LOW}{2023c}
+{LOW, E.~S.; ONG, P.; LOW, C.~Y. A modified {Q}-learning path planning approach
+  using distortion concept and optimization in dynamic environment for
+  autonomous mobile robot.
+\emph{Computers \& Industrial Engineering}, v.~181, p. 109338, jul. 2023.
+ISSN 03608352.}
+
+\bibitem[LUGER 2004]{Luger}
+\abntrefinfo{LUGER}{LUGER}{2004}
+{LUGER, G. \emph{Inteligência Artificial: Estruturas e estratégias para a
+  solução de problemas complexos}. [S.l.]: Bookman, 2004.
+ISBN 9788536303963.}
+
+\bibitem[Marwedel 2018]{marwedel2018embedded}
+\abntrefinfo{Marwedel}{MARWEDEL}{2018}
+{MARWEDEL, P. \emph{Embedded System Design: Embedded Systems, Foundations of
+  Cyber-Physical Systems, and the Internet of Things}. Third. Cham,
+  Switzerland: Springer International Publishing, 2018.  (Embedded Systems).
+ISBN 978-3-319-56043-4.}
+
+\bibitem[Memarian e Doleck 2024]{memarian_scoping_2024}
+\abntrefinfo{Memarian e Doleck}{MEMARIAN; DOLECK}{2024}
+{MEMARIAN, B.; DOLECK, T. A scoping review of reinforcement learning in
+  education.
+\emph{Computers and Education Open}, v.~6, p.~10, jun. 2024.
+ISSN 26665573.}
+
+\bibitem[Meyn 2024]{10549765}
+\abntrefinfo{Meyn}{MEYN}{2024}
+{MEYN, S. The projected bellman equation in reinforcement learning.
+\emph{IEEE Transactions on Automatic Control}, v.~69, n.~12, p. 8323--8337,
+  2024.}
+
+\bibitem[Michie 1961]{michie1961}
+\abntrefinfo{Michie}{MICHIE}{1961}
+{MICHIE, D. Trial and error. In:  BARNETT, S.~A.; MCLAREN, A. (Ed.).
+  \emph{Science Survey, Part 2}. Harmondsworth: Penguin, 1961. p. 129--145.}
+
+\bibitem[Minsky 1954]{minsky1954}
+\abntrefinfo{Minsky}{MINSKY}{1954}
+{MINSKY, M.~L.
+\emph{Theory of Neural-Analog Reinforcement Systems and Its Application to the
+  Brain-Model Problem}.
+Tese (Ph.D. thesis) --- Princeton University, 1954.}
+
+\bibitem[Mohamed et al. 2018]{PP_OpAMR2}
+\abntrefinfo{Mohamed et al.}{MOHAMED et al.}{2018}
+{MOHAMED, A. et al. Optimal path planning for an autonomous articulated vehicle
+  with two trailers.
+\emph{International Journal of Automation and Control}, v.~12, n.~3, p.
+  449--465, 2018.}
+
+\bibitem[Mohamed et al. 2024]{mohamed2024impact}
+\abntrefinfo{Mohamed et al.}{MOHAMED et al.}{2024}
+{MOHAMED, Y.~A. et al. The impact of artificial intelligence on language
+  translation: a review.
+\emph{Ieee Access}, IEEE, v.~12, p. 25553--25579, 2024.}
+
+\bibitem[Mota et al. 2018]{L_N_PetriNets}
+\abntrefinfo{Mota et al.}{MOTA et al.}{2018}
+{MOTA, F. A.~X. D. et al. Localization and navigation for autonomous mobile
+  robots using petri nets in indoor environments.
+\emph{IEEE Access}, v.~6, p. 31665--31676, 2018.}
+
+\bibitem[Naeem et al. 2023]{naeem2023unsupervised}
+\abntrefinfo{Naeem et al.}{NAEEM et al.}{2023}
+{NAEEM, S. et al. An unsupervised machine learning algorithms: Comprehensive
+  review.
+\emph{International Journal of Computing and Digital Systems}, University of
+  Bahrain, 2023.}
+
+\bibitem[Nguyen et al. 2020]{9144925}
+\abntrefinfo{Nguyen et al.}{NGUYEN et al.}{2020}
+{NGUYEN, L.~A. et al. A proactive trajectory planning algorithm for autonomous
+  mobile robots in dynamic social environments. In:  \emph{2020 17th
+  International Conference on Ubiquitous Robots (UR)}. [S.l.: s.n.], 2020. p.
+  309--314.}
+
+\bibitem[Oke 2008]{oke2008literature}
+\abntrefinfo{Oke}{OKE}{2008}
+{OKE, S.~A. A literature review on artificial intelligence.
+\emph{International journal of information and management sciences}, v.~19,
+  n.~4, p. 535--570, 2008.}
+
+\bibitem[Otterlo e Wiering 2012]{articleOtterlo}
+\abntrefinfo{Otterlo e Wiering}{OTTERLO; WIERING}{2012}
+{OTTERLO, M.; WIERING, M. Reinforcement learning and markov decision processes.
+\emph{Reinforcement Learning: State of the Art}, p. 3--42, 01 2012.}
+
+\bibitem[Pandey, Niwaria e Chourasia 2019]{pandey2019machine}
+\abntrefinfo{Pandey, Niwaria e Chourasia}{PANDEY; NIWARIA; CHOURASIA}{2019}
+{PANDEY, D.; NIWARIA, K.; CHOURASIA, B. Machine learning algorithms: a review.
+\emph{Mach. Learn}, v.~6, n.~2, 2019.}
+
+\bibitem[Peng et al. 2015]{Peng2015}
+\abntrefinfo{Peng et al.}{PENG et al.}{2015}
+{PENG, Y. et al. The obstacle detection and obstacle avoidance algorithm based
+  on 2-d lidar. In:  \emph{2015 IEEE International Conference on Information
+  and Automation}. [S.l.: s.n.], 2015. p. 1648--1653.}
+
+\bibitem[Pise e Kulkarni 2008]{4724730}
+\abntrefinfo{Pise e Kulkarni}{PISE; KULKARNI}{2008}
+{PISE, N.~N.; KULKARNI, P. A survey of semi-supervised learning methods. In:
+  \emph{2008 International Conference on Computational Intelligence and
+  Security}. [S.l.: s.n.], 2008. v.~2, p. 30--34.}
+
+\bibitem[Qin et al. 2023]{Qin_PathPlanning}
+\abntrefinfo{Qin et al.}{QIN et al.}{2023}
+{QIN, H. et al. Review of autonomous path planning algorithms for mobile
+  robots.
+\emph{Drones}, v.~7, n.~3, p.~211, 2023.}
+
+\bibitem[Rincon 2016]{Mejia:Tese}
+\abntrefinfo{Rincon}{RINCON}{2016}
+{RINCON, L. M.
+\emph{Wrench Capability of Planar Manipulators}.
+Tese (Doutorado) --- Universidade Federal de Santa Catarina, Florianópolis,
+  2016.}
+
+\bibitem[Rosmann et al. 2012]{rosmann2012trajectory}
+\abntrefinfo{Rosmann et al.}{ROSMANN et al.}{2012}
+{ROSMANN, C. et al. Trajectory modification considering dynamic constraints of
+  autonomous robots. In:  \emph{ROBOTIK 2012; 7th German Conference on
+  Robotics}. Munich, Germany: VDE, 2012. p.~1--6.
+ISBN 978-3-8007-3418-4.}
+
+\bibitem[Rosmann et al. 2013]{rosmann2013efficient}
+\abntrefinfo{Rosmann et al.}{ROSMANN et al.}{2013}
+{ROSMANN, C. et al. Efficient trajectory optimization using a sparse model. In:
+   \emph{Proceedings of the 2013 European Conference on Mobile Robots (ECMR)}.
+  Barcelona, Spain: IEEE, 2013. p. 138--143.
+ISBN 978-1-4799-0263-7.}
+
+\bibitem[Rubio, Valero e Llopis-Albert 2019]{Francisco}
+\abntrefinfo{Rubio, Valero e Llopis-Albert}{RUBIO; VALERO; LLOPIS-ALBERT}{2019}
+{RUBIO, F.; VALERO, F.; LLOPIS-ALBERT, C. A review of mobile robots: Concepts,
+  methods, theoretical framework, and applications.
+\emph{International Journal of Advanced Robotic Systems}, v.~16, n.~2, p.
+  1729881419839596, 2019.}
+
+\bibitem[Russell e Norvig 2013]{russel}
+\abntrefinfo{Russell e Norvig}{RUSSELL; NORVIG}{2013}
+{RUSSELL, S.~J.; NORVIG, P. \emph{Inteligência Artificial}. 3. ed. Rio de
+  Janeiro: Elsevier, 2013.
+ISBN 978-85-352-3701-6.}
+
+\bibitem[Saravanakumar e Asokan 2013]{saravanakumar2013multipoint}
+\abntrefinfo{Saravanakumar e Asokan}{SARAVANAKUMAR; ASOKAN}{2013}
+{SARAVANAKUMAR, S.; ASOKAN, T. Multipoint potential field method for path
+  planning of autonomous underwater vehicles in 3d space.
+\emph{Intelligent Service Robotics}, v.~6, p. 211--224, 2013.}
+
+\bibitem[Seborg et al. 2011]{seborg}
+\abntrefinfo{Seborg et al.}{SEBORG et al.}{2011}
+{SEBORG, D.~E. et al. \emph{Process Dynamics and Control}. Third. Hoboken, NJ:
+  John Wiley \& Sons, 2011.
+ISBN 978-0-470-12867-1.}
+
+\bibitem[Sedighi, Nguyen e Kuhnert 2019]{sedighi_guided_2019}
+\abntrefinfo{Sedighi, Nguyen e Kuhnert}{SEDIGHI; NGUYEN; KUHNERT}{2019}
+{SEDIGHI, S.; NGUYEN, D.-V.; KUHNERT, K.-D. Guided hybrid a-star path planning
+  algorithm for valet parking applications. In:  \emph{Proceedings of the 2019
+  5th International Conference on Control, Automation and Robotics (ICCAR)}.
+  Beijing, China: IEEE, 2019. p. 570--575.
+ISSN 2251-2446.}
+
+\bibitem[Singh, Thakur e Sharma 2016]{7724478}
+\abntrefinfo{Singh, Thakur e Sharma}{SINGH; THAKUR; SHARMA}{2016}
+{SINGH, A.; THAKUR, N.; SHARMA, A. A review of supervised machine learning
+  algorithms. In:  \emph{2016 3rd International Conference on Computing for
+  Sustainable Global Development (INDIACom)}. [S.l.: s.n.], 2016. p.
+  1310--1315.}
+
+\bibitem[{Slamtec} 2025]{terrestre}
+\abntrefinfo{{Slamtec}}{{SLAMTEC}}{2025}
+{{Slamtec}. \emph{Phoebus P350: OpenAI Industrial-grade Robot Chassis}. 2025.
+Acesso em: 30 jul. 2025.
+Dispon{\'\i}vel em: \url{https://www.slamtec.com/en/Phoebus}.}
+
+\bibitem[Song, Wang e Zou 2021]{song2021improved}
+\abntrefinfo{Song, Wang e Zou}{SONG; WANG; ZOU}{2021}
+{SONG, B.; WANG, Z.; ZOU, L. An improved pso algorithm for smooth path planning
+  of mobile robots using continuous high-degree bezier curve.
+\emph{Applied Soft Computing}, Elsevier, v.~100, p. 106960, 2021.}
+
+\bibitem[Souissi et al. 2013]{6761521}
+\abntrefinfo{Souissi et al.}{SOUISSI et al.}{2013}
+{SOUISSI, O. et al. Path planning: A 2013 survey. In:  IEEE. \emph{Proceedings
+  of 2013 International Conference on Industrial Engineering and Systems
+  Management (IESM)}. [S.l.], 2013. p.~1--8.}
+
+\bibitem[Sutton e Barto 2018]{richard}
+\abntrefinfo{Sutton e Barto}{SUTTON; BARTO}{2018}
+{SUTTON, R.~S.; BARTO, A.~G. \emph{Reinforcement Learning: An Introduction}. 2.
+  ed. Cambridge, Massachusetts: Bradford Books, 2018.
+ISBN 978-0262039246.}
+
+\bibitem[Sutton et al. 1999]{NIPS1999_464d828b}
+\abntrefinfo{Sutton et al.}{SUTTON et al.}{1999}
+{SUTTON, R.~S. et al. Policy gradient methods for reinforcement learning with
+  function approximation. In:  SOLLA, S.; LEEN, T.; M\"{u}LLER, K. (Ed.).
+  \emph{Advances in Neural Information Processing Systems}. [S.l.]: MIT Press,
+  1999. v.~12.}
+
+\bibitem[Szepesvari 2010]{szepesvari2010algorithms}
+\abntrefinfo{Szepesvari}{SZEPESVARI}{2010}
+{SZEPESVARI, C. \emph{Algorithms for Reinforcement Learning}. San Rafael, CA:
+  Morgan \& Claypool, 2010.  (Synthesis Lectures on Artificial Intelligence and
+  Machine Learning).
+ISBN 978-3-031-00423-0.}
+
+\bibitem[Thorndike 1911]{thorndike1911}
+\abntrefinfo{Thorndike}{THORNDIKE}{1911}
+{THORNDIKE, E.~L. \emph{Animal Intelligence}. Darien, CT: Hafner, 1911.}
+
+\bibitem[Thorndike 1927]{leiEfeito}
+\abntrefinfo{Thorndike}{THORNDIKE}{1927}
+{THORNDIKE, E.~L. The law of effect.
+\emph{The American Journal of Psychology}, University of Illinois Press, v.~39,
+  n.~1/4, p. 212--222, 1927.
+ISSN 00029556.}
+
+\bibitem[Turing 1948]{turing1948}
+\abntrefinfo{Turing}{TURING}{1948}
+{TURING, A.~M. Intelligent machinery, a heretical theory. In:  \emph{The Turing
+  Test: Verbal Behavior as the Hallmark of Intelligence}. [S.l.: s.n.], 1948.
+  p.~105.}
+
+\bibitem[Wahab, Nefti-Meziani e Atyabi 2020]{WAHAB2020233}
+\abntrefinfo{Wahab, Nefti-Meziani e Atyabi}{WAHAB; NEFTI-MEZIANI; ATYABI}{2020}
+{WAHAB, M. N.~A.; NEFTI-MEZIANI, S.; ATYABI, A. A comparative review on mobile
+  robot path planning: Classical or meta-heuristic methods?
+\emph{Annual Reviews in Control}, v.~50, p. 233--252, 2020.
+ISSN 1367-5788.}
+
+\bibitem[Wang et al. 2022]{dijkstra_2}
+\abntrefinfo{Wang et al.}{WANG et al.}{2022}
+{WANG, C. et al. Path planning in localization uncertaining environment based
+  on dijkstra method.
+\emph{Frontiers in Neurorobotics}, Frontiers, Lausanne, Switzerland, v.~16,
+  2022.
+ISSN 1662-5218.}
+
+\bibitem[Wang et al. 2020]{9037111}
+\abntrefinfo{Wang et al.}{WANG et al.}{2020}
+{WANG, J. et al. Neural rrt*: Learning-based optimal path planning.
+\emph{IEEE Transactions on Automation Science and Engineering}, v.~17, n.~4, p.
+  1748--1758, 2020.}
+
+\bibitem[Wang, Ha e Zhao 2022]{wang2022}
+\abntrefinfo{Wang, Ha e Zhao}{WANG, D.; HA, M.; ZHAO, M.}{2022}
+{WANG, D.; HA, M.; ZHAO, M. The intelligent critic framework for advanced optimal control.
+\emph{Artificial Intelligence Review}, Springer, v.~55, p.~1--22, 2022.
+DOI: \url{10.1007/s10462-021-10118-9}.}
+
+\bibitem[Wang et al. 2024]{wang_article}
+\abntrefinfo{Wang et al.}{WANG et al.}{2024}
+{WANG, S. et al. Explainable ai for 6g use cases: Technical aspects and
+  research challenges.
+\emph{IEEE Open Journal of the Communications Society}, v.~5, p. 2490--2540,
+  2024.}
+
+\bibitem[Wang et al. 2023]{MP_CarLike}
+\abntrefinfo{Wang et al.}{WANG et al.}{2023}
+{WANG, Z. et al. Motion planning method for car-like autonomous mobile robots
+  in dynamic obstacle environments.
+\emph{IEEE Access}, v.~11, p. 137387--137400, 2023.}
+
+\bibitem[Watkins 1989]{watkins1989}
+\abntrefinfo{Watkins}{WATKINS}{1989}
+{WATKINS, C. J. C.~H.
+\emph{Learning from Delayed Rewards}.
+Tese (Ph.D. thesis) --- Cambridge University, 1989.}
+
+\bibitem[Wu et al. 2019]{wu2019denpso}
+\abntrefinfo{Wu et al.}{WU et al.}{2019}
+{WU, J. et al. Denpso: A distance evolution nonlinear pso algorithm for
+  energy-efficient path planning in 3d uasns.
+\emph{IEEE Access}, IEEE, v.~7, p. 105514--105530, 2019.
+ISSN 2169-3536.}
+
+\bibitem[Zhang e Liu 2009]{dijkstra_5}
+\abntrefinfo{Zhang e Liu}{ZHANG; LIU}{2009}
+{ZHANG, F.; LIU, J. An algorithm of shortest path based on dijkstra for huge
+  data. In:  \emph{2009 Sixth International Conference on Fuzzy Systems and
+  Knowledge Discovery (FSKD)}. Tianjin, China: IEEE, 2009. v.~4, p. 244--247.
+ISBN 978-0-7695-3735-1.}
+
+\bibitem[Zhang et al. 2011]{6052374}
+\abntrefinfo{Zhang et al.}{ZHANG et al.}{2011}
+{ZHANG, J. et al. Evolutionary computation meets machine learning: A survey.
+\emph{IEEE Computational Intelligence Magazine}, v.~6, n.~4, p. 68--75, 2011.}
+
+\bibitem[Zhao et al. 2022]{zhao2022method}
+\abntrefinfo{Zhao et al.}{ZHAO et al.}{2022}
+{ZHAO, R. et al. A method of path planning for unmanned aerial vehicle based on
+  the hybrid of selfish herd optimizer and particle swarm optimizer.
+\emph{Applied Intelligence}, Springer, v.~52, n.~14, p. 16775--16798, 2022.}
+
+\bibitem[Zheng et al. 2020]{dijkstra_3}
+\abntrefinfo{Zheng et al.}{ZHENG et al.}{2020}
+{ZHENG, W. et al. A routing-based repair method for digital microfluidic
+  biochips based on an improved dijkstra and improved particle swarm
+  optimization algorithm.
+\emph{Micromachines}, MDPI, Basel, Switzerland, v.~11, n.~12, p.~1052, 2020.
+ISSN 2072-666X.}
+
+\end{thebibliography}

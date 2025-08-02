@@ -1,0 +1,1007 @@
+% ----------------------------------------------------------
+\chapter{Resultados Parciais}\label{cap:desenvolvimento}
+% ----------------------------------------------------------
+%Para esse trabalho, deseja-se projetar um sistema embarcado que envolva comunicação, aquisição de dados e edge computing. A solução escolhida envolve o desenvolvido de um Robô Autônomo Móvel controlado por um microcontrolador, que recebe dados de origem e destino de seu movimento. Concomitantemente, o robô é capaz de calcular sua trajetória de maneira autônoma com base nos dados do ambiente adquiridos por seus sensores. Assim, a \autoref{tab:Req_Sol} representa a solução aplicada para cada requisito. 
+
+%\begin{table}[!htb]
+%	\centering
+%	\caption{\label{tab:Req_Sol}Requisitos e Soluções.}
+%	\begin{tabular}{|c|c|}
+%		\hline
+%		\textbf{Requisitos} & \textbf{Solução} \\ \hline
+%		Sistema Embarcado & Aplicar em Microcontrolador \\ \hline
+%		Comunicação & Envio de Partida, Origem e Destino \\ \hline
+%		Aquisição de Dados & Sensores - Sistema Observável \\ \hline
+%		Edge Computing & Cálculo da Trajetória do AMR \\ \hline
+%	\end{tabular}
+%\end{table}
+
+No presente capítulo, discutem-se as principais etapas realizadas no presente projeto, tais como: requisitos e especificações, modelagem e arquitetura de software e planejamento de trajetória. Na sequência, abordam-se cada uma dessas fases e seus procedimentos.
+
+% ----------------------------------------------------------
+\section{Requisitos e Especificações}
+% ----------------------------------------------------------
+%A especificação e os requisitos representam uma fase importante no desenvolvimento do projeto, sendo um processo fundamental que visa documentar de forma clara e organizada as características que o sistema deve apresentar, isto é, os requisitos funcionais, não funcionais e como se comportar em termos de desempenho e confiabilidade. Neste caso, os requisitos funcionais definem a saída do sistema em função das entradas, enquanto os requisitos não funcionais abordam aspectos como o tempo de resposta e eficiência.
+
+A especificação e os requisitos visam documentar as características que o sistema deve apresentar, isto é, as saídas esperadas do sistema em função das entradas, e características como tempo de resposta, desempenho e confiabilidade. 
+
+%Neste caso, os requisitos funcionais definem a saída do sistema em função das entradas, enquanto os requisitos não funcionais abordam aspectos como o tempo de resposta e eficiência. 
+
+%Dessa forma, o formulário de requisitos oferece uma visão estruturada e detalhada do sistema a ser desenvolvido, servindo como um guia para as etapas subsequentes do projeto, desde a modelagem até o planejamento de trajetória. A \autoref{tab:Tab_1} apresenta o formulário de requisitos para o AWMRT.
+
+%\begin{table}[h]
+%	\centering
+%	\caption{\label{tab:Tab_1}Formulário de Requisitos do Robô Autônomo Móvel Articulado.}	
+%	\begin{tabular}{l|p{11cm}}
+%		\thickhline
+%		\textbf{Nome} & Robô Autônomo Móvel Articulado\\ \hline %com Trailer Inteligente 
+%		\textbf{Propósito} & Sistema autônomo articulado com trailer e reboque, baseado em inteligência artificial e técnicas de aprendizado por reforço para geração de trajetórias. \\ \hline
+%		\textbf{Entradas} & Posição inicial e final do Robô fornecidas pelo usuário. \\ \hline
+%		\textbf{Saídas} & Trajetória e posição para o robô. Realizando ações de movimento e controle. \\ \hline
+%		\textbf{Funções} & Navegação autônoma em ambientes complexos, evitando obstáculos e encontrando rotas otimizadas. Transporte e movimentação entre diferentes pontos, com capacidade de adaptação a diferentes tipos e condições do ambiente. \\ \hline
+%		\textbf{Desempenho} & Geração automática de trajetória em tempo real. \\ \hline
+		%\textbf{Custo de fabricação} & Placa STM - Microprocessador ARM - R\$ 300,00; \newline Sensoriamento (Lidar e Ultrassônicos) - R\$ 350,00; \newline Montagem Física - R\$ 1000,00; \newline Atuadores (Motores) - R\$ 400,00; \newline Sistema de controle com Encoders - R\$ 100,00; \newline Baterias - R\$ 400,00). \newline \textbf{Total}: R\$ 2.550,00. \\ \hline
+		%\textbf{Alimentação} & Pack de baterias \\ \hline
+		%\textbf{Dimensões físicas/peso} & 40 x 90 cm - 5 a 10 kg \\ \thickhline
+%	\end{tabular}
+%\end{table}
+
+Do ponto de vista da especificação do sistema, podem-se destacar os seguintes pontos:
+
+\begin{itemize}
+	\item O sistema deve permitir ao usuário informar as coordenadas de início e destino da trajetória do robô.
+	\item O robô deve ser autônomo móvel com rodas e articulado.
+	\item O AWMRT deve planejar e seguir, de forma autônoma, uma rota adaptativa e livre de colisões até o destino.
+	\item O robô deve realizar a leitura contínua do ambiente para detectar obstáculos e atualizar sua rota em tempo real.
+	\item O sistema deve ser capaz de navegar de forma autônoma em ambientes complexos, evitando obstáculos e otimizando o trajeto.
+	\item A trajetória deve ser gerada e ajustada dinamicamente de acordo com as condições do ambiente.
+\end{itemize}
+
+
+%\begin{itemize}
+	%\item \textbf{Dados recebidos do usuário:} 
+%	\item O usuário deve fornecer dados de posição, em coordenadas, da posição inicial que o robô está e para qual posição ele deve ir.
+		%\item O usuário pode interromper o funcionamento do robô a qualquer momento desligando-o.
+		
+	%\item \textbf{Operações para satisfazer a requisição:} 
+%	\item O AWMRT deve planejar e seguir uma rota adaptativa sem colisões do ponto de origem fornecido pelo usuário até o seu ponto de chegada.
+	
+	
+	%\item \textbf{Operações em funcionamento:} 
+%	\item Sempre verificar e ler o ambiente ao redor para mapear as possíveis colisões. Em segundo plano, calcular e atualizar a trajetória do robô.
+		
+	%\item \textbf{Requisitos Funcionais:} 
+%	\item Navegação autônoma em ambientes complexos, sendo capaz de evitar obstáculos e encontrar rotas otimizadas para chegar ao destino.
+%	\item Receber do usuário posição de início e fim de trajetória.
+%	\item Movimentação entre pontos, com capacidade de adaptação a diferentes tipos e condições do ambiente.
+	
+	%\item \textbf{Requisitos Não Funcionais:} 
+%	\item Gerar uma trajetória em tempo real.% a cada 250 ms com um desvio máximo de 10 cm.
+		%\item Dimensão de 40 x 90 cm e peso de 5 a 10 kg.
+		
+%\end{itemize}
+
+%\begin{itemize}
+%    \item \textbf{Dados recebidos do usuário:} 
+%    \begin{itemize}
+%        \item O usuário deve fornecer dados de posição, em coordenadas, da posição inicial que o robô está e para qual posição ele deve ir.
+        %\item O usuário pode interromper o funcionamento do robô a qualquer momento desligando-o.
+%    \end{itemize}
+%    \item \textbf{Operações para satisfazer a requisição:} 
+%    \begin{itemize}
+ %       \item Conseguir planejar e seguir uma rota adaptativa sem colisões do ponto de origem fornecido pelo usuário até o seu ponto de chegada.
+ %   \end{itemize}
+ %   \item \textbf{Operações em funcionamento:} 
+%    \begin{itemize}
+%        \item Sempre verificar e ler o ambiente ao redor para mapear as possíveis colisões. Em segundo plano, calcular e atualizar a trajetória do robô.
+%    \end{itemize}
+%    \item \textbf{Requisitos Funcionais:} 
+%    \begin{itemize}
+%        \item Navegação autônoma em ambientes complexos, sendo capaz de evitar obstáculos e encontrar rotas otimizadas para chegar ao destino.
+%        \item Receber do usuário posição de início e fim de trajetória.
+%        \item Movimentação entre pontos, com capacidade de adaptação a diferentes tipos e condições do ambiente.
+%    \end{itemize}
+%    \item \textbf{Requisitos Não Funcionais:} 
+%    \begin{itemize}
+%    \item Gerar uma trajetória em tempo real.% a cada 250 ms com um desvio máximo de 10 cm.
+    %\item Dimensão de 40 x 90 cm e peso de 5 a 10 kg.
+%    \end{itemize}
+%\end{itemize}
+
+\section{Modelagem do Sistema}
+
+A modelagem permite a representação formal e abstrata dos componentes e comportamentos que compõem o sistema. No contexto do desenvolvimento de um Robô Autônomo Móvel Articulado, a modelagem facilita a compreensão das interações entre os subsistemas e a visualização dos requisitos. Para alcançar uma modelagem eficaz, diferentes tipos de modelos podem ser aplicados, dependendo das características específicas e das necessidades do sistema em questão. %A escolha do modelo adequado impacta diretamente na eficiência do design e na capacidade de atender aos requisitos funcionais e não funcionais definidos na fase de especificação.
+%Existem diversos tipos de modelagem que podem ser utilizados, cada um oferecendo uma abordagem distinta para capturar o comportamento do sistema. 
+
+%De maneira geral, ferramentas como casos de uso e diagramas de sequência podem ser utilizadas para mapear os requisitos e interações básicas do sistema. As Máquinas de Estados Finitos Comunicantes (CFSMs) são eficazes na modelagem de sistemas com estados discretos e comunicação entre componentes, enquanto o modelo de Fluxo de Dados (Data Flow) é ideal para sistemas que dependem de processamento sequencial ou paralelo de informações. As Redes de Petri oferecem uma abordagem gráfica e matemática para modelar sistemas concorrentes, permitindo uma análise detalhada de propriedades críticas como segurança e deadlock. Linguagens baseadas em eventos discretos são cruciais para sistemas que respondem a eventos em momentos específicos, enquanto as linguagens baseadas na arquitetura Von Neumann são amplamente utilizadas devido à sua flexibilidade e capacidade de manipulação direta de memória e dados. 
+
+%Existem diversos tipos de modelagem que podem ser aplicados no desenvolvimento de sistemas embarcados, cada um oferecendo uma abordagem específica para mapear os requisitos e interações básicas do sistema representando o comportamento do sistema. 
+Entre os principais tipos de modelagem estão as fases iniciais de design (\textit{Early Design Phases}), Máquinas de Estados Finitos Comunicantes (\textit{CFSMs}), modelagem por Fluxo de Dados (\textit{Data Flow}), Redes de Petri, linguagens baseadas em eventos discretos e linguagens baseadas na arquitetura Von Neumann \cite{marwedel2018embedded}. A escolha do tipo de modelagem a ser utilizada deve considerar as características e necessidades específicas do sistema em desenvolvimento, garantindo que os requisitos funcionais e não funcionais sejam atendidos.
+
+%Para o presente projeto, a \autoref{fig:Mod_Sis} apresenta um fluxograma para o funcionamento base do AWMRT. Neste caso, o robô deve receber os dados de entrada como a posição inicial, final e o comando de partida. Na sequência, deve realizar a leitura do ambiente para verificar possíveis colisões e então processar e planejar a sua trajetória. Posteriormente, o comando de atuação é enviado e espera-se o \textit{feedback} de posição para o sistema. Por fim, deve-se reiniciar a leitura do ambiente e verificar estado do robô para processar novos comandos de controle e movimento.
+
+%Na Figura \ref{fig:Mod_Sis}, descreve-se o fluxo de operação do software do AWMRT, desde a entrada dos dados até a movimentação do robô. A modelagem começa com o recebimento dos dados do usuário, que são processados para habilitar o robô, em seguida, realiza-se a leitura do ambiente para mapear sua posição e as condições ao seu redor. Os dados coletados são então analisados, e a informação sobre o estado (do ambiente e do robô) é utilizada para planejar a trajetória. Finalmente, a trajetória planejada é executada através do controle de movimentação do robô, que ajusta sua posição com base no \textit{feedback}.
+
+Na Figura \ref{fig:Mod_Sis}, apresenta-se o fluxograma que descreve a operação do software do AWMRT, desde a entrada de dados até a execução do movimento do robô. Inicialmente, o sistema recebe os dados do usuário, como a posição inicial, a posição final e o comando de partida. Esses dados são processados para habilitar o robô e iniciar seu funcionamento. Em seguida, o ambiente ao redor é lido por meio dos sensores, a fim de mapear obstáculos e determinar as condições ao redor do AWMRT para evitar possíveis colisões. As informações coletadas são analisadas e, com base no estado atual do ambiente e do próprio robô, realiza-se o planejamento da trajetória. Após essa etapa, o comando de movimentação é executado e o sistema utiliza o \textit{feedback} de posição para ajustar o deslocamento. O processo é então reiniciado, com nova leitura do ambiente e verificação do estado do sistema, permitindo o processamento de controle e movimento até que a posição final seja atingida.
+
+%Quanto à sua estrutura e projeto gráfico, segue as recomendações da ABNT para preparação de trabalhos acadêmicos, a NBR 14724, de 2011 \cite{NBR14724:2011}.
+%\begin{figure}[htb]
+%	\caption{\label{fig:Demo_Sis}Demonstração do Sistema.}
+%	\begin{center}
+%		\includegraphics[width=0.7\textwidth]{figuras/Modelagem Dinamica.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%Com base nisso, a modelagem do sistema é realizada e apresentada na \autoref{fig:Mod_Sis}.
+
+
+
+A modelagem é definida com as seguintes etapas:
+
+\begin{itemize}
+    \item \textbf{Início e Fim:}
+    \begin{itemize}
+        \item \textbf{Início:} Indica o ponto de partida do processo.
+        \item \textbf{Fim:} Indica a conclusão do processo após atingir a posição final.
+    \end{itemize}
+    
+    \item \textbf{Estados e Atividades:}
+    \begin{itemize}
+        \item \textbf{Robô Parado:} Estado inicial do robô.
+        \item \textbf{Entrada de Dados:} Onde o robô recebe dados de posição inicial, final e comando de partida.
+        \item \textbf{Leitura do Ambiente:} Atividade onde o robô utiliza sensores para entender o ambiente.
+        \item \textbf{Planejamento de Trajetória:} Planejamento da trajetória do robô para atingir a posição final e evitar colisões.
+        \item \textbf{Movimentação:} Atividade onde o robô se move conforme a trajetória planejada.
+        \item \textbf{Verifica se Posição Final Atingida:} Checagem se o robô chegou ao destino.
+    \end{itemize}
+    
+    \item \textbf{Interações com Componentes Externos:}
+    \begin{itemize}
+        %\item \textbf{Interface de Comunicação:} Recebe dados do usuário.
+        \item \textbf{Posição Inicial e Final:} Dados fornecidos pelo usuário.
+        \item \textbf{Sensores Lidar e Ultrassônico:} Usados para leitura do ambiente.
+    \end{itemize}
+    
+    \item \textbf{Decisões e Ciclos:}
+    \begin{itemize}
+        %\item \textbf{Planejamento de Trajetória:} Determina a trajetória a ser seguida pelo AMR.
+        \item \textbf{Ciclo de Replanejamento:} Se a posição final não for atingida, o processo retorna para leitura do ambiente e planejamento de trajetória.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+	\caption{\label{fig:Mod_Sis}Modelagem do Sistema.}
+	\begin{center}
+		\includegraphics[width=0.65\textwidth]{figuras/Modelagem_Sistema_v3.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+Por fim, a \autoref{fig:Trja_Plan} ilustra a modelagem do planejamento de trajetória do robô utilizando o aprendizado por reforço, nesse momento, com o algoritmo \textit{Q-Learning}.%\footnote{\textit{\textbf{Observação:} A descrição detalhada da técnica de aprendizado por reforço não está incluída no escopo deste projeto. Uma breve apresentação sobre a técnica é fornecida na \autoref{fig:Trja_Plan}}}.
+
+\begin{figure}[htb]
+	\caption{\label{fig:Trja_Plan}Planejamento de Trajetória.}
+	\begin{center}
+		\includegraphics[width=0.8\textwidth]{figuras/Planejamento_Trajetoria_V2.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+%\section{Modelagem do Software}
+
+%Na Figura \ref{fig:Modelagem_Software}, descreve-se o fluxo de operação do software do AWMRT, desde a entrada dos dados até a movimentação do robô. A modelagem começa com o recebimento dos dados do usuário, que são processados para habilitar o robô, em seguida, realiza-se a leitura do ambiente para mapear sua posição e as condições ao seu redor. Os dados coletados são então analisados, e a informação sobre o estado (do ambiente e do robô) é utilizada para planejar a trajetória. Finalmente, a trajetória planejada é executada através do controle de movimentação do robô, que ajusta sua posição com base no \textit{feedback}.
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Modelagem_Software}Modelagem do Software.}
+%	\begin{center}
+%		\includegraphics[width=\textwidth]{figuras/ModelagemSoftware2.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\newpage
+
+%\begin{figure}[htb!]
+%	\caption{\label{fig:Modelagem_Software2}Modelagem do Software.}
+%	\begin{center}
+%		\includegraphics[width=\textwidth]{figuras/ModelagemSoftware3.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\newpage
+
+\FloatBarrier  % Adiciona uma barreira para os floats
+
+\section{Arquitetura de Software do Sistema}
+\label{cap:arquitetura}
+
+Estruturou-se a arquitetura do sistema em camadas e em microsserviços, visando modularidade e facilidade de manutenção. A modularização em sistemas embarcados facilita o gerenciamento do sistema, permitindo que componentes sejam desenvolvidos e atualizados de forma independente. A divisão em camadas, combinada com a utilização de microsserviços, facilita a integração de novos elementos e a adaptação a diferentes requisitos sem a necessidade de reestruturações significativas, o que é particularmente vantajoso em sistemas de controle e monitoramento, como os utilizados em robótica autônoma \cite{marwedel2018embedded}. 
+
+A \autoref{fig:Arquitetura_Software} demonstra a arquitetura de software escolhida, sendo ela dividida em 4 camadas: Interface com o usuário, sensoriamento (com 3 microsserviços dos sensores: lidar, ultrassônico e encoder), processamento da trajetória e controle de movimento.
+
+%Arquitetura em Camadas e Microsserviços
+
+\textbf{Camada de Interface com o Usuário:}
+\begin{itemize}
+    \item \textbf{Função:} Receber o comando de partida, a posição inicial e final do robô pelo usuário e enviar esses dados para o processamento.
+\end{itemize}
+
+\textbf{Camada de Sensoriamento:}
+\begin{itemize}
+    \item \textbf{Função:} Capturar e processar dados dos sensores.
+    \item \textbf{Componentes:}
+    \begin{itemize}
+        \item Microsserviço do Lidar: Captura dados de distância e obstáculos.
+        \item Microsserviço do Ultrassônico: Captura dados de proximidade.
+        \item Microsserviço do Encoder: Captura dados de posição e movimento das rodas.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Camada de Processamento de Trajetória:}
+\begin{itemize}
+    \item \textbf{Função:} Integrar dados do ambiente, planejar a trajetória utilizando aprendizado por reforço e gerar comandos de movimento.
+\end{itemize}
+
+\textbf{Camada de Controle de Movimento:}
+\begin{itemize}
+    \item \textbf{Função:} Receber comandos da camada de processamento e controlar a movimentação do robô.
+\end{itemize}
+
+\begin{figure}[htb]
+	\caption{\label{fig:Arquitetura_Software}Arquitetura de Software do Sistema.}
+	\begin{center}
+		\includegraphics[width=0.6\textwidth]{figuras/arquitetura2.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\newpage
+
+%%\section{Hardware do Sistema}
+
+%O hardware do sistema, ilustrado na \autoref{fig:hardware}, é composto por diversos componentes interconectados que garantem o funcionamento do AMR. A interface de comunicação recebe os dados fornecidos pelo usuário e os transmite ao microprocessador STM32F407G. Por sua vez, esse microprocessador processa as informações recebidas junto aos dados capturados pelos sensores (LIDAR, ultrassônicos e encoders), permitindo uma compreensão detalhada do ambiente. Com base nesse processamento, o microprocessador controla os motores, orientando os movimentos do robô de maneira precisa e eficiente. Nesse meio, os sensores desempenham um papel crucial ao monitorar continuamente o ambiente e fornecer feedback em tempo real, assegurando que o robô responda adequadamente às diversas situações. Além disso, os motores executam as ações conforme as instruções do microprocessador, possibilitando os deslocamentos e manobras necessários para as tarefas designadas. Ademais, todo o sistema é alimentado por um \textit{pack} de baterias gerenciadas por um BMS (\textit{Battery Management System}).
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:hardware}Hardware do Sistema.}
+%	\begin{center}
+%		\includegraphics[width=\textwidth]{figuras/Hardware2.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%A seguir, são descritos cada um dos componentes de hardware do sistema.
+
+%\subsection{Microcontrolador STM32F407G-DISC1}
+%O STM32F407G-DISC1 é uma escolha robusta devido ao seu núcleo ARM Cortex-M4, que oferece alto desempenho e eficiência energética. Ele possui uma ampla capacidade de memória, com 1 MB de Flash e 192 KB de RAM, sendo ideal para gerenciar múltiplas tarefas simultâneas e o processamento de dados dos sensores. Além disso, conta com até seis interfaces UART/USART, permitindo uma comunicação eficiente com diversos periféricos.
+
+%\subsection{Interface de Comunicação Modbus RTU}
+%O protocolo de comunicação serial Modbus RTU é amplamente utilizado na automação industrial. Dessa forma, pode estabelecer a comunicação entre o microcontrolador e outros dispositivos que controlam o AMR, trazendo confiabilidade e eficiência para este projeto.
+
+%\subsection{Comunicação Bluetooth}
+%A comunicação via Bluetooth para o AMR deve-se à necessidade de um controle remoto confiável e eficiente à distância. Esse protocolo permite interação sem fio entre o AMR e dispositivos de controle, como smartphones ou tablets, facilitando operações como direcionamento, ajustes de velocidade e monitoramento em tempo real.
+
+%O módulo HM-10 é particularmente adequado devido à sua eficiência energética superior, utilizando Bluetooth \textit{Low Energy} (BLE), que maximiza a vida útil da bateria. Além disso, o HM-10 suporta operações tanto em modo mestre quanto escravo, oferecendo flexibilidade para futuras expansões ou modificações no projeto. Sua compatibilidade com dispositivos modernos facilita a integração com sistemas de controle e monitoramento baseados em aplicativos móveis.
+
+%\subsection{Sensor Lidar e Ultrassônico}
+%O Lidar é essencial para mapeamento e navegação precisos, enquanto os sensores ultrassônicos são úteis para evitar colisões a curta distância, complementando o Lidar. 
+
+%Para o Lidar, o RPLIDAR A1M8 da SLAMTEC é uma opção comum e compatível com o STM32 via UART. Para sensores ultrassônicos, o HC-SR04 é uma escolha popular e fácil de interfacear via GPIOs.
+
+%\subsection{Motor DC e Encoders}
+%A escolha de motores DC com encoders é motivada pela necessidade de controle preciso de movimento e feedback em tempo real. Os motores DC equipados com encoders fornecem informações detalhadas sobre posição e velocidade, permitindo ajustes finos e responsivos no controle do robô. Isso é essencial para a navegação em ambientes complexos, onde a precisão do movimento é crucial para evitar obstáculos e alcançar destinos específicos. O motor DC oferece alto torque e robustez, sendo compatível com o STM32F407G. É necessário um driver de motor (como o L298N ou DRV8833) para controlar a direção e a velocidade do motor através de PWM.
+
+%\subsection{Bateria}
+%Para garantir uma operação prolongada do \textit{Autonomous Mobile Robot}, escolhe-se um \textit{pack} de baterias de íon-lítio configurado em 3S, fornecendo 12V e 10Ah. Essa bateria fornece a energia necessária para sustentar o funcionamento contínuo do robô. Adicionalmente, para compatibilizar a tensão de 12V com os requisitos de tensão dos diferentes componentes, opta-se pelo uso de reguladores \textit{step-down} eficientes para converter 12V para 3.3V e 5V, conforme necessário. Isso assegura que todos os componentes, incluindo o microcontrolador, sensores e módulos de comunicação, sejam alimentados de forma segura e eficiente, mantendo a estabilidade do sistema e maximizando o desempenho e a vida útil da bateria.
+
+%\subsection{BMS 3S 12V 18650 10A (Battery Management System)}
+%Um \textit{BMS (Battery Management System)} é essencial para garantir a segurança, eficiência e longevidade de baterias de íon-lítio. Ele monitora e protege as células da bateria contra condições adversas, como sobrecarga, sobredescarga e correntes excessivas, além de balancear as tensões entre as células. Isso é importante para prevenir falhas, maximizar o desempenho e prolongar a vida útil do \textit{pack} de baterias. O BMS 3S 12V 18650 10A gerencia o \textit{pack} de baterias de íon-lítio configurado em 3S (três células em série) com tensão nominal de 12V e capacidade de 10Ah.
+
+%Dentre as principais vantagens do BMS, destacam-se:
+%\begin{itemize}
+ %   \item \textbf{Proteção contra Sobrecarga:} Monitora a tensão de cada célula e interrompe o carregamento quando a tensão máxima segura é atingida.
+%    \item \textbf{Proteção contra Sobredescarga:} Desliga a carga se a tensão de qualquer célula cair abaixo do limite seguro, prevenindo danos à bateria.
+%    \item \textbf{Proteção contra Sobrecorrente:} Limita a corrente de saída para evitar danos aos componentes e sobreaquecimento.
+%    \item \textbf{Balanceamento de Células:} Mantém todas as células do \textit{pack} em equilíbrio de tensão, garantindo uma vida útil mais longa e uma operação mais segura.
+%\end{itemize}
+
+%\subsection{Avaliação de Energia e Memória}
+%\textbf{Energia:} O STM32F407G possui baixo consumo de energia, mas a alimentação geral do sistema deve considerar os motores e sensores, que são os principais consumidores. Uma alimentação de 12V, com capacidade suficiente para suportar todos os componentes, é adequada.
+
+%\textbf{Memória:} A memória disponível no STM32F407G (1 MB de Flash e 192 KB de RAM) é adequada para a essa aplicação, incluindo o processamento dos dados do Lidar e dos sensores ultrassônicos, o gerenciamento de comunicação e o controle dos motores.
+
+%\subsection{Necessidade de Conversor AD}
+%O STM32F407G já inclui conversores AD internos (12 bits, até 16 canais), que podem ser utilizados para ler sensores analógicos, se necessário. Caso os sensores sejam todos digitais (como normalmente são os Lidars e os ultrassônicos HC-SR04), não será necessário um conversor AD adicional.
+
+%\subsection{Microcontrolador STM32F407G-DISC1 x ESP32}
+%Considerando a necessidade de comunicação via Bluetooth e o processamento de trajetórias, o STM32F407G-DISC1 é a escolha mais indicada devido à sua maior capacidade de memória, melhor suporte para tarefas de tempo real e maior flexibilidade em termos de interfaces de comunicação e periféricos. A necessidade de módulos adicionais para Bluetooth é compensada pelo seu desempenho robusto em aplicações críticas e complexas. %Por outro lado, se a prioridade for simplificar a comunicação sem fio com menor custo e complexidade de hardware, o ESP32 pode ser uma opção viável, especialmente em projetos menos exigentes em termos de processamento.
+
+%\section{Programação do Microcontrolador}
+
+%A programação do microcontrolador é um aspecto relevante no desenvolvimento do Robô Móvel Autônomo. O objetivo é implementar um controle eficiente, que permita ao sistema operar em tempo real, gerenciando múltiplas tarefas simultâneas e assegurando a interação correta entre os componentes do hardware. Dessa forma, na sequência descrevem-se os princípios importantes da programação do microcontrolador.
+
+%\subsection{Estruturação do Código para Controle do AMR}
+
+%Para a programação do microcontrolador STM32F407G, propõe-se a utilização do sistema operacional de tempo real FreeRTOS, essencial para o gerenciamento de multitarefas críticas no ambiente de um robô móvel autônomo (AMR). O FreeRTOS oferece funcionalidades robustas que otimizam a eficiência e a resposta do sistema, garantindo que cada componente operacional, desde a leitura de sensores até o controle de movimento, seja executado de forma eficaz e dentro dos requisitos de tempo real. Escolhe-se este sistema operacional devido à sua capacidade de priorizar tarefas, gerenciar recursos de maneira eficiente e proporcionar um ambiente controlado para operações concorrentes, o que é crucial para manter a integridade e a performance do sistema robótico em situações dinâmicas e desafiadoras.
+
+%\subsection{Configuração Inicial do Sistema}
+%\subsubsection{Configuração do Hardware}
+%Inicialmente, procede-se à configuração dos periféricos necessários, tais como:
+%\begin{itemize}
+%    \item \textbf{GPIOs:} Configurados para entrada/saída conforme as necessidades de interação com sensores e atuadores.
+%    \item \textbf{UART:} Estabelecimento da comunicação serial para interfaces de usuário ou outros sistemas embarcados.
+%    \item \textbf{ADC:} Utilização para leituras analógicas, essencial para sensores que fornecem saída analógica.
+%    \item \textbf{Timers:} Emprego para funções de contagem e medição de intervalos temporais.
+%\end{itemize}
+
+%\subsubsection{Inicialização do FreeRTOS}
+%Para a inicialização do FreeRTOS, são configurados:
+%\begin{itemize}
+%    \item \textbf{Tasks:} Criação de tarefas para as diversas funções do sistema.
+%    \item \textbf{Semáforos e Mutexes:} Controle de acesso a recursos compartilhados.
+%\end{itemize}
+
+%\subsection{Definição de Tarefas}
+%O sistema é decomposto em tarefas conforme as camadas da arquitetura, descrita na \autoref{cap:arquitetura}, cada uma responsável por uma parte específica do funcionamento do AMR:
+%\begin{itemize}
+%    \item \textbf{Task de Leitura de Sensores:} Responsável pela coleta contínua de dados dos sensores Lidar, Ultrassônico e Encoder. \textbf{Prioridade: Alta.}
+%    \item \textbf{Task de Planejamento da Trajetória:} Processamento dos dados coletados para atualização de estado e planejamento de trajetória. \textbf{Prioridade: Média.} %Processamento de Dados
+%    \item \textbf{Task de Controle de Movimento:} Execução dos comandos de deslocamento baseados no planejamento. \textbf{Prioridade: Alta.}
+%    \item \textbf{Task de Interface com Usuário:} Gerenciamento das interações entre o usuário e o sistema. \textbf{Prioridade: Média.}
+%\end{itemize}
+
+%\subsection{Sincronização e Comunicação Inter-Tarefas}
+%A integração entre tarefas é realizada utilizando:
+%\begin{itemize}
+%    \item \textbf{Semáforos:} Para o gerenciamento de recursos críticos, como o acesso aos sensores e unidades de comunicação.
+%\end{itemize}
+
+%\subsection{Gerenciamento de Interrupções}
+%As interrupções são configuradas para responder a eventos de hardware urgentes, como a presença de objetos no caminho do AMR, garantindo a precisão na localização e movimentação do robô.
+
+%\subsection{Execução e Controle pelo FreeRTOS}
+%Após a configuração, o controle do programa é transferido para o escalonador do FreeRTOS, que gerencia a execução das tarefas conforme suas prioridades e necessidades operacionais.
+
+%\subsection{Ambiente de Programação}
+%Opta-se pela realização da programação com a IDE STM32CubeIDE, devido à sua integração com o microcontrolador STM32F407G, o que facilita o desenvolvimento por sua compatibilidade direta. Além disso, o STM32CubeMX, integrado ao STM32CubeIDE, permite a configuração dos periféricos, simplificando a inicialização do hardware. Adicionalmente, o STM32CubeIDE oferece ferramentas de depuração avançadas, que permitem uma análise detalhada e em tempo real do sistema, essencial para identificar e corrigir problemas durante o desenvolvimento. Por fim, a ampla documentação, tutoriais e exemplos disponíveis para essas ferramentas proporcionam um suporte eficaz ao desenvolvimento.
+
+%\section{Avaliação e Validação}
+
+%A avaliação e validação de sistemas embarcados visam garantir a eficácia, eficiência e confiabilidade de tais sistemas. Esses processos asseguram que os requisitos especificados e o funcionamento do projeto seja conforme o esperado. A avaliação envolve a análise de desempenho, consumo de energia, confiabilidade, segurança, enquanto a validação se concentra em confirmar que o sistema cumpre os critérios de projeto através de testes e simulações.
+
+%\subsection{Avaliação de Desempenho}
+
+%A avaliação de desempenho em sistemas embarcados é utilizada para garantir que as aplicações atendam às exigências de tempo real e de operação eficiente. Nesse meio, ela visa prever o comportamento do sistema sob diferentes condições operacionais, focando particularmente nos cenários de pior caso. Esse tipo de análise é crucial para sistemas ciberfísicos, onde garantir que o sistema possa cumprir os requisitos em todas as situações possíveis é fundamental para a confiabilidade e segurança.
+
+%No projeto deste AMR, a avaliação de desempenho se aplica diretamente na análise dos tempos de execução das tarefas críticas, como planejamento de trajetória e identificação de obstáculos. Utilizando técnicas como a estimativa do pior tempo de execução (WCET), é possível determinar se o AMR conseguirá processar informações em tempo real e reagir adequadamente ao ambiente dinâmico em que opera, visando atender aos requisitos operacionais e de segurança.%A aplicação de ferramentas específicas para análise de desempenho, permitirá identificar e otimizar os pontos críticos do sistema, visando atender aos requisitos operacionais e de segurança.
+
+%\subsection{Métricas de Qualidade}
+
+%Dentre as principais métricas destacam-se o Erro Médio Quadrático (MSE), o Erro Médio Absoluto (MAE) e a Razão Sinal-Ruído de Pico (PSNR), cada uma dessas métricas oferece uma perspectiva sobre a precisão dos dados processados. Neste caso, as métricas de qualidade podem ser aplicadas para avaliar a precisão dos dados de sensores utilizados para navegação e detecção de obstáculos. Por exemplo, o MSE e o MAE podem ser utilizados para medir a diferença entre as leituras reais e as esperadas dos sensores, permitindo ajustes no processamento de dados para melhorar a precisão das decisões tomadas pelo robô.
+
+%Além das métricas tradicionais, o critério de Qualidade de Experiência (QoE) também pode ser aplicado no contexto do AMR. A QoE refere-se à experiência geral do usuário ao interagir com o sistema, englobando todos os aspectos percebidos que podem influenciar a satisfação do usuário. A QoE pode ser estimada por meio de várias métricas que avaliam, por exemplo, a responsividade do sistema ao comando do usuário, a precisão com que o robô segue as trajetórias planejadas e a confiabilidade na detecção e desvio de obstáculos.
+
+%\subsection{Modelos de Energia e Potência}
+
+%Os modelos de energia e potência podem ser utilizados para prever e gerenciar o consumo de energia do sistema, um exemplo é o modelo de energia baseado em instruções, que avalia o consumo de energia associando um custo energético específico a cada instrução executada pelo processador. Este modelo permite prever o consumo de energia com base na análise das instruções executadas durante o funcionamento do sistema. Outro exemplo é o modelo de consumo de energia de memória, que se concentra na análise do impacto que diferentes operações de memória, como leituras e gravações, têm no consumo total de energia do sistema.
+
+%O consumo de energia no pior caso (WCEC) de um sistema embarcado é calculado como o máximo do consumo de energia para todas as entradas e estados iniciais, sendo particularmente relevante no contexto do design de sistemas de baterias. Além disso, os modelos de potência ajudam a prever as condições de operação em cenários de pior caso, garantindo que o robô possa funcionar em cargas de trabalho máximas. O consumo de potência no pior caso (WCPC) é calculado como o máximo do consumo de potência para todas as entradas e estados iniciais, sendo crucial para o dimensionamento dos componentes físicos do sistema, como a interconexão e a fonte de alimentação.
+
+%Aplicar esses modelos no projeto do AMR permite estimar e otimizar o uso de energia pelo processador STM32F407G e pelos sensores lidar e ultrassônicos, visando maximizar eficiência energética durante a navegação e a detecção de obstáculos. Por exemplo, ao utilizar o modelo de energia baseado em instruções, seria possível identificar instruções que consomem mais energia e explorar alternativas de implementação que minimizem esse consumo, prolongando assim a vida útil da bateria do robô.
+
+%\subsection{Modelos Térmicos}
+
+%Os modelos térmicos tem como objetivo avaliar a dissipação de calor em sistemas embarcados, permitindo prever o comportamento térmico dos componentes ao longo do tempo. Nesse contexto, é possível calcular a temperatura de cada componente com o modelo de resistência térmica, que utiliza a analogia entre resistências elétricas e térmicas para modelar o fluxo de calor através dos componentes. Também é possível simular a temperatura do sistema com o modelo térmico de rede RC, que é uma extensão do modelo de resistência térmica. Neste modelo, a capacidade térmica é adicionada ao sistema, permitindo a análise do comportamento térmico dinâmico ao longo do tempo. No projeto do AMR, a aplicação de modelos térmicos pode ser utilizada para verificar se os componentes do robô, como o processador STM32F407G e os módulos de sensor lidar e ultrassônico, operam dentro dos limites térmicos. Essa gestão da dissipação de calor pode evitar o superaquecimento, que pode comprometer tanto a precisão dos sensores quanto a integridade dos circuitos eletrônicos.
+
+%\subsection{Confiabilidade e Análise de Risco}
+
+%A confiabilidade é definida como a probabilidade de um sistema operar sem falhas durante um intervalo de tempo específico, enquanto a análise de risco avalia os potenciais danos que poderiam resultar de falhas, considerando tanto a severidade quanto a probabilidade desses eventos.
+
+%Dessa forma, a confiabilidade pode ser analisada para garantir que o AMR possa operar de maneira consistente. Técnicas como a Análise de Árvore de Falhas (Fault Tree Analysis - FTA) e a Análise de Modo de Falha e Efeitos (Failure Mode and Effect Analysis - FMEA) podem ser aplicadas para identificar potenciais falhas nos componentes do AMR e avaliar o impacto dessas falhas no desempenho geral do robô. Por exemplo, a FMEA poderia ser usada para calcular a probabilidade de falhas específicas, como uma falha no sensor ultrassônico, e suas consequências para o robô.
+%Além disso, a confiabilidade do sistema pode ser quantificada usando métricas como o Tempo Médio Entre Falhas (MTBF) e a Taxa de Falhas (Failure Rate).% Estas métricas são essenciais para prever a durabilidade do sistema e planejar a manutenção preventiva.
+
+%\subsection{Simulação}
+
+%A simulação é uma técnica para a avaliação e validação de projetos de sistemas embarcados, que permite antecipar o comportamento do sistema em diferentes cenários operacionais sem a necessidade de construir fisicamente o sistema completo. No contexto do Robô Autônomo Móvel, a simulação pode ser usada para testar e validar os algoritmos de planejamento de trajetória e detecção de obstáculos antes da implementação em hardware real. Simulações detalhadas podem ajudar a identificar e corrigir problemas de desempenho, como tempos de resposta insuficientes ou consumo excessivo de energia.
+
+%\subsection{Prototipagem Rápida e Emulação}
+
+%A prototipagem rápida e a emulação são abordagens para a verificação antecipada de funcionalidades e a identificação de falhas em um estágio inicial do projeto. Essas técnicas podem ser aplicadas para testar componentes críticos, como os sensores lidar e ultrassônicos, em ambientes simulados que se aproximam das condições reais de operação. A prototipagem rápida permite que o sistema seja avaliado com componentes aproximados do produto final, possibilitando ajustes antes da fabricação definitiva. Por outro lado, a emulação pode substituir partes do sistema por modelos enquanto o restante é testado em condições de aplicação, proporcionando uma análise detalhada do desempenho do robô em cenários complexos.
+
+%\subsection{Verificação Formal}
+
+%A verificação formal é um processo que utiliza a linguagem matemática para provar a correção de um sistema, garantindo que ele atenda a todas as especificações sem erros. Neste contexto, a lógica proposicional (Propositional logic) é o nível mais básico, lidando com proposições simples e suas combinações por meio de operadores lógicos. A lógica de primeira ordem (First Order Logic - FOL) expande esse conceito, permitindo o uso de quantificadores e a definição de relações entre objetos, oferecendo uma maior expressividade. Por fim, a lógica de ordem superior (Higher Order Logic - HOL) permite a quantificação sobre funções e é usada para verificar sistemas complexos e altamente expressivos. Portanto, essas formas de lógica podem ser aplicadas ao projeto para garantir que os algoritmos de planejamento, atuação e controle funcionem corretamente em todas as condições operacionais do AMR.
+
+%\section{Otimização}
+
+%A otimização em sistemas embarcados é uma prática para maximizar o desempenho, minimizar o consumo de recursos e garantir que o sistema atenda aos requisitos específicos de eficiência. Existem diversas técnicas de otimização que abrangem desde otimizações em alto nível, como transformações de loops e gerenciamento de concorrência em tarefas, até técnicas mais avançadas, como a compilação consciente de energia e o gerenciamento térmico dinâmico. Essas abordagens visam aprimorar a eficiência tanto no nível de software quanto no de hardware, garantindo que os sistemas embarcados operem de maneira otimizada em termos de velocidade, consumo de energia e utilização de memória. No entanto, é importante manter um equilíbrio entre legibilidade e otimização, embora seja tentador otimizar o código desde cedo, isso pode dificultar a compreensão e a manutenção do sistema.
+
+%\subsection{Otimizações de Alto Nível}
+
+%Otimizações de alto nível são técnicas aplicadas ao código-fonte de sistemas embarcados antes ou durante as fases iniciais de compilação, visando melhorar a eficiência do software. Essas otimizações incluem transformações simples de loops, como o \textit{loop unrolling}, que expande os loops para reduzir a sobrecarga de controle, o \textit{loop fusion} e o \textit{loop fission}, que combinam ou dividem loops para melhorar a localidade de dados. O \textit{loop permutation} também é usado para reordenar loops, maximizando a reutilização de elementos em cache. Concomitantemente, o \textit{loop tiling/blocking} é uma técnica que divide loops em blocos menores para melhorar a utilização da memória cache. Por sua vez, o \textit{loop splitting} separa casos regulares de exceções, facilitando a otimização do código. 
+
+%Além disso, a conversão de ponto flutuante para ponto fixo pode ser aplicada para reduzir o consumo de energia e aumentar a velocidade de execução, ao substituir operações de ponto flutuante por operações de ponto fixo, que são menos custosas em termos computacionais. Por fim, \textit{array folding} é outra técnica que envolve a reorganização de arrays para melhorar a localidade de dados.
+
+%Para o AMR, essas técnicas podem ser aplicadas com o intuito de otimizar os algoritmos, garantindo um uso mais eficiente dos recursos computacionais e, consequentemente, um melhor desempenho do robô em tempo real.
+
+%\subsection{Gestão de Concorrência a Nível de Tarefa}
+
+%A gestão de concorrência a nível de tarefa permite a manipulação otimizada das tarefas, minimizando a sobrecarga e maximizando o uso dos recursos disponíveis. Neste caso, abordam-se técnicas como a fusão e divisão de tarefas. A fusão de tarefas é utilizada quando uma tarefa é a predecessora imediata de outra, sem que existam outras predecessoras, o que reduz a sobrecarga associada às mudanças de contexto. Por outro lado, a divisão de tarefas é vantajosa quando uma tarefa retém recursos enquanto espera por entradas, permitindo que parte dela seja executada antes que a entrada esteja disponível, aumentando a liberdade de agendamento e o uso eficiente dos recursos.
+
+%No projeto do AMR, a gestão de concorrência a nível de tarefa pode otimizar a navegação e o controle do robô. Pode-se aplicar a fusão de tarefas ao combinar a leitura dos sensores com o planejamento de trajetória, reduzindo a sobrecarga de contexto e melhorando a reação a obstáculos.
+
+%\subsection{Compiladores para Sistemas Embarcados}
+
+%Os compiladores para sistemas embarcados adaptam às restrições e características específicas das arquiteturas na geração de código otimizado. Esses compiladores podem aplicar técnicas de otimização para melhorar o desempenho e também a eficiência energética. Um exemplo é a compilação consciente de energia, que seleciona e agenda instruções de forma a minimizar o consumo energético, reduzindo transições desnecessárias e utilizando instruções de baixo consumo. Além disso, o uso eficiente da hierarquia de memória também pode ser utilizado, com estratégias que alocam dados e instruções em memórias rápidas e de baixo consumo, para acelerar o acesso a informações críticas.
+
+%Dessa forma, no projeto do AMR, essas técnicas podem maximizar a eficiência do sistema. A compilação consciente de energia pode ser utilizada para prolongar a vida útil da bateria e a otimização da hierarquia de memória, pode melhorar a velocidade de processamento dos dados dos sensores lidar e ultrassônicos, garantindo que o AMR responda rapidamente a mudanças no ambiente.
+
+%\subsection{Gerenciamento de Energia e Térmico}
+
+%O gerenciamento de energia e térmico é uma prática para garantir a eficiência energética e a longevidade dos componentes. Pode-se destacar técnicas como \textit{Dynamic Voltage and Frequency Scaling (DVFS)}, que ajusta dinamicamente a tensão e a frequência do processador para equilibrar o desempenho com o consumo de energia. E também a técnica \textit{Dynamic Power Management (DPM)}, que coloca componentes do sistema em estados de economia de energia durante períodos de inatividade. Além disso, o gerenciamento térmico é crucial, especialmente em sistemas onde o aquecimento excessivo pode comprometer o desempenho e a segurança, sendo necessário o monitoramento em tempo real das temperaturas para ajustar a dissipação de calor de forma eficaz.
+
+%No contexto do AMR embarcado, o DVFS pode ser utilizado para reduzir o consumo de energia durante tarefas menos intensivas, enquanto o DPM pode prolongar a vida útil da bateria ao colocar componentes em modos de baixa energia quando o robô está em espera ou realizando tarefas simples. O gerenciamento térmico assegura que o AMR não sofra de superaquecimento, o que pode afetar a precisão dos sensores e a operação geral do sistema.
+
+%\section{Teste}
+
+%Por fim, a etapa de teste em sistemas embarcados verifica se o projeto atende aos requisitos especificados sob as condições previstas. O processo de teste envolve uma variedade de métodos e ferramentas que são aplicados desde a fase de desenvolvimento até a implementação final do sistema. Isso inclui a execução de testes unitários, testes de integração e testes de sistema, bem como a utilização de simulações e a injeção de falhas para avaliar a robustez. A abordagem de teste permite identificar e corrigir falhas potenciais, viabilizando o funcionamento de maneira segura no ambiente operacional.
+
+%\subsection{Escopo}
+
+%O conceito de escopo dentro do âmbito dos testes, refere-se ao processo de assegurar que um sistema embarcado comporta-se conforme esperado antes e após sua fabricação. Esse conceito é crucial tanto na fase de testes de fabricação quanto nos testes em campo, onde o sistema já está em uso pelo cliente. Nesse sentido, o principal objetivo é identificar sistemas que não foram fabricados corretamente ou que podem gerar falhas posteriores. %Desse modo, os testes incluem uma série de ações, tais como a geração de padrões, a própria aplicação do teste, a observação das respostas e a comparação de resultados.
+
+%Aplicando esse conceito ao AMR, o escopo dos testes deve abranger as funcionalidades para garantir que o robô opere em seu ambiente de aplicação. Os testes devem garantir não apenas o comportamento funcional, mas também a segurança e a robustez do sistema. Assim, o escopo do teste do AMR pode incluir:
+
+%\begin{itemize}
+ %   \item Verificação da Navegação Autônoma e Planejamento de Trajetórias: Testar a capacidade do robô de planejar e seguir trajetórias otimizadas em tempo real, evitando obstáculos e recalculando rotas conforme necessário.
+%    \item Teste dos Sensores: Garantir que os sensores forneçam dados precisos e em tempo hábil para a navegação e detecção de obstáculos.
+%    \item Desempenho de Controle de Movimento: Avaliar se os motores e encoders respondem corretamente aos comandos de controle, mantendo a precisão necessária para movimentação segura.
+%\end{itemize}
+
+%\subsection{Procedimentos de Teste}
+
+%Os procedimentos de teste são um processo para validar a operação correta de sistemas embarcados. Esse processo inclui a geração de padrões de teste baseados em modelos de falhas, a aplicação desses padrões ao dispositivo em teste (DUT), a observação das respostas do sistema e, finalmente, a comparação dos resultados observados com os resultados esperados. Esses procedimentos garantem que o sistema funcione conforme os requisitos especificados e sejam identificadas quaisquer falhas potenciais antes da implementação final.
+
+%Aplicando esses conceitos ao AMR, os procedimentos de teste asseguram que o robô seja capaz de operar de maneira segura e eficiente. Através da criação e aplicação de cenários de teste que simulam condições extremas ou adversas, é possível avaliar a capacidade do AMR de lidar com essas situações. A observação e a comparação dos resultados garantem que o AMR atenda aos critérios de precisão de navegação, resposta a obstáculos e eficiência energética, essenciais para o seu desempenho confiável em aplicações reais.
+
+%\subsection{Avaliação de Conjuntos de Padrões de Teste e Robustez do Sistema}
+
+%A avaliação dos conjuntos de padrões de teste se concentra na métrica de cobertura de falhas, que quantifica a eficácia dos padrões de teste em detectar possíveis falhas dentro de um sistema. Sendo a cobertura de falhas dada pela razão entre o número de falhas detectáveis para um determinado conjunto de padrões de teste pelo número de falhas possíveis devido ao modelo de falha, um alto índice de cobertura de falhas é essencial para garantir a confiabilidade do sistema, especialmente em aplicações críticas. %Além disso, a robustez do sistema é avaliada por meio de simulações de falhas e injeções de falhas, que permitem prever como o sistema se comportará sob condições adversas ou inesperadas. 
+
+%Além da cobertura de falhas, a robustez do sistema é avaliada por meio de técnicas como simulações e injeções de falhas. As simulações visam prever como o sistema reagiria a determinados problemas, utilizando modelos computacionais para recriar cenários adversos sem a necessidade de testá-los em um ambiente físico real. Já a injeção de falhas envolve a introdução deliberada de defeitos no sistema ou em seu ambiente, sob condições controladas, para observar diretamente seu comportamento e verificar se ele pode continuar operando de maneira segura e eficaz.
+
+%Além da cobertura de falhas, a robustez do sistema é avaliada por meio de técnicas como simulações de falhas e injeções de falhas. As simulações de falhas consistem em prever como o sistema reagiria a determinadas falhas, usando modelos computacionais para simular cenários de falha sem a necessidade de executar essas falhas em um ambiente físico real. Já a injeção de falhas envolve a introdução deliberada de falhas dentro ou no ambiente de um sistema, em condições controladas, para observar diretamente o seu comportamento e verificar se ele pode continuar operando de maneira segura e eficaz. 
+
+%No caso do AMR, a avaliação dos conjuntos de padrões de teste deve assegurar que o robô seja capaz de identificar e mitigar falhas que possam ocorrer durante a operação. A robustez do AMR deve ser validada por meio de simulações que reflitam cenários reais de falha, como a perda de sinal de um sensor ou defeito de um motor.
+
+%\subsection{Projeto para Testabilidade}
+
+%Definido como uma prática fundamental para facilitar o processo de teste em sistemas embarcados, o projeto para testabilidade (\textit{Design for Testability - DfT}) envolve a incorporação de características específicas no design do sistema que tornam mais fácil a geração, aplicação e verificação de padrões de teste. Essa abordagem permite que potenciais falhas sejam detectadas e corrigidas de maneira mais eficiente durante o desenvolvimento e a operação do sistema. Um exemplo clássico de DfT é o uso de \textit{scan design}, onde \textit{flip-flops} são organizados em cadeias de deslocamento serial, possibilitando que estados específicos do sistema sejam carregados e observados de forma controlada e sistemática. Isso facilita a análise e a correção de falhas internas, melhorando a confiabilidade e a robustez do sistema.
+
+%Dentro deste contexto, a técnica de geração de padrões de teste pseudoaleatórios (\textit{Pseudo-Random Test Pattern Generation}) destaca-se como uma metodologia utilizada para criar padrões de teste aplicados de maneira que cobrem uma ampla variedade falhas no sistema. Esta técnica é crucial para explorar cenários de falha com um esforço computacional relativamente baixo, garantindo uma boa cobertura dos possíveis estados do sistema. Por outro lado, o observador de bloco lógico integrado (\textit{Built-In Logic Block Observer - BILBO}) é uma abordagem que integra funções de teste diretamente no hardware do sistema, permitindo que blocos lógicos atuem como geradores de padrões de teste e verificadores de resposta. O BILBO facilita a realização de auto-verificações periódicas, tornando o processo de detecção e isolamento de falhas mais eficiente e autossuficiente.
+
+%Aplicando esses conceitos no AMR, a implementação de DfT, incluindo a geração de padrões de teste pseudoaleatórios, permite testar diversas combinações de sinais dos sensores e comandos dos atuadores, verificando a capacidade do robô de lidar com condições operacionais inesperadas.
+
+%\subsection{Hardware-in-the-loop (HIL)}
+
+%A simulação de \textit{hardware-in-the-loop} é uma técnica de simulação em tempo real utilizada para testar e validar o design de controladores ao os expor a estímulos virtuais que replicam condições reais de operação. No contexto do Robô Autônomo Móvel, a simulação HIL pode ser usada para verificar como o controlador do AMR responde a diferentes cenários simulados, como obstáculos inesperados ou variações no terreno, sem a necessidade de realizar esses testes diretamente no hardware físico. Isso permite ajustes no comportamento do controlador, garantindo que ele possa operar de maneira eficaz e segura quando inserido no ambiente físico real. Além disso, a simulação HIL pode ser utilizada para validar o modelo do sistema físico, assegurando que os comportamentos simulados correspondem às expectativas e requisitos do sistema antes da implementação final.
+
+\section{Planejamento de Trajetória}
+
+Com o intuito de observar o planejamento de trajetórias utilizando o aprendizado por reforço, elaborou-se uma simulação com o software ROS2 Jazzy.
+Inicialmente, configurou-se um ambiente bidimensional onde é possível determinar o número fixos de objetos presentes na área de atuação do robô e escolher o método de planejamento de sua trajetória, que por sua vez, pode ser baseado no aprendizado por reforço ou na trajetória livre. Ressalta-se ainda que o método inicial adotado para o aprendizado por reforço é o Q-Learning. Na sequência, apresentam-se dois cenários de simulação onde o AWMRT é representado em azul (robô em azul escuro e o reboque em azul claro), os obstáculos em cinza escuro, o ponto final pelo circulo vermelho e a trajetória do robô pelo tracejado no ambiente.
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Ptos_Robo1}Definição Ponto Inicial do Robô e Final da Trajetória.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Inicio_Trajetoria.png}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Traje_Robo1}Trajetória do Robô.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Final_Trajetoria.png}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+\subsection{Simulação 1}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim1_EstadoInicial}Estado Inicial da Simulação 1.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_Estado_Inicial.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim1_Free}Trajetória Livre Simulação 1.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_Straight_Line.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim1_RL}Trajetória com Aprendizado por Reforço Simulação 1.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_QLearning_Primeira.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim1_v2_RL}Trajetória com Aprendizado por Reforço Simulação 1.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_QLearning_Segunda.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+As Figuras %\ref{fig:Sim1} 
+\ref{fig:Sim1_EstadoInicial}, \ref{fig:Sim1_Free}, \ref{fig:Sim1_v1_RL} e \ref{fig:Sim1_v2_RL} apresentam o cenário para a simulação 1, onde configurou-se o ambiente com 3 obstáculos fixos posicionados aleatoriamente no ambiente de atuação do robô. A Figura \ref{fig:Sim1_EstadoInicial} demonstra o estado inicial com o robô no seu ponto de partida, a Figura \ref{fig:Sim1_Free} apresenta o robô em trajetória livre e as Figuras \ref{fig:Sim1_v1_RL} e \ref{fig:Sim1_v2_RL} representam duas trajetórias distintas utilizando aprendizado por reforço.
+
+Além disso, ressalta-se que nesta simulação o aprendizado por reforço foi submetido a 15 simulações de trajetória para atualizar os valores da tabela Q do método de aprendizado por reforço Q-Learning.
+
+
+\begin{figure}[H]
+	\caption{Estado Inicial.}
+	\label{fig:Sim1_EstadoInicial}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_1_Estado_Inicial.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória Livre.}
+	\label{fig:Sim1_Free}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_1_Straight_Line.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória 1 com \textit{RL}.}
+	\label{fig:Sim1_v1_RL}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_1_QLearning_Primeira.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória 2 com \textit{RL}.}
+	\label{fig:Sim1_v2_RL}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_1_QLearning_Segunda.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+A \autoref{tab:sim1_resumo} apresenta a descrição de cada etapa da simulação 1 conforme representada nas figuras correspondentes.
+
+\renewcommand{\arraystretch}{1.3} % aumenta a altura das linhas
+
+\begin{table}[H]
+	\centering
+	\caption{Simulação 1 - 3 Obstáculos.}
+	\label{tab:sim1_resumo}
+	\begin{tabular}{|c|p{8cm}|c|}
+		\hline
+		\textbf{Etapa} & \textbf{Descrição} & \textbf{Referência} \\ \hline
+		Estado inicial & Robô posicionado no ponto de partida da simulação. & \autoref{fig:Sim1_EstadoInicial} \\ \hline
+		Trajetória livre & Robô alcança o destino final com colisão. & \autoref{fig:Sim1_Free} \\ \hline
+		Trajetória 1 com RL & Robô chega ao ponto final sem colisões utilizando aprendizado por reforço. & \autoref{fig:Sim1_v1_RL} \\ \hline
+		Trajetória 2 com RL & Robô chega ao ponto final sem colisões utilizando aprendizado por reforço. & \autoref{fig:Sim1_v2_RL} \\ \hline
+	\end{tabular}
+	\fonte{O autor.}
+\end{table}
+
+%\begin{figure}[H]
+%	\centering
+%	% Primeira linha de imagens
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_Estado_Inicial.jpeg}
+	%		\caption{Estado Inicial.}
+	%		\label{fig:Sim1_EstadoInicial}
+	%	\end{minipage} \hfill
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_Straight_Line.jpeg}
+	%		\caption{Trajetória Livre.}
+	%		\label{fig:Sim1_Free}
+	%	\end{minipage}
+%	
+%	\vskip\baselineskip % Espaço entre as linhas
+%	
+%	% Segunda linha de imagens
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_QLearning_Primeira.jpeg}
+	%		\caption{Trajetória 1 com \textit{RL}.}
+	%		\label{fig:Sim1_v1_RL}
+	%	\end{minipage} \hfill
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_1_QLearning_Segunda.jpeg}
+	%		\caption{Trajetória 2 com \textit{RL}.}
+	%		\label{fig:Sim1_v2_RL}
+	%	\end{minipage}
+%	
+%	\caption{Conjunto de figuras para a Simulação 1.}
+%	\fonte{O autor.}
+%	\label{fig:Sim1}
+%\end{figure}
+
+\subsection{Simulação 2}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim2_EstadoInicial}Estado Inicial da Simulação 2.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_Estado_Inicial.png}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim2_Free}Trajetória Livre Simulação 2.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_Straight_Line.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim2_RL}Trajetória com Aprendizado por Reforço Simulação 2.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_QLearning_Primeira.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Sim2_v2_RL}Trajetória com Aprendizado por Reforço Simulação 2.}
+%	\begin{center}
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_QLearning_Segunda.jpeg}
+	%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+As Figuras %\ref{fig:Sim2} 
+\ref{fig:Sim2_EstadoInicial}, \ref{fig:Sim2_Free}, \ref{fig:Sim2_v1_RL} e \ref{fig:Sim2_v2_RL} ilustram o cenário da simulação 2, onde o ambiente é configurado com 2 obstáculos fixos. A Figura \ref{fig:Sim2_EstadoInicial} mostra o estado inicial, com o robô em seu ponto de partida, enquanto a Figura \ref{fig:Sim2_Free} exibe o robô em trajetória livre. Por sua vez, as Figuras \ref{fig:Sim2_v1_RL} e \ref{fig:Sim2_v2_RL} representam duas trajetórias distintas utilizando o aprendizado por reforço.
+
+Ademais, destaca-se que, nesta simulação, diferentemente da anterior o aprendizado por reforço passou por 10 simulações de trajetória para a atualização dos valores da tabela Q.
+
+
+\begin{figure}[H]
+	\caption{Estado Inicial.}
+	\label{fig:Sim2_EstadoInicial}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_2_Estado_Inicial.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória Livre.}
+	\label{fig:Sim2_Free}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_2_Straight_Line.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória 1 com \textit{RL}.}
+	\label{fig:Sim2_v1_RL}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_2_QLearning_Primeira.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+\begin{figure}[H]
+	\caption{Trajetória 2 com \textit{RL}.}
+	\label{fig:Sim2_v2_RL}
+	\begin{center}
+		\includegraphics[width=0.70\textwidth]{figuras/Simulacao_2_QLearning_Segunda.jpeg}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+A \autoref{tab:sim2_resumo} descreve as etapas da simulação 2 e suas respectivas representações nas figuras.
+
+\begin{table}[H]
+	\centering
+	\caption{Simulação 2 - 2 Obstáculos.}
+	\label{tab:sim2_resumo}
+	\begin{tabular}{|c|p{8cm}|c|}
+		\hline
+		\textbf{Etapa} & \textbf{Descrição} & \textbf{Referência} \\ \hline
+		Estado inicial & Robô posicionado no ponto de partida da simulação. & \autoref{fig:Sim2_EstadoInicial} \\ \hline
+		Trajetória livre & Robô alcança o destino final com colisão. & \autoref{fig:Sim2_Free} \\ \hline
+		Trajetória 1 com RL & Robô chega ao ponto final sem colisões utilizando aprendizado por reforço. & \autoref{fig:Sim2_v1_RL} \\ \hline
+		Trajetória 2 com RL & Robô chega ao ponto final sem colisões utilizando aprendizado por reforço. & \autoref{fig:Sim2_v2_RL} \\ \hline
+	\end{tabular}
+	\fonte{O autor.}
+\end{table}
+
+%\begin{figure}[H]
+%	\centering
+%	% Primeira linha de imagens
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_Estado_Inicial.png}
+	%		\caption{Estado Inicial.}
+	%		\label{fig:Sim2_EstadoInicial}
+	%	\end{minipage} \hfill
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_Straight_Line.jpeg}
+	%		\caption{Trajetória Livre.}
+	%		\label{fig:Sim2_Free}
+	%	\end{minipage}
+%	
+%	\vskip\baselineskip % Espaço entre as linhas
+%	
+%	% Segunda linha de imagens
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_QLearning_Primeira.jpeg}
+	%		\caption{Trajetória 1 com \textit{RL}.}
+	%		\label{fig:Sim2_v1_RL}
+	%	\end{minipage} \hfill
+%	\begin{minipage}{0.45\textwidth}
+	%		\centering
+	%		\includegraphics[width=\textwidth]{figuras/Simulacao_2_QLearning_Segunda.jpeg}
+	%		\caption{Trajetória 2 com \textit{RL}.}
+	%		\label{fig:Sim2_v2_RL}
+	%	\end{minipage}
+%	
+%	\caption{Conjunto de figuras para a Simulação 2.}
+%	\fonte{O autor.}
+%	\label{fig:Sim2}
+%\end{figure}
+
+Ao final da simulação, como demonstrado nas Figuras \ref{fig:Sim1_v1_RL}, \ref{fig:Sim1_v2_RL}, \ref{fig:Sim2_v1_RL} e \ref{fig:Sim2_v2_RL},
+%\ref{fig:Sim1} e \ref{fig:Sim2}, 
+percebe-se que utilizando o aprendizado por reforço o robô foi capaz de realizar sua trajetória do ponto inicial até o final desviando dos obstáculos e sem colisões. Por outro lado, quando em trajetória livre, nota-se a colisão em ambos os casos.
+
+\subsection{Implementação Q-Learning}
+
+Nesta seção, apresentam-se os termos principais para a implementação da simulação de aprendizado por reforço utilizando a técnica de Q-Learning. Incluindo a definição do estado do robô, a escolha das ações, a política de recompensa, a atualização da tabela Q e os parâmetros utilizados para o controle do movimento do robô. Ressalta-se também a utilização do a biblioteca \texttt{pygame} no ambiente ROS2.
+
+%Ressalta-se que para realizar a simulação com o Q-Learning, estabeleceu-se um conjunto de ações e estados para o robô
+%biblioteca \texttt{pygame}
+
+%Estado, escolha da ação, recompensa, atualização da tabela Q e parâmetros de movimento.
+
+%O código implementa uma simulação de aprendizado por reforço onde um robô com um reboque busca alcançar um objetivo enquanto evita colisões com obstáculos. A principal técnica utilizada para o controle do robô é o Q-Learning, que permite ao robô aprender a melhor estratégia de movimentação por meio da interação com o ambiente.
+
+\subsubsection{Estado do Robô}
+\label{subsec:estadoRobo}
+O estado do robô é discretizado com base nas suas coordenadas \( x \) e \( y \) e no ângulo de orientação \( \theta \). As coordenadas \( x \) e \( y \) são mapeadas para uma grade com células de tamanho pré-definidos para os eixos \( x \)) e \( y \). Isso significa que a posição do robô no ambiente é representada por índices discretos, em que cada célula na grade representa uma área do ambiente. %A resolução da área de atuação é o valor de \( \text{CELL\_WIDTH} \) e \( \text{CELL\_HEIGHT} \), que define o tamanho de cada célula. 
+Para a discretização do ângulo \( \theta \), o valor também é dividido em valores discretos, representando diferentes orientações do robô. Isso resulta em um estado representado por uma tupla de três valores: a célula na direção \( x \) (\( \text{grid\_x} \)), a célula na direção \( y \) (\( \text{grid\_y} \)) e o índice do ângulo (\( \text{angle\_idx} \)).
+%O estado do robô é discretizado com base nas suas coordenadas \( x \) e \( y \) e no ângulo de orientação \( \theta \). As coordenadas \( x \) e \( y \) são mapeadas para uma grade com células de tamanho definido por \( \text{CELL\_WIDTH} \) (para a direção \( x \)) e \( \text{CELL\_HEIGHT} \) (para a direção \( y \)). Isso significa que a posição do robô no ambiente é representada por índices discretos, onde cada célula na grade representa uma área do ambiente. A resolução da área de atuação é o valor de \( \text{CELL\_WIDTH} \) e \( \text{CELL\_HEIGHT} \), que define o tamanho de cada célula. Para a discretização do ângulo \( \theta \), o valor é dividido em \( \text{NUM\_ANGLES} \) valores discretos, representando diferentes orientações do robô. Isso resulta em um estado representado por uma tupla de três valores: a célula na direção \( x \) (\( \text{grid\_x} \)), a célula na direção \( y \) (\( \text{grid\_y} \)) e o índice do ângulo (\( \text{angle\_idx} \)).
+
+\textbf{Resolução da grade:}
+$$
+\text{CELL\_WIDTH} = 80 \quad \text{(tamanho das células na direção \( x \))}
+$$
+$$
+\text{CELL\_HEIGHT} = 60 \quad \text{(tamanho das células na direção \( y \))}
+$$
+
+\textbf{Número de ângulos discretizados:}
+$$
+\text{NUM\_ANGLES} = 4 \quad \text{(intervalo de \( 90^\circ \) entre cada orientação)}
+$$
+
+Dessa forma, a Figura \ref{fig:Estado} representa como a área de simulação e os ângulos de orientação do AWMRT são mapeados.
+
+\begin{figure}[H]
+	\centering
+	% Primeira linha de imagens
+	\begin{minipage}{0.5\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/Area_qlearning4.jpg}
+		\caption{Área de Simulação.}
+		\label{fig:AreaRL}
+	\end{minipage} \hfill
+	\begin{minipage}{0.35\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/Angulos_qlearning2.jpg}
+		\caption{Ângulos de Orientação.}
+		\label{fig:AngRL}
+	\end{minipage}
+	\caption{Mapeamento dos Estados do Robô.}
+	\fonte{O autor.}
+	\label{fig:Estado}
+\end{figure}
+
+
+\subsubsection{Escolha de Ação}
+O robô escolhe suas ações utilizando a política \textit{epsilon-greedy}. Com uma probabilidade de \( \epsilon \) o robô explora ações aleatórias para evitar ficar preso em um comportamento subótimo, enquanto com uma probabilidade de \( 1 - \epsilon \), ele escolhe a ação com o maior valor \( Q \), indicando a melhor estratégia conhecida até aquele momento.
+
+A probabilidade de exploração \( \epsilon \) é calculada dinamicamente ao longo do treinamento com a seguinte fórmula:
+
+$$
+\epsilon = \max\left(\text{MIN\_EPSILON}, \text{INITIAL\_EPSILON} \times \left(1 - \frac{\text{episode}}{\text{EPSILON\_DECAY}}\right)\right)
+$$
+
+Onde:
+\begin{itemize}
+	\item \( \text{INITIAL\_EPSILON} = 0.5 \) é o valor inicial de \( \epsilon \), controlando o nível de exploração no início.
+	\item \( \text{MIN\_EPSILON} = 0.05 \) é o valor mínimo que \( \epsilon \) pode atingir, garantindo que o robô nunca pare de explorar completamente.
+	\item \( \text{EPSILON\_DECAY} = 1000 \) define a velocidade com que \( \epsilon \) diminui ao longo dos episódios.
+	\item \( \text{episode} \) é o número atual do episódio de treinamento.
+\end{itemize}
+
+Por exemplo, no episódio \( 0 \), tem-se:
+
+$$
+\epsilon = 0.5 \times \left( 1 - \frac{0}{1000} \right) = 0.5
+$$
+
+Já no episódio \( 500 \):
+
+$$
+\epsilon = 0.5 \times \left( 1 - \frac{500}{1000} \right) = 0.25
+$$
+
+E, no episódio \( 1000 \):
+
+$$
+\epsilon = 0.5 \times \left( 1 - \frac{1000}{1000} \right) = 0
+$$
+
+No entanto, como \( \epsilon \) nunca pode ser menor que \( \text{MIN\_EPSILON} \), o valor de \( \epsilon \) será limitado a \( 0.05 \) ao longo da simulação.
+
+\subsubsection{\textit{Feedback}}
+O \textit{Feedback} é calculado com base na ação realizada de modo a incentivar o robô a alcançar seu objetivo de forma eficiente, evitando colisões e movimentos desnecessários. Se houver colisões ou se o robô se afastar do objetivo, ele recebe penalizações para desencorajar comportamentos indesejados. Caso o robô se aproxime do objetivo, ele recebe uma recompensa positiva, incentivando-o a se mover na direção correta.
+
+\subsubsection*{Penalizações}
+Aplica-se penalização nas seguintes situações:
+
+\begin{itemize}
+	\item \textbf{Colisão do robô com obstáculos:} Se o robô colidir com um obstáculo, ele recebe uma penalização de \(-200\).
+	\item \textbf{Colisão do trailer com obstáculos:} Caso o reboque (trailer) colida com um obstáculo recebe uma penalização de \(-50\).
+	\item \textbf{Movimentos desnecessários:} Para cada movimento, independentemente de ser bom ou ruim, o robô recebe uma penalização de \(-1\).
+	\item \textbf{Ações de rotação:} Girar à esquerda ou à direita recebe uma penalização de \(-2\).
+\end{itemize}
+
+\subsubsection*{Recompensas}
+Aplica-se recompensa nas seguintes situações:
+
+\begin{itemize}
+	\item \textbf{Proximidade do objetivo:} A recompensa é proporcional à diminuição da distância entre o robô e ponto final da trajetória. Quanto mais o robô se aproxima, maior é a recompensa. Isso é calculado com a diferença de distância entre a posição atual e a nova posição do robô:
+	$$
+	\text{recompensa} += (\text{velha\_distancia} - \text{nova\_distancia}) \times 10
+	$$
+	\item \textbf{Grande recompensa ao atingir o objetivo:} Se a distância entre o robô e o objetivo for menor que o tamanho do seu passo, o robô recebe uma recompensa de \(+100\):
+	$$
+	\text{caso nova\_distancia < passo:} \quad \text{recompensa} += 100
+	$$
+\end{itemize}
+
+Ressalta-se que as colisões são verificadas com a interseção entre o robô, trailer e os obstáculos presentes no ambiente. Além disso, a distância euclidiana entre o robô e o ponto de destino é calculada com o teorema de Pitágoras.
+
+
+\subsubsection{Atualização do Q-Table}
+Após a execução de cada ação, o valor \( Q \) para o par estado-ação é atualizado com base na recompensa recebida e na previsão de recompensas futuras. 
+
+\[
+Q(s, a) = Q(s, a) + \alpha \left( R(s, a) + \gamma \max_a Q(s', a) - Q(s, a) \right)
+\]
+
+Onde:
+
+\begin{itemize}
+	\item \( Q(s, a) \) é o valor Q atual para o par estado-ação (\( s \), \( a \)).
+	\item \( R(s, a) \) é a recompensa imediata recebida após tomar a ação \( a \) no estado \( s \).
+	\item \( \alpha = 0.1 \) é a taxa de aprendizado (Learning Rate).
+	\item \( \gamma = 0.9 \) é o fator de desconto (Discount Factor), que define a importância das recompensas futuras.
+	\item \( \max_a Q(s', a) \) é o valor Q máximo para o próximo estado \( s' \), ou seja, a maior recompensa esperada do próximo estado.
+\end{itemize}
+
+Ressalta-se que a parametrização inicial do algoritmo Q-\textit{learning} foi baseada em \citeonline{richard}, sendo posteriormente ajustada ao longo das simulações. Por outro lado, os parâmetros relacionados ao ambiente como recompensas, estados e transições foram baseados em \citeonline{low_modified_2023} e redefinidos de forma experimental.
+
+\subsubsection{Discretização do Ambiente e Parâmetros de Movimento}
+
+Conforme descrito na \autoref{subsec:estadoRobo} Estado do Robô, sabe-se que o ambiente é discretizado em uma grade de células, onde o robô e seu ângulo de orientação são mapeados para valores discretos, dados por:
+
+\[
+\text{Estado} = (x, y, \theta)
+\]
+
+%Onde:
+
+%\begin{itemize}
+%	\item \( \text{grid\_x} \) e \( \text{grid\_y} \) são as coordenadas discretizadas do robô.%, mapeadas para uma grade de células.
+%	\item \( \text{angle\_idx} \) é o índice do ângulo discretizado \( \theta \), representando uma quantidade finita de orientações.
+%\end{itemize}
+
+%No entanto, o valor de \( \text{SPEED} = 2.0 \) e \( \text{ANGULAR\_SPEED} = 0.05 \), que definem a velocidade de movimento linear e angular do robô, não são diretamente utilizados para definir o sistema de discretização. Ou seja, a discretização da posição e orientação do robô na grade não corresponde diretamente à quantidade de movimento do robô a cada passo. 
+
+%O parâmetro \( \text{SPEED} \) define a distância que o robô pode percorrer em um único passo (a cada iteração do algoritmo), enquanto \( \text{ANGULAR\_SPEED} \) define o quanto o robô pode rotacionar em cada passo. Esses valores de movimento contínuo (em unidades de espaço e ângulo) são usados para atualizar a posição e orientação do robô a cada iteração, enquanto a discretização mapeia o estado do robô para a grade de forma a tornar o ambiente discreto, permitindo o aprendizado de reforço.
+
+%Por exemplo, a posição \( x \) e \( y \) do robô pode não coincidir com um valor exato de célula na grade a cada passo, mas a sua posição será mapeada para a célula mais próxima na grade. Isso ocorre porque o robô se move em unidades contínuas (com base em \( \text{SPEED} \)), enquanto a discretização transforma essas unidades contínuas em estados discretos.
+
+%Além disso, o ângulo \( \theta \) do robô também é discretizado, dividindo o círculo completo (\( 2\pi \)) em \( \text{NUM\_ANGLES} \) segmentos. Isso significa que, embora o robô gire continuamente em ângulos definidos por \( \text{ANGULAR\_SPEED} \), sua orientação é mapeada para um dos valores discretos definidos por \( \text{NUM\_ANGLES} \), o que resulta em uma limitação na precisão da orientação do robô.
+
+%Em resumo, a discretização do ambiente, que inclui as coordenadas \( x \), \( y \) e o ângulo \( \theta \), não reflete diretamente a quantidade de movimento contínuo do robô, como definido pelos parâmetros \( \text{SPEED} \) e \( \text{ANGULAR\_SPEED} \). O robô se move em unidades contínuas, mas suas posições e orientações são mapeadas para um espaço de estados discretos para permitir o aprendizado por reforço.
+
+No entanto, a discretização da posição e orientação do robô na grade não corresponde diretamente à quantidade de movimento do robô a cada passo na simulação. De modo geral,
+o valor de \( \text{SPEED} = 2.0 \) e \( \text{ANGULAR\_SPEED} = 0.05 \), definem a velocidade de movimento linear e angular do robô e não são diretamente utilizados para definir o sistema de discretização. 
+
+O parâmetro \( \text{SPEED} \) define a distância que o robô pode percorrer em um único passo, enquanto \( \text{ANGULAR\_SPEED} \) define o quanto o robô pode rotacionar em cada passo. Esses valores (em unidades de espaço e ângulo) são usados para atualizar a posição e orientação do robô a cada iteração de forma a simular um espaço de movimento contínuo, enquanto a discretização mapeia o estado do robô para a grade de forma a tornar o ambiente discreto, permitindo o aprendizado de reforço.
+
+Por exemplo, a posição \( x \) e \( y \) do robô pode não coincidir com um valor exato de célula na grade a cada passo, mas a sua posição será mapeada para a célula mais próxima na grade. Além disso, o ângulo \( \theta \) do robô também é discretizado, dividindo o círculo completo (\( 2\pi \)) em \( \text{NUM\_ANGLES} \) segmentos. Isso significa que, embora o robô gire continuamente em ângulos definidos por \( \text{ANGULAR\_SPEED} \), sua orientação é mapeada para um dos valores discretos definidos por \( \text{NUM\_ANGLES} \), o que resulta em uma limitação na precisão da orientação do robô.
+
+%\section{Passos Futuros}
+
+%%Conforme apresentado por cite{low_modified_2023}, algumas métricas de desempenho podem ser aplicadas...
+%Comparative analyses are performed based on several metrics, including computational time, travelled distance, collision rate, and success rate.
+
+%Como próximos passos, pretende-se aplicar algumas métricas de desempenho, conforme apresentado por \cite{low_modified_2023}, algumas métricas de desempenho podem ser aplicadas. Entre essas métricas, destacam-se o tempo computacional, a distância percorrida, a taxa de colisão e a taxa de sucesso.
+
+%Como próximos passos, pretende-se realizar uma avaliação do sistema por meio da aplicação de métricas de desempenho. Conforme apresentado por \cite{low_modified_2023}, destacam-se o tempo computacional, a distância percorrida, a taxa de colisões e a taxa de sucesso.
+
+%A distância percorrida pode ser calculada pela equação \ref{eq:dist}:
+
+%\begin{equation}
+%	\text{distância} = \sum_{i=1}^{n-1} \sqrt{(x_{i+1} - x_i)^2 + (y_{i+1} - y_i)^2}
+%	\label{eq:dist}
+%\end{equation}
+
+%onde \((x_i, y_i)\) representa a posição do AMR em uma iteração \(i\), e \((x_{i+1}, y_{i+1})\) é a posição subsequente. O valor \(n\) corresponde ao número total de iterações da simulação.
+
+%A taxa de colisões, por sua vez, é definida como a razão entre o número de execuções em que ocorreram colisões e o número total de execuções, conforme a equação \ref{eq:colisao}:
+
+%\begin{equation}
+%	\text{taxa de colisão} = \frac{\text{número de execuções com colisão}}{\text{número total de execuções}}
+%	\label{eq:colisao}
+%\end{equation}
+
+%No contexto da navegação do AMR, considera-se que uma execução falha se houver colisões com obstáculos ou caso o robô não consiga atingir a posição final.
+
+%Por fim, a taxa de sucesso é dada pela equação \ref{eq:sucesso}:
+
+%\begin{equation}
+%	\text{taxa de sucesso} = \frac{\text{número de execuções bem-sucedidas}}{\text{número total de execuções}}
+%	\label{eq:sucesso}
+%\end{equation}
+
+%Além disso, pretende-se realizar ajustes e testar modificações em alguns parâmetros utilizados até o momento no Q-\textit{learning}, como o valor da recompensa, o número de estados e ações, o número de treinamentos e a taxa de aprendizado. Adicionalmente, planeja-se a aplicação de outras técnicas de aprendizado por reforço, como métodos sem modelo baseados em política ou em função de valor, incluindo o \textit{Deep Q-Network}.
+
+%Em resumo, a discretização do ambiente, que inclui as coordenadas \( x \), \( y \) e o ângulo \( \theta \), não reflete diretamente a quantidade de movimento contínuo do robô, como definido pelos parâmetros \( \text{SPEED} \) e \( \text{ANGULAR\_SPEED} \). O robô se move em unidades contínuas, mas suas posições e orientações são mapeadas para um espaço de estados discretos para permitir o aprendizado por reforço.
+
+%\begin{table}[ht]
+%\centering
+%\caption{Cronograma de Execução do Projeto}
+%\label{tab:cronograma}
+%\begin{tabular}{|p{1cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|p{0.75cm}|}
+%\hline
+%\textbf{Etapa} & \textbf{Dez.} & \textbf{Jan.} & \textbf{Fev.} & \textbf{Mar.} & \textbf{Abr.} & \textbf{Mai.} & \textbf{Jun.} & \textbf{Jul.} & \textbf{Ago.} & \textbf{Set.} & \textbf{Out.} & \textbf{Nov.} & \textbf{Dez.} \\ \hline
+%1  & x & x &   &   &   &   &   &   &   &   &   &   &   \\ \hline
+%2  & x & x &   &   &   &   &   &   &   &   &   &   &   \\ \hline
+%3  & x & x &   &   &   &   &   &   &   &   &   &   &   \\ \hline
+%4  &   & x & x &   &   &   &   &   &   &   &   &   &   \\ \hline
+%5  &   &   & x &   &   &   &   &   &   &   &   &   &   \\ \hline
+%6  &   &   & x & x &   &   &   &   &   &   &   &   &   \\ \hline
+%7  &   &   & x & x & x & x & x &   &   &   &   &   &   \\ \hline
+%8  &   &   &   & x & x & x & x &   &   &   &   &   &   \\ \hline
+%9  &   &   &   &   &   & x & x & x &   &   &   &   &   \\ \hline
+%10 &   &   &   &   &   &   &   & x & x &   &   &   &   \\ \hline
+%11 &   &   &   &   &   &   &   &   & x & x &   &   &   \\ \hline
+%12 &   &   &   &   &   &   &   &   &   & x & x &   &   \\ \hline
+%13 &   &   &   &   &   &   &   & x & x & x & x & x & x \\ \hline
+%\end{tabular}
+%\end{table}

@@ -1,0 +1,106 @@
+% ----------------------------------------------------------
+\chapter{Introdução}
+% ----------------------------------------------------------
+%Contextualização - justificar e explicar
+%SE NÃO EXISTE PROBLEMA NÃO EXISTE DISSERTAÇÃO
+
+%Contextualização e colocação do problema
+%Tem que ter fundamento e referência
+%Contextualização
+%Parte inicial tem que ser para leigos
+
+%Não usar ELABORAR, PROPOR, DESENVOLVER, IMPLANTAR
+%Usar AVALIAR
+%Verbos com ideias de algo que possa ser feito, testado e avaliado
+
+
+%Com os avanços atuais da engenharia, a robótica tornou-se um ponto central de interesse, fomentando a presença e utilização de robôs em diferentes ambientes de pesquisa, domésticos e principalmente fabris. JVZ %"A robótica móvel está em expansão, e sua contribuição está presente em diversas áreas, como exploração de ambientes, segurança, educação, entretenimento, execução de tarefas perigosas, entre muitas outras aplicações" \cite{L_N_PetriNets}.
+
+%Com os recentes avanços da engenharia e principalmente da grande área da robótica, o campo móvel da robótica passou a se expandir e ser um foco de grande interesse, promovendo a utilização e presença de robôs em diversos contextos, como exploração de ambientes, segurança, educação, entretenimento, execução de tarefas perigosas e muitas outras aplicações \cite{L_N_PetriNets}.
+
+Com os recentes avanços da engenharia, especialmente na área da robótica, o campo da robótica móvel tem se destacado, %expandido
+tornando-se um tópico de interesse. A utilização de robôs em diversos contextos, como exploração de ambientes, segurança, educação, entretenimento, execução de tarefas perigosas e outras aplicações tem se tornado cada vez mais frequente  \cite{L_N_PetriNets}.
+
+%%
+
+%Nesse contexto, cada tipo de ambiente demanda um robô móvel específico, geralmente em escritórios, residências, restaurantes e locais de acesso público os robôs humanoides são os mais adequados, enquanto em terrenos irregulares, como rampas e declives, aplicam-se robôs com esteiras, já nos ambientes industriais, os robôs com rodas têm sido amplamente utilizados \cite{L_N_PetriNets}. Dentro da robótica móvel, destacam-se os robôs móveis com reboques, que se tornaram uma ferramenta para realizar tarefas complexas, muitas vezes repetitivas e volumosas, realizadas em curtos períodos e em grandes volumes de trabalho, principalmente na logística e transporte de materiais \cite{TP_AM_WithTrailer}.
+
+Nesse contexto, cada tipo de ambiente requer um robô móvel específico. Em escritórios, residências, restaurantes e locais de acesso público os humanoides são os mais adequados, enquanto em terrenos irregulares, como rampas e declives, aplicam-se robôs com esteiras, já nos ambientes industriais, robôs com rodas têm sido utilizados \cite{electronics10182250}. Dentro da robótica móvel, destacam-se também os robôs com reboques, que são usados para realizar tarefas complexas, repetitivas e volumosas, executadas em curtos períodos e em grandes volumes de trabalho, especialmente na logística e transporte de materiais \cite{TP_AM_WithTrailer}.
+
+%%
+
+%Em todos esses casos, o elemento comum é a presença de um sistema de navegação que realiza o mapeamento, a localização e o controle do movimento do robô \cite{L_N_PetriNets}. Dessa forma, construir robôs aptos a ajustar suas trajetórias em ambientes imprevisíveis e dinâmicos representa um dos principais objetivos da robótica e da inteligência artificial aplicada \cite{Mejia:Tese}. De maneira geral, os métodos de planejamento de trajetória calculam o melhor caminho do ponto inicial ao ponto de destino no mapa de um ambiente conhecido, que pode evitar obstáculos estáticos, assim, métodos de planejamento eficiente e em tempo real são necessários para evitar obstáculos dinâmicos presentes no ambiente de trabalho dos robôs \cite{MP_CarLike}. 
+
+Em todos esses casos, o elemento comum entre eles é a presença de um sistema de navegação responsável pelo mapeamento, localização e controle do movimento \cite{L_N_PetriNets}. Dessa forma, a construção de robôs capazes de ajustar suas trajetórias em ambientes imprevisíveis e dinâmicos se tornou um dos desafios da robótica e da inteligência artificial aplicada \cite{Mejia:Tese}. De forma geral, os métodos de planejamento de trajetória buscam calcular o melhor caminho entre o ponto inicial e o ponto final em um ambiente conhecido, evitando obstáculos estáticos. Contudo, para lidar com obstáculos dinâmicos no ambiente de trabalho dos robôs são necessários métodos de planejamento eficientes e em tempo real \cite{MP_CarLike}.
+
+%%
+
+%Um dos grandes desafios para os veículos articulados é devido às limitações de movimento, o que força uma abordagem específica para manobrar em ambientes com obstáculos, especialmente, dinâmicos \cite{ArticulatedTrackedVehicleHybrid}. A complicação do planejamento da trajetória, deve-se a eles não poder se mover lateralmente como robôs com rodas omnidirecionais \cite{MP_CarLike}. Este problema é complexo de otimização não linear restrita e o desenvolvimento de algoritmos de trajetória adaptativa para veículos autônomos articulados surge como um desafio significativo na robótica \cite{TP_AM_WithTrailer}.
+
+Um dos desafios enfrentados pelos veículos articulados decorre das limitações de movimento, o que exige abordagens específicas para realizar manobras em ambientes com obstáculos, especialmente obstáculos dinâmicos \cite{ArticulatedTrackedVehicleHybrid}. A dificuldade no planejamento de trajetórias deve-se ao fato desses veículos não se moverem lateralmente, ao contrário dos robôs com rodas omnidirecionais\footnote{Capaz de atuar ou funcionar em todas as direções.} \cite{MP_CarLike}. Assim, a implementação % \textcolor{red}{desenvolvimento} %é complexo de otimização não linear restrita, e o desenvolvimento 
+de algoritmos de trajetória adaptativa para veículos autônomos articulados surge como um desafio na robótica \cite{TP_AM_WithTrailer}.
+
+%Assim, a presente pesquisa visa atender essa problemática e avaliar o problema de trajetórias adaptativas para veículos autônomos articulados.
+
+
+%"Este problema de planejamento de trajetória é um problema complexo de otimização não linear restrita" \cite{TP_AM_WithTrailer}.
+%Um dos grandes desafios para os veículos articulados é devido as limitações de movimento (não-holonomia), o que força uma abordagem específica para manobrar em ambientes com obstáculos \cite{ArticulatedTrackedVehicleHybrid}.
+%"Modelo de direção Ackerman (com rodas dianteiras que giram para controlar a direção), o que complica o planejamento da trajetória, pois eles não podem se mover lateralmente como robôs com rodas omnidirecionais" \cite{MP_CarLike}.
+
+%"Assim, para cada tipo de situação existe um robô móvel adequado. Avaliando o caso interno, em um ambiente industrial, os robôs com rodas são os mais comumente utilizados. No caso de escritórios, casas e restaurantes, podem ser utilizados robôs humanoides. Quando se fala de ambientes com terreno irregular, com rampas, declives e saliências, os ideais são robôs com esteiras ou robôs hexápodes. Na verdade, independentemente do ambiente, uma característica comum aos AGVs (Veículos Guiados Automaticamente) é a existência de um sistema de navegação. Mais especificamente, a atenção se concentra nos módulos de mapeamento, localização e controle de movimento do robô" \cite{L_N_PetriNets}.
+
+%"Métodos globais de planejamento de caminho calculam o melhor caminho do ponto de partida ao ponto de chegada no mapa de um ambiente conhecido, que pode evitar obstáculos estáticos. Um método de planejamento de caminho eficiente e em tempo real é necessário para obstáculos dinâmicos, especialmente humanos" \cite{MP_CarLike}.
+
+% Nesse contexto, a implantação de algoritmos de trajetória adaptativa em manipuladores robóticos surge como um desafio significativo \cite{Mejia:Tese}.
+
+% Neste contexto, elaborar robôs capazes de adaptar suas trajetórias em ambientes imprevisíveis e dinâmicos tem sido um objetivo da robótica e da inteligência artificial \cite{Mejia:Tese}.
+
+%"Este problema de planejamento de trajetória é um problema complexo de otimização não linear restrita" \cite{TP_AM_WithTrailer}.
+%Um dos grandes desafios para os veículos articulados é devido as limitações de movimento (não-holonomia), o que força uma abordagem específica para manobrar em ambientes com obstáculos \cite{ArticulatedTrackedVehicleHybrid}.
+%"Modelo de direção Ackerman (com rodas dianteiras que giram para controlar a direção), o que complica o planejamento da trajetória, pois eles não podem se mover lateralmente como robôs com rodas omnidirecionais" \cite{MP_CarLike}.
+
+%"Um sistema de deslocamento que se adapta a vários tipos de ambientes e capacidades de locomoção que podem ser usadas em combinação ou alternadamente, conforme necessário. Graças ao seu potencial, robôs móveis com reboques tornaram-se uma ferramenta indispensável para realizar tarefas complexas, muitas vezes repetitivas e volumosas, realizadas em curtos períodos e em grandes volumes de trabalho. As aplicações abrangem áreas diversas, como transporte, agricultura, logística e outros" \cite{TP_AM_WithTrailer}.
+
+%"Métodos típicos de planejamento de movimento incluem a abordagem de janela dinâmica (DWA), campo potencial artificial (APF), árvores de busca rápida aleatória (RRT), controle preditivo de modelo (MPC) e otimização por colônia de formigas (ACO)" \cite{MP_CarLike}.
+
+%% ------------------ // ----------------------
+% Problema de Pesquisa
+
+%Dessa forma, o problema de pesquisa aqui presente está relacionado a buscar e avaliar soluções para trajetórias adaptativas em veículos autônomos articulados, abordando metodologias que possam melhorar esses sistemas em ambientes dinâmicos, tais como, técnicas de aprendizado por reforço. Embora pesquisas anteriores, discutidas no Capítulo \ref{cap:revisaoTeorica}, tenham proposto métodos de planejamento de trajetórias para robôs autônomos, algumas lacunas ainda persistem, especialmente no contexto de veículos articulados com reboque operando em ambientes dinâmicos. As soluções existentes não foram exploradas em sua totalidade, deixando brechas para novas contribuições, como a adaptação em tempo real às variabilidades do ambiente e a utilização de aprendizagem por reforço. Logo, este trabalho busca preencher essas lacunas ao propor a aplicação de aprendizado por reforço para a geração de trajetórias adaptativas e seguras em AWMRTs, abordando as restrições cinemáticas e os desafios impostos por obstáculos dinâmicos.
+
+Dessa forma, o problema de pesquisa aqui presente está relacionado a buscar e avaliar soluções para geração automática de trajetórias adaptativas em veículos autônomos articulados, abordando metodologias e técnicas que possam aprimorar esses sistemas em ambientes dinâmicos. Para contribuir com pesquisas anteriores que apresentam métodos de planejamento de trajetórias, as quais são discutidas na \autoref{sec:estadoArte} Trabalhos Relacionados, acredita-se que novas abordagens voltadas a robôs articulados com reboque atuando em cenários dinâmicos podem ser exploradas. Nesse contexto, os métodos de planejamento de trajetória podem avançar ao considerar a integração de fatores como a presença do reboque, sua orientação e as restrições não-holonômicas. %Além disso, destaca-se a aplicação de técnicas de inteligência artificial, como o aprendizado por reforço.
+
+%Dessa forma, o problema de pesquisa aqui presente está relacionado a buscar e avaliar soluções para geração automática de trajetórias adaptativas em veículos autônomos articulados, abordando metodologias e técnicas que possam melhorar esses sistemas em ambientes dinâmicos. Para contribuir com pesquisas anteriores que apresentam métodos de planejamento de trajetórias, discutidas no Capítulo \ref{cap:revisaoTeorica}, acredita-se que novas contribuições podem ser adicionadas, especialmente no contexto de robôs articulados com reboque operando em ambientes dinâmicos. Ademais, métodos de planejamento de trajetória para esse tipo de robô podem melhorar a integração de fatores como o adicional do reboque, sua orientação e os limites não-holonômicos, além da adaptação em tempo real às variabilidades do ambiente e a aplicação de técnicas de inteligência artificial, como o aprendizado por reforço.
+%Logo, este trabalho busca preencher essas lacunas ao empregar essa abordagem para a geração de trajetórias adaptativas em AWMRTs, lidando com as restrições cinemáticas e os desafios impostos por obstáculos dinâmicos. 
+
+%% ------------------ // ----------------------
+% Hipótese de Solução e Justificativa
+
+%Nesta pesquisa, a hipótese de solução para abordar a geração de trajetórias adaptativas dos robôs autônomos móveis articulados em ambientes dinâmicos, baseia-se na utilização da inteligência artificial, em especial, da aprendizagem por reforço. O uso de técnicas de aprendizado por reforço permite o planejamento de tais trajetórias, melhorando a capacidade de navegação do AWMRT ao prever e evitar obstáculos, ajustando sua trajetória em tempo real e respeitando as restrições cinemáticas impostas pelo reboque. Nesta solução, destaca-se a capacidade de solucionar problemas complexos em tempo real, como a adaptação a ambientes dinâmicos e imprevisíveis. Enquanto métodos convencionais enfrentam limitações ao lidar com obstáculos móveis e restrições cinemáticas, a técnica proposta oferece uma abordagem capaz de integrar planejamento de trajetória, controle de movimento e prevenção de colisões em um único sistema. Essa técnica permite que o AWMRT tome decisões de forma autônoma, aprendendo com o ambiente que está inserido.
+
+Nesta pesquisa, a hipótese de solução para a geração de trajetórias adaptativas em robôs autônomos móveis articulados operando em ambientes dinâmicos baseia-se no uso de inteligência artificial, com destaque para o aprendizado por reforço. Essa abordagem possibilita o planejamento de trajetórias, permitindo que o AWMRT preveja e evite obstáculos, ajuste seu trajeto em tempo real e atenda às restrições cinemáticas impostas pelo reboque. Diferentemente de métodos convencionais, a técnica proposta se destaca por sua capacidade de lidar com ambientes dinâmicos e imprevisíveis, integrando planejamento, controle de movimento e prevenção de colisões em um único sistema. Além disso, permite que o AWMRT tome decisões de forma autônoma, aprendendo com o ambiente em que está inserido.
+
+%% ------------------ // ----------------------
+% Objetivos Gerais e Específicos
+
+\section{Objetivos Gerais e Específicos}
+
+Nesta seção, descrevem-se os objetivos gerais e específicos deste Projeto.
+
+\subsection{Objetivos Gerais}
+
+O principal objetivo consiste em avaliar e propor a utilização de técnicas de inteligência artificial e aprendizado por reforço para geração automática de trajetórias adaptativas em robôs autônomos móveis com reboque (AWMRT), visando aplicações em ambientes dinâmicos.
+
+\subsection{Objetivos Específicos}
+
+Para atingir o objetivo geral, delimitam-se os seguintes objetivos específicos:
+
+\begin{itemize}
+    %\item Utilizar técnicas de aprendizado por reforço no planejamento de trajetória de AWMRTs.
+    \item Realizar revisão bibliográfica sobre os temas relacionados.
+    %\item Evitar possíveis colisões do AWMRT com objetos presentes em sua trajetória.
+    \item Desenvolver uma abordagem para o planejamento de trajetória em veículos autônomos móveis articulados utilizando aprendizado por reforço.
+    %\item Realizar simulação em software (ROS2).
+    %\item Aplicar a metodologia em um sistema embarcado.
+    \item Analisar e avaliar a abordagem proposta em ambientes estáticos e dinâmicos.
+\end{itemize}

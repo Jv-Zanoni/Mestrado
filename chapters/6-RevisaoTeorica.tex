@@ -1,0 +1,1141 @@
+% ----------------------------------------------------------
+\chapter{Fundamentação Teórica}
+\label{cap:revisaoTeorica}
+% ----------------------------------------------------------
+%\textbf{Nota:} \textit{Neste capítulo, pretende-se realizar o levantamento do estado da arte do tema de estudo da pesquisa e também fornecer o embasamento teórico necessário para compreender e elaborar o desenvolvimento da proposta.}
+
+%\textbf{Estado da Arte:} \textit{Seção separada para analisar os artigos relacionados ao tema do projeto. Temas que pretendem ser abordados:}
+%\begin{itemize}
+%    \item \textit{Planejamento de trajetória e os seus tipos}
+%    \item \textit{Planejamento de trajetória para veículos autônomos articulados}
+    %\item \textit{Planejamento de trajtória utilizando inteligência artifical}
+%    \item \textit{Planejamento de trajetória utilizando RL}
+%\end{itemize}
+
+Para abordar os principais tópicos relacionados a presente pesquisa, essa seção visa apresentar uma fundamentação fornecendo embasamento teórico dos temas abordados. Sendo assim, a \autoref{sec:ram} apresenta os conceitos relacionados aos Robôs Autônomos Móveis, a \autoref{sec:rama} aborda os Robôs Autônomos Móveis Articulados, a \autoref{cap:paht_planning} apresenta o Planejamento de Trajetórias e a \autoref{sec:IA} aborda os conceitos da Inteligência Artificial. Por fim, ainda neste capítulo, a \autoref{sec:estadoArte} apresenta alguns trabalhos relacionados.
+
+\section{Robôs Autônomos Móveis}
+\label{sec:ram}
+%Falar o que são os robôs autônomos
+
+%\subsection{Métricas de Avaliação de Desempenho}
+%\subsection{Navegação e Mapeamento}
+
+%No planejamento de trajetórias em um ambiente dinâmico, elementos como tempo computacional, comprimento da trajetória, taxa de colisão e taxa de sucesso são cruciais. O algoritmo proposto visa utilizar menor tempo computacional, menor comprimento da trajetória, menor taxa de colisão e maior taxa de sucesso na navegação em um ambiente dinâmico. cite{Soong}
+
+%\subsection{Tipos de Robôs Autônomos}
+
+Robôs Autônomos Móveis (AMRs) são robôs capazes de se deslocar e executar tarefas de forma independente, sem a necessidade de intervenção humana direta, de forma a perceber e interagir com o ambiente em que estão inseridos \cite{Francisco}. Esses robôs realizam navegação autônoma tanto em espaços conhecidos quanto desconhecidos, ajustando suas rotas para alcançar objetivos específicos. Também possuem técnicas de planejamento de trajetória que definem caminhos eficientes e seguros, considerando restrições físicas e ambientais. Além disso, empregam sensores como lidar, infravermelhos e câmeras integrados a algoritmos de detecção e conseguem adaptar seu comportamento em resposta a condições dinâmicas, como a presença de pessoas, outros robôs ou mudanças no ambiente físico \cite{Liu}.
+
+%Robôs Autônomos Móveis (AMR) referem-se a um tipo de robô que é capaz de se
+%mover e realizar tarefas de forma independente, sem a necessidade de intervenção humana direta \cite{Francisco}. Esses robôs são equipados com uma variedade de sensores e algoritmos avançados que lhes permitem:
+%Navegação Autônoma: Os AMRs podem se mover autonomamente em diversos ambientes,
+%sejam eles conhecidos (pré-mapeados) ou desconhecidos, ajustando suas trajetórias
+%conforme necessário para atingir seus objetivos.
+
+%Planejamento de Trajetória: Utilizam algoritmos de planejamento de trajetória para
+%determinar o caminho mais eficiente e seguro até um destino, levando em conta restrições físicas e ambientais.
+
+%Evitação de Colisões: Empregam sensores como Lidar, infravermelhos, câmeras, e
+%algoritmos de detecção e evitação de obstáculos para navegar sem colidir com objetos estáticos ou dinâmicos no ambiente.
+
+%Interação com o Ambiente: Podem adaptar seu comportamento com base nas condições
+%dinâmicas do ambiente, incluindo a presença de pedestres, outros robôs, ou mudanças no layout físico. \cite{Liu}
+
+%As aplicações de robôs foram amplamente implementadas em várias áreas, incluindo a indústria [ 1 ], agricultura [ 2 ], vigilância [ 3 ], busca e salvamento [ 4 ], monitoramento ambiental [ 5 ] e controle de tráfego [ 6 ]. Robôs móveis têm sido usados efetivamente em vários campos nas últimas décadas, incluindo os militares, a indústria e os ambientes de segurança, para realizar importantes tarefas não tripuladas [1, 2]. Nos últimos anos, os robôs têm recebido cada vez mais aplicações, o que pode melhorar a eficiência da produção, reduzir a mão de obra e melhorar o ambiente de trabalho [3].  \cite{Lin_MultiRobot}
+
+Os robôs, especialmente os móveis, têm encontrado aplicações em diversos setores, como indústria, agricultura, vigilância, operações de busca e salvamento, monitoramento ambiental e controle de tráfego, sendo empregados para executar tarefas críticas \cite{Lin_MultiRobot}. Nos últimos anos, seu uso tem se expandido, contribuindo para reduzir custos com mão de obra e proporcionar ambientes de trabalho mais seguros e adequados \cite{Qin_PathPlanning}.
+
+%\citeonline{Qin_PathPlanning} apresenta que os robôs móveis podem ser divididos em três principais categorias, sendo elas em robôs terrestres, subaquaticos e aéreos. Os robôs terrestres são geralmente usados para automatizar tarefas, como manuseio de materiais em armazéns, coleta de bagagem em aeroportos e robôs móveis de inspeção de segurança. Robôs subaquáticos são geralmente usados para coletar amostras, realizar testes, instalação, manutenção e revisão de ambientes de águas subterrâneas, ambientes marinhos e ambientes de águas lacustres e fluviais. Robôs aéreos são geralmente usados para conduzir busca e salvamento aéreo, coleta de dados de terreno de busca, sensoriamento remoto aéreo e outras tarefas [4, 5]. \cite{Qin_PathPlanning}
+
+%Segundo \citeonline{Qin_PathPlanning}, os robôs móveis podem ser classificados em três grandes grupos: terrestres, subaquáticos e aéreos. Os terrestres atuam em tarefas como movimentação de materiais em armazéns, transporte de bagagens em aeroportos e inspeções de segurança. Já os robôs subaquáticos são empregados na coleta de amostras, realização de testes e operações de instalação e manutenção em ambientes subterrâneos, marinhos e de água doce. Por sua vez, os robôs aéreos são utilizados em missões de busca e salvamento, sensoriamento remoto e mapeamento de terrenos. Ainda, dentro dos terrestres, existem os robôs humanóides, voltados para atuação em ambientes públicos, os robôs com esteiras, usados em terrenos irregulares, e os robôs sobre rodas, comuns em ambientes industriais, estes podem apresentar a junção com um trailer, formando assim um robô articulado. Ressalta-se, nesse contexto, que o presente trabalho está focado em robôs móveis articulados, os quais são discutidos na \autoref{sec:rama}.
+
+Segundo \citeonline{Qin_PathPlanning}, os robôs móveis podem ser classificados em três grandes grupos: subaquáticos, aéreos e terrestres, demonstrados na \autoref{fig:robots_conjunto}. Os robôs subaquáticos são empregados na coleta de amostras, realização de testes e operações de instalação e manutenção em ambientes subterrâneos, marinhos e de água doce. Já os robôs aéreos são utilizados em missões de busca e salvamento, sensoriamento remoto e mapeamento de terrenos. Por sua vez, os terrestres atuam em tarefas como movimentação de materiais em armazéns, transporte de bagagens em aeroportos e inspeções de segurança. Subdividindo-se em robôs humanóides, voltados para atuação em ambientes públicos, robôs com esteiras, usados em terrenos irregulares, e os robôs sobre rodas, comuns em ambientes industriais, os quais podem apresentar a junção com um trailer, formando assim um robô articulado. Ressalta-se, nesse contexto, que o presente trabalho está focado em robôs móveis articulados, os quais são discutidos na \autoref{sec:rama}.
+
+%\begin{figure}[H]
+%	\centering
+	
+	% Robô Subaquático
+%	\begin{minipage}{0.3\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{figuras/aquaticrobot_image.jpg}
+%		\caption{Robô Móvel Subaquático.}
+%		\label{fig:robot_subaquatico}
+%	\end{minipage} \hfill
+	
+	% Robô Aéreo
+%	\begin{minipage}{0.3\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{figuras/drone_image.jpeg}
+%		\caption{Robô Móvel Aéreo.}
+%		\label{fig:robot_aereo}
+%	\end{minipage} \hfill
+	
+	% Robô Terrestre
+%	\begin{minipage}{0.3\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{figuras/awmrt_image.jpg}
+%		\caption{Robô Móvel Terrestre.}
+%		\label{fig:robot_terrestre}
+%	\end{minipage}
+	
+%	\caption{Exemplos de Robôs Móveis em diferentes meios: subaquático, aéreo e terrestre.}
+%	\fonte{Fotos da Web (2025).}
+%	\label{fig:robots_conjunto}
+%\end{figure}
+
+\begin{figure}[H]
+	\centering
+	
+	\begin{minipage}[t]{0.39\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/aquaticrobot_image.jpg}
+		\smallskip
+		
+		\small Robô Móvel Subaquático.% \cite{aquatic}. 
+	\end{minipage}
+	\hspace{0.05\textwidth}
+	\begin{minipage}[t]{0.27\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/drone_image.jpeg}
+		\smallskip
+		
+		\small Robô Móvel Aéreo.% \cite{aereoex}.
+	\end{minipage}
+	\hspace{0.05\textwidth}
+	\begin{minipage}[t]{0.2\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/wmr.png}
+		\smallskip
+		
+		\small Robô Móvel Terrestre.% \cite{terrestre}.
+	\end{minipage}
+	
+	\caption{Exemplos de Robôs Móveis em diferentes meios: subaquático, aéreo e terrestre.}
+	\fonte{Robô Móvel Subaquático \cite{aquatic}; Robô Móvel Aéreo \cite{aereoex}; Robô Móvel Terrestre \cite{terrestre}.}
+	\label{fig:robots_conjunto}
+\end{figure}
+
+
+\section{Robôs Autônomos Móveis Articulados}
+\label{sec:rama}
+
+Robôs autônomos móveis com roda equipados com trailer (AWMRT) constituem sistemas compostos por duas partes principais: um trator, que atua como unidade motriz e de controle, e um reboque, conectado de forma fixa ou semipermanente, formando uma configuração trator-reboque demonstrada na \autoref{fig:awmrt_ex}. O trailer, também baseado em rodas, é projetado para ser puxado ou empurrado e apresenta como vantagem a capacidade de realizar curvas com raios menores do que aqueles possíveis em robôs rígidos de mesmo comprimento, o que favorece deslocamentos em espaços reduzidos e trajetórias flexíveis \cite{essaidi_trajectory_2020}. %A \autoref{fig:robots_conjunto2} demonstra um robô autônomo móvel com rodas com e sem reboque.
+
+\begin{figure}[htb]
+	\caption{\label{fig:awmrt_ex}Exemplo AWMRT.}
+	\begin{center}
+			\includegraphics[width=0.25\textwidth]{figuras/awmrt2.png}
+		\end{center}
+	\fonte{\cite{terrestre}.}
+\end{figure}
+
+%\begin{figure}[H]
+%	\centering
+	
+%	\begin{minipage}[t]{0.2\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{figuras/%wmr.png}
+%		\smallskip
+		
+%		\small Robô Autônomo Móvel com Rodas
+%	\end{minipage}
+%	\hspace{0.05\textwidth}
+%	\begin{minipage}[t]{0.2\textwidth}
+%		\centering
+%		\includegraphics[width=\textwidth]{figuras/awmrt2.png}
+%		\smallskip
+%		
+%		\small Robô Autônomo Móvel com Rodas e %Trailer
+%	\end{minipage}
+	
+%	\caption{Exemplo AMR e AWMRT.}
+%	\fonte{Fotos da Web (2025).}
+%	\label{fig:robots_conjunto2}
+%\end{figure}
+
+No entanto, a presença do trailer impõe desafios adicionais ao funcionamento do robô, uma vez que aumenta a complexidade do modelo cinemático e dinâmico, exigindo que o planejamento de trajetórias considere restrições extras, como limites de rotação e movimentos não-holonômicos. Essa configuração torna os robôs com trailer particularmente adequados para tarefas complexas e ambientes industriais ou logísticos, embora sua implementação envolva desafios técnicos consideráveis, devido às não linearidades do sistema e à necessidade de controle preciso \cite{essaidi_trajectory_2020}. 
+
+%\section{Robótica Móvel}
+
+%Os fundamentos da robótica móvel consistem nos campos de locomoção, percepção, cognição e navegação \cite{Francisco}
+
+%Posição e Orientação
+%Navegação
+%Localização
+
+A praticidade e a eficiência dos robôs móveis terrestres com rodas estão diretamente associadas à sua capacidade de navegar de forma autônoma e segura nos ambientes em que operam. Para isso, os robôs devem perceber e compreender o espaço ao seu redor e também ser capaz de planejar rotas que atendam às exigências específicas das tarefas a serem realizadas. Conforme destacado por \citeonline{Qin_PathPlanning}, o planejamento de caminho é um dos aspectos mais fundamentais a serem resolvidos para que robôs móveis consigam explorar e atuar de forma independente em cenários complexos. Assim, nota-se que algoritmos de planejamento de trajetória tem o objetivo de identificar trajetórias seguras, eficientes, livres de colisões e de menor custo, conduzindo o robô de forma confiável do ponto de origem ao seu destino \cite{planning_article}. Dessa forma, o Capítulo \ref{cap:paht_planning} aborda o planejamento de trajetória e alguns algoritmos envolvidos nesse processo.
+
+%A praticidade dos robôs depende de sua capacidade de planejamento de navegação autônoma. Portanto, eles precisam não apenas entender o ambiente que enfrentam, mas também navegar e planejar caminhos de forma autônoma em determinadas áreas para atender aos requisitos da tarefa. A capacidade de navegação autônoma e planejamento de caminho é crítica para aplicações de robôs, que podem não apenas acelerar a velocidade de execução dos robôs, mas também evitar efetivamente seus pontos cegos e alcançar uma conclusão de tarefas mais eficiente. Uma das questões mais fundamentais que precisam ser resolvidas antes que robôs móveis possam se mover e explorar por conta própria em ambientes complexos é o planejamento de caminho [ 6 ] \cite{Qin_PathPlanning}. Algoritmos de planejamento de trajetória são utilizados por robôs móveis, veículos aéreos não tripulados e carros autônomos para identificar trajetórias seguras, eficientes, livres de colisões e de menor custo, de uma origem a um destino. \cite{planning_article}.
+
+\section{Planejamento de Trajetórias}
+\label{cap:paht_planning}
+
+%O planejamento de trajetória permite que um veículo autônomo ou um robô encontre o caminho mais curto e livre de obstáculos de um estado inicial até o estado final. devem se deslocar do ponto A ao ponto B com segurança e eficiência, considerando tempo, distância, energia e outros fatores. O planejamento de trajetórias é fundamental para determinar e avaliar trajetórias plausíveis em prol desses objetivos. 
+%Algoritmos de planejamento de trajetória são utilizados por robôs móveis, veículos aéreos não tripulados e carros autônomos para identificar trajetórias seguras, eficientes, livres de colisões e de menor custo, de uma origem a um destino. \cite{planning_article}.
+%A escolha de um algoritmo de planejamento de trajetória apropriado ajuda a garantir uma navegação ponto a ponto segura e eficaz, e o algoritmo ideal depende da geometria do robô, bem como das restrições computacionais, incluindo sistemas estáticos/holonômicos e dinâmicos/não holonômicos. 
+%\cite{planning_article}
+
+%Ao executar tarefas de navegação, sistemas robóticos, como veículos autônomos (VAs), utilizam recursos que envolvem a modelagem do ambiente e a localização da posição do sistema no ambiente, o controle de movimento, a detecção e a evitação de obstáculos e a movimentação em contextos dinâmicos que variam de ambientes simples a altamente complexos. Os quatro problemas gerais da navegação são percepção, localização, controle de movimento e planejamento de trajetória [ 1 , 2 , 3 ]. Dentre essas áreas, pode-se argumentar que o planejamento de trajetórias é o mais importante para os processos de navegação. O planejamento de trajetórias consiste na determinação de uma trajetória livre de colisões em um determinado ambiente, que pode frequentemente ser confuso em uma situação do mundo real [ 4 ]. \cite{planning_article}
+
+%No contexto da navegação, os robôs e veículos autônomos enfrentam quatro desafios principais: percepção, localização, controle de movimento e planejamento de trajetória \cite{janet_visibility_1995}. Dentre essas áreas, destaca-se que o planejamento de trajetórias é o mais importante para os processos de navegação \cite{planning_article}. Nesse sentido, o planejamento de trajetória permite que robôs e veículos autônomos encontrem rotas seguras e eficientes entre dois pontos, evitando obstáculos e minimizando custos como tempo, energia e distância. Essa etapa pode ser realizada por diferentes algoritmos que levam em conta a geometria e cinemática do robô, as características e dinâmicas do ambiente, as limitações computacionais e a disponibilidade de informações \cite{planning_article}.
+
+No contexto da navegação, os robôs e veículos autônomos enfrentam quatro desafios principais: percepção, localização, controle de movimento e planejamento de trajetória, sendo o último o mais importante para os processos de navegação \cite{janet_visibility_1995}. Nesse sentido, o planejamento de trajetória permite que robôs e veículos autônomos encontrem rotas seguras e eficientes entre dois pontos, evitando obstáculos e minimizando custos como tempo, energia e distância. Essa etapa pode ser realizada por diferentes algoritmos que levam em conta a geometria e cinemática do robô, as características e dinâmicas do ambiente, as limitações computacionais e a disponibilidade de informações \cite{planning_article}.
+
+%Existem múltiplos algoritmos de planejamento e busca de trajetória, com aplicabilidade variada, determinada pela cinemática do sistema, pela dinâmica do ambiente, pelas capacidades computacionais robóticas e pela disponibilidade de informações de sensores e outras fontes. As compensações entre desempenho e complexidade do algoritmo também dependem do caso de uso. \cite{planning_article}
+
+O planejamento de caminho é um problema NP-difícil em otimização, em que a complexidade do problema aumenta com o aumento dos graus de liberdade do sistema \cite{Lin_MultiRobot}. De maneira geral, os algoritmos de planejamento de trajetória se diferenciam pelo grau de conhecimento disponível sobre o ambiente, podendo ser caracterizados em local ou global \cite{planning_article}. 
+
+O planejamento global busca trajetórias em cenários estáticos e totalmente mapeados com informações completas do ambiente, definindo todo o caminho antes do robô iniciar o deslocamento. Por outro lado, o planejamento local é usado em ambientes desconhecidos ou dinâmicos, sendo executado enquanto o robô se move, com base em dados de sensores. Assim, o robô consegue adaptar sua rota em tempo real para evitar obstáculos, sejam eles estáticos\footnote{Posição e orientação permanecem constantes em relação a um sistema de coordenadas fixo.} ou em dinâmicos\footnote{Posição, orientação ou ambas variam em relação a um sistema de coordenadas fixo.} \cite{planning_article}.
+
+%Os algoritmos de planejamento de trajetória são diferenciados com base no conhecimento ambiental disponível. O planejamento de trajetória pode ser local ou global. O planejamento de trajetória global busca uma trajetória ótima, considerando informações ambientais amplamente completas, e é melhor executado quando o ambiente é estático e perfeitamente conhecido pelo robô. Nesse caso, o algoritmo de planejamento de trajetória produz uma trajetória completa do ponto inicial ao ponto final antes que o robô comece a seguir a trajetória planejada [ 6 ]. O planejamento de movimento global é o controle de alto nível para a travessia do ambiente.
+%Em contraste, o planejamento de trajetória local é mais comumente realizado em ambientes desconhecidos ou dinâmicos. O planejamento de trajetória local é realizado enquanto o robô está em movimento, obtendo dados de sensores locais. Nesse caso, o robô/VA tem a capacidade de gerar uma nova trajetória em resposta às mudanças no ambiente. Obstáculos, se houver, podem ser estáticos (quando sua posição e orientação em relação a um sistema de coordenadas fixo conhecido são invariáveis no tempo) ou dinâmicos (quando a posição, orientação ou ambas mudam em relação ao sistema de coordenadas fixo) \cite{planning_article}
+
+
+%Os métodos tradicionais de planejamento de caminho podem ser divididos em algoritmos de planejamento de caminho baseados em busca , como Dijkstra ( Daniel et al., 2010 ; T. Zhang et al., 2021 ), que também são algoritmos de busca baseados em mapas raster. Algoritmos de planejamento de caminho baseados em probabilidade, como a série RRT ( Karaman et al., 2011 ) de algoritmos. Esta seção se concentra nos algoritmos de rede neural mais relevantes para IA .
+%Sob esse aspecto, a IA é de grande importância para o sistema de tomada de decisão da condução autônoma. Conforme declarado por ( Claussmann et al., 2017 ), o período de flexibilidade e adaptabilidade dos métodos de IA é perfeitamente adaptado à tomada de decisão de nível superior do agente. Comparada com outros métodos, a IA geralmente pode resolver problemas de tomada de decisão e pode aprender sem modificar algoritmos em ambientes novos e desconhecidos \cite{planning_article}.
+
+Dentre os principais algoritmos utilizados no contexto do planejamento de trajetórias para veículos autônomos e sistemas robóticos, destacam-se os baseados em grafos, inteligência heurística, detecção de obstáculos locais, inteligência artificial, técnicas de amostragem, planejadores de trajetória e algoritmos para solução de restrição \cite{Qin_PathPlanning}. Dessa forma, abordam-se alguns desses na sequência.
+
+\subsection{Algoritmos Baseados em Busca em Grafos}
+
+Algoritmos baseados em busca em grafos são métodos computacionais que utilizam a teoria dos grafos para encontrar rotas ou caminhos ótimos entre pontos \cite{kirono2018graph}. Neste contexto, aborda-se o algoritmo de \textit{Dijkstra}, algoritmo A* e o algoritmo \textit{Hybrid} A*.
+
+\subsubsection{Algoritmo de \textit{Dijkstra}}
+
+%O algoritmo de \textit{Dijkstra} é um método clássico usado para encontrar o caminho mais curto em grafos direcionados. Ele parte do nó inicial, onde o robô está localizado, e explora os demais nós, sempre escolhendo o nó mais próximo ainda não visitado. Esse processo continua até encontrar o caminho de menor custo até o destino, considerando os pesos das arestas. Embora eficiente para ambientes estáticos e mapas conhecidos, o algoritmo enfrenta limitações em cenários dinâmicos ou muito complexos, exigindo adaptações. Por isso, surgiram versões aprimoradas que reduzem erros acumulados no posicionamento do robô ou que incorporam conceitos como caminhos equivalentes, melhorando a performance em situações reais, como ambientes industriais ou marítimos. Além disso, a necessidade de lidar com grandes volumes de dados motivou estudos para otimizar sua eficiência computacional \cite{Qin_PathPlanning}.
+
+%Apesar de ser amplamente usado para encontrar o caminho mais curto em grafos com pesos positivos, o algoritmo de Dijkstra apresenta limitações, como alto consumo de memória, incapacidade de lidar com arestas de peso negativo e pouca flexibilidade em ambientes dinâmicos. Seu funcionamento se baseia em uma estratégia gulosa, explorando nós em ordem crescente de custo acumulado, armazenados em uma fila de prioridade. Para superar restrições, surgiram várias versões aprimoradas que incluem técnicas como uso de dicionários multicamadas para armazenar dados adicionais sobre trajetórias, introdução de probabilidades para lidar com caminhos alternativos ou algoritmos capazes de avaliar múltiplas rotas com o mesmo custo. Tais melhorias possibilitam aplicações em cenários mais complexos, inclusive ambientes internos onde sensores tradicionais, como GNSS, são pouco confiáveis. Ainda assim, Dijkstra continua mais adequado para ambientes estáticos e planejamento global, exigindo adaptações ou combinação com outros métodos para uso eficiente em contextos dinâmicos \cite{planning_article}.
+
+O algoritmo de \citeonline{dijkstra_original} é um método utilizado para encontrar o caminho mais curto em grafos, sejam direcionados\footnote{Um grafo direcionado é uma estrutura onde as conexões entre os nós possuem direção, indo de um vértice de origem para um de destino.} ou não. Ele parte de um nó inicial onde o robô está localizado e calcula o custo mínimo até todos os demais nós do grafo, considerando os pesos das arestas \cite{dijkstra_2}. Inicialmente, define-se a distância do nó inicial como zero e todas as demais distâncias como infinitas. A cada iteração, o algoritmo seleciona o nó não visitado com a menor distância acumulada até o momento, examina todos os seus vizinhos e calcula a distância total desde o nó inicial até cada vizinho passando por esse nó atual. Caso essa distância calculada seja menor do que a distância registrada anteriormente para o vizinho, o valor é atualizado. Em seguida, o nó atual é marcado como visitado, e o processo se repete até que todos os nós tenham sido visitados ou até encontrar o destino \cite{dijkstra_3}. %Embora seja eficiente em ambientes estáticos e com mapas conhecidos, o algoritmo pode apresentar limitações em cenários dinâmicos ou muito complexos, exigindo adaptações ou algoritmos complementares, como o A*, que incorpora heurísticas para acelerar a busca. Além disso, a necessidade de lidar com grandes volumes de dados motivou pesquisas para otimizar sua eficiência computacional, principalmente em aplicações reais, como navegação robótica em ambientes industriais ou marítimos \cite{Qin_PathPlanning}.
+
+%Embora eficiente para ambientes estáticos e mapas conhecidos, o algoritmo enfrenta limitações em cenários dinâmicos ou muito complexos, exigindo adaptações. Por isso, surgiram versões aprimoradas que reduzem erros acumulados no posicionamento do robô ou que incorporam conceitos como caminhos equivalentes, melhorando a performance em situações reais. Além disso, a necessidade de lidar com grandes volumes de dados motivou estudos para otimizar sua eficiência computacional \cite{Qin_PathPlanning}.
+
+%Apesar de ser amplamente usado para encontrar o caminho mais curto em grafos com pesos positivos, o algoritmo de Dijkstra apresenta limitações, como alto consumo de memória, incapacidade de lidar com arestas de peso negativo e pouca flexibilidade em ambientes dinâmicos. Seu funcionamento se baseia em uma estratégia gulosa, explorando nós em ordem crescente de custo acumulado, armazenados em uma fila de prioridade. Para superar restrições, surgiram várias versões aprimoradas que incluem técnicas como uso de dicionários multicamadas para armazenar dados adicionais sobre trajetórias, introdução de probabilidades para lidar com caminhos alternativos ou algoritmos capazes de avaliar múltiplas rotas com o mesmo custo. Tais melhorias possibilitam aplicações em cenários mais complexos. Ainda assim, Dijkstra continua mais adequado para ambientes estáticos e planejamento global, exigindo adaptações ou combinação com outros métodos para uso eficiente em contextos dinâmicos \cite{planning_article}.
+
+Embora eficiente para ambientes estáticos e mapas conhecidos, o algoritmo enfrenta limitações em cenários dinâmicos ou muito complexos, como alto consumo de memória, incapacidade de lidar com arestas de peso negativo e pouca flexibilidade \cite{dijkstra_5, dijkstra_4}. Para superar essas restrições, surgiram versões aprimoradas que incluem técnicas como uso de dicionários multicamadas para armazenar dados adicionais sobre trajetórias, introdução de probabilidades para lidar com caminhos alternativos ou algoritmos capazes de avaliar múltiplas rotas com o mesmo custo, reduzindo também erros acumulados no posicionamento do robô e incorporando conceitos como caminhos equivalentes, o que melhora a performance em situações reais \cite{planning_article}.
+
+
+\subsubsection{Algoritmo A*}
+
+O Algoritmo A* é amplamente usado para planejamento de caminhos em grafos, funcionando de forma similar ao \textit{Dijkstra}, mas guiado por heurísticas que priorizam os nós mais promissores, economizando tempo computacional \cite{ferguson_heuristic_2005}. Ele combina o custo real do trajeto até o ponto atual com uma estimativa do custo até o destino, assim como demonstrado na equação \ref{eq:a}:
+
+\begin{equation}
+f(n)=g(n)+h(n)
+\label{eq:a}
+\end{equation}
+onde, $f(n)$ representa a prioridade geral de um nó, $g(n)$ o custo real do nó $n$ até o nó inicial, e $h(n)$ o custo estimado até o destino \cite{planning_article}.
+
+%O algoritmo A* é amplamente utilizado no planejamento global de trajetórias por combinar busca eficiente com heurísticas que estimam a distância até o destino, ajudando a encontrar caminhos mais curtos em ambientes com obstáculos. 
+%Sua lógica busca equilibrar o custo já percorrido e a previsão do custo restante, representando o percurso com nós em um grafo. 
+No entanto, o A* tradicional pode gerar caminhos com muitas curvas e pontos de inflexão, tornando-os pouco práticos para robôs em ambientes reais, além de ter desempenho limitado em grandes áreas ou cenários dinâmicos. Por isso, várias melhorias foram propostas, como o T* \cite{khalidi_temporal_2020}, que reduz nós e tempo de cálculo, ou o algoritmo A ordenado por classe (COA*) \cite{lim_generalized_2021}, que introduz informações geométricas e semânticas para lidar melhor com incertezas. Outras variantes integram funções de custo para reduzir curvas, evitar áreas de risco ou adaptar o algoritmo a ambientes complexos. Embora seja considerado eficaz em ambientes estáticos, o A* ainda enfrenta desafios de tempo de processamento e excesso de nós em grandes espaços \cite{Qin_PathPlanning}.
+
+%É bastante aplicado em ambientes estáticos, mas pode ser adaptado a cenários dinâmicos. A* é simples, eficiente e utilizado em diversas áreas, como robótica, jogos e veículos autônomos
+
+
+\subsubsection{Algoritmo \textit{Hybrid} A*}
+
+O algoritmo \textit{Hybrid} A* é uma extensão do método clássico A*, projetado para planejamento de trajetórias em sistemas sujeitos a restrições não-holonômicas, como veículos autônomos. Diferentemente do A* tradicional, que opera em espaços discretizados e assume movimentos livres em todas as direções, o \textit{Hybrid} A* incorpora explicitamente o modelo cinemático do veículo, levando em conta variáveis como velocidade, direção, restrições mecânicas e dinâmicas. Com isso, ele gera caminhos que são não apenas geometricamente viáveis, mas também fisicamente executáveis pelo veículo \cite{sedighi_guided_2019}.
+
+A estrutura básica do algoritmo mantém o conceito central do A*, utilizando uma função de avaliação composta pelos custos acumulados do ponto inicial $g(n)$ e da estimativa heurística do custo até o destino $h(n)$, como apresentado na  equação \ref{eq:a}. Entretanto, no \textit{Hybrid} A*, a função heurística frequentemente inclui custos adicionais relacionados às limitações físicas do veículo. Apesar de suas vantagens, o \textit{Hybrid} A* pode não encontrar sempre um caminho existente, ou o caminho encontrado pode não ser o mais curto possível \cite{HybridStar}.
+
+%O algoritmo \textit{Hybrid} A* é uma extensão do método A*, concebida para o planejamento de trajetórias em sistemas sujeitos a restrições não-holonômicas, como veículos autônomos. Enquanto o algoritmo A* clássico realiza sua busca exclusivamente em nós localizados nos centros das células de uma grade e assume liberdade de movimento em qualquer direção entre essas células, o \textit{Hybrid} A* rompe essa limitação ao permitir que os nós filhos sejam gerados em qualquer posição dentro da célula. Essa flexibilidade é alcançada por meio da incorporação explícita do modelo cinemático do veículo ao processo de expansão de nós.
+
+%No \textit{Hybrid} A*, a expansão considera variáveis como tamanho dos passos, raio de giro e um conjunto discreto de ângulos de esterçamento das rodas dianteiras. Assim, cada novo nó representa um estado fisicamente possível para o veículo, respeitando restrições como velocidade, direção, marcha e limites de esterçamento. Isso permite gerar trajetórias não apenas geometricamente viáveis, mas efetivamente executáveis pelo sistema robótico ou veículo real.
+
+
+\subsection{Algoritmo de Busca Inteligência Heurística}
+
+Algoritmos de busca com inteligência heurística são técnicas que utilizam estimativas para guiar a busca por soluções de forma mais eficiente \cite{edelkamp2011heuristic}. Na sequência, aborda-se o algoritmo genético e a otimização de enxame de partículas.
+
+\subsubsection{Algoritmo Genético}
+
+O Algoritmo Genético (AG) é uma técnica heurística inspirada nos processos de evolução natural. Ele busca encontrar trajetórias ótimas simulando a seleção natural, onde as melhores soluções (indivíduos) são preservadas e combinadas para gerar novas soluções \cite{goldberg1989genetic}. Cada indivíduo representa uma possível trajetória, codificada como um conjunto de genes que guardam informações sobre parâmetros do caminho \cite{Qin_PathPlanning}. 
+
+O funcionamento do AG começa com a criação aleatória de uma população inicial de soluções. Em seguida, utiliza operadores genéticos, como seleção, cruzamento e mutação, para gerar novas populações \cite{planning_article}. A seleção privilegia indivíduos mais aptos, ou seja, trajetórias com melhor desempenho segundo critérios como comprimento, suavidade ou distância segura de obstáculos. O cruzamento mistura partes de diferentes trajetórias para explorar novas combinações, enquanto a mutação faz pequenas alterações aleatórias, aumentando a diversidade das soluções e evitando que o algoritmo fique preso em mínimos locais \cite{holland1992adaptation}.
+
+%\subsubsection{Algoritmo da Colônia de Formigas}
+\subsubsection{Otimização de Enxame de Partículas}
+%A Otimização por Enxame de Partículas (PSO) é um algoritmo inspirado no comportamento coletivo de aves ou peixes que procuram alimento. Cada partícula representa uma solução possível e ajusta sua posição no espaço de busca considerando sua melhor experiência individual e a melhor posição já encontrada pelo grupo.
+
+% É amplamente usado no planejamento de trajetórias, tanto para robôs únicos quanto para múltiplos robôs, em ambientes estáticos ou dinâmicos.
+
+%Diferente de algoritmos evolutivos, não utiliza operações de cruzamento ou mutação, baseando-se apenas no movimento das partículas. Apesar de eficiente, pode ficar preso em mínimos locais, não garantindo sempre a solução global ótima. 
+
+O algoritmo de otimização de enxame de partículas (PSO) apresentado por \citeonline{eberhart1995new} imita o comportamento de pássaros que, ao buscar alimento, compartilham informações sobre suas posições, permitindo que todo o grupo encontre a melhor fonte de alimento por meio da cooperação. Diferentemente de outros métodos, esse algoritmo não utiliza operações de cruzamento ou mutação, exigindo apenas o ajuste de poucos parâmetros e contando com uma função de memória que ajuda a encontrar caminhos eficientes em pouco tempo, embora não garanta sempre a solução global ótima devido à sua aleatoriedade \cite{Qin_PathPlanning}. %PSO destaca-se por ser simples de implementar, ter poucos parâmetros a ajustar e convergir rapidamente.
+
+%Para melhorar seu desempenho, diversas melhorias têm sido propostas, como estratégias para suavizar trajetórias usando velocidades adaptativas \cite{song2021improved}, combinações com algoritmos como busca gravitacional para ambientes desordenados \cite{goldberg1989genetic}, e adaptações para reduzir o consumo de energia com ajustes não lineares nos parâmetros \cite{wu2019denpso}. Também foram desenvolvidas técnicas onde o PSO é combinado com outros algoritmos para planejar rotas mais seguras e eficientes \cite{zhao2022method}, o PSO pode ainda ser integrado a métodos de aprendizado de máquina para aprimorar sua precisão e capacidade de busca \cite{Qin_PathPlanning}.
+
+Para melhorar seu desempenho, são propostas estratégias para suavizar trajetórias usando velocidades adaptativas \cite{song2021improved}, combinações com algoritmos como busca gravitacional para ambientes desordenados \cite{goldberg1989genetic}, e adaptações para reduzir o consumo de energia com ajustes não lineares nos parâmetros \cite{wu2019denpso}. Também foram desenvolvidas técnicas onde o PSO é combinado com outros algoritmos para planejar rotas mais seguras e eficientes \cite{zhao2022method}, o PSO pode ainda ser integrado a métodos de aprendizado de máquina para aprimorar sua precisão e capacidade de busca \cite{Qin_PathPlanning}.
+
+
+\subsection{Algoritmo Baseado na Prevenção de Obstáculos Locais}
+
+Algoritmos baseados na prevenção de obstáculos locais utilizam recortes locais do ambiente ao redor para construir, em tempo real,  uma representação temporária sem depender de um mapa global prévio \cite{Peng2015}. Apresenta-se nesta subseção, a abordagem de janela dinâmica, o método do campo potencial artificial e o algoritmo de banda elástica de tempo.
+	
+\subsubsection{Abordagem de Janela Dinâmica}
+
+A abordagem de janela dinâmica (DWA) realiza amostragens rápidas do ambiente ao redor do robô para calcular o próximo estado de movimento, permitindo que ele avance em direção ao destino enquanto evita colisões com obstáculos fixos ou móveis \cite{fox1997dynamic}. Essa técnica é eficiente para planejamento de trajetórias em tempo real, pois opera com alta velocidade e pode ter seu desempenho aprimorado pelo ajuste dos parâmetros da janela, considerando a direção do robô, a distância até o obstáculo e a velocidade do robô \cite{choi2012modified}.
+
+Apesar de suas vantagens, o DWA é sensível a mudanças repentinas no ambiente e exige atualizações constantes das informações sobre obstáculos. Por isso, pesquisas apontam para a possibilidade de integrar o DWA com algoritmos de aprendizado de máquina, visando prever a posição de obstáculos e melhorar o planejamento de trajetórias \cite{Qin_PathPlanning}.
+
+\subsubsection{Método do Campo Potencial Artificial}
+
+O método do campo potencial artificial (APF) baseia-se no conceito físico de campos potenciais, onde o movimento de um robô é influenciado por forças de atração em direção ao alvo e forças de repulsão provenientes de obstáculos \cite{kathib1986real}. Sob a ação dessas forças combinadas, o robô tende a avançar para o objetivo enquanto contorna obstáculos, garantindo trajetórias sem colisões \cite{jing2020improved}.
+
+Embora o APF apresente vantagens na navegação em ambientes com obstáculos desconhecidos e possibilite ajustes em tempo real, ele sofre com o risco de cair em mínimos locais, especialmente em cenários complexos, além de ser sensível a ruídos \cite{saravanakumar2013multipoint}. Aprimoramentos têm sido propostos para superar essas limitações, como a integração com algoritmos evolutivos, técnicas para suavizar trajetórias e métodos para lidar com obstáculos dinâmicos \cite{Qin_PathPlanning}.
+
+\subsubsection{Algoritmo de Banda Elástica de Tempo}
+O Algoritmo de Banda Elástica Temporal (TEB) é uma técnica para evitar obstáculos locais, especialmente voltada para robôs diferenciais de duas rodas \cite{rosmann2012trajectory}. Esse método incorpora informações temporais à banda elástica tradicional, levando em conta as restrições dinâmicas do robô e ajustando diretamente a trajetória, convertendo o planejamento de trajetória em um problema de otimização sobre grafos \cite{rosmann2013efficient}.
+
+%Apesar de gerar caminhos mais suaves ao considerar a continuidade temporal, o TEB enfrenta limitações em cenários complexos, como ambientes amplos ou de alta dimensão. Para melhorar seu desempenho, estudos propuseram variações como o modelo proativo (PTEB), que integra o conceito de obstáculos de velocidade recíproca para lidar com impedimentos dinâmicos, garantindo navegação mais segura \cite{9144925}. Outras melhorias incluem restrições de penalidade de risco, controle de acelerações abruptas e suavização final da trajetória, resultando em movimentos mais seguros e precisos \cite{Qin_PathPlanning}.
+
+Apesar de gerar caminhos mais suaves ao considerar a continuidade temporal, o TEB enfrenta limitações em cenários complexos, como ambientes amplos ou de alta dimensão. 
+Estudos propuseram variações como o modelo proativo (PTEB), que integra o conceito de obstáculo de velocidade recíproca para lidar com impedimentos dinâmicas, garantindo navegação segura \cite{9144925}. Ademais, associaram outras melhorias como: restrições de penalidade de risco, controle de alterações abruptas e suavização no final da trajetória com o mesmo objetivo \cite{Qin_PathPlanning}.
+
+
+\subsection{Algoritmos Baseados em Amostragem}
+
+Os algoritmos baseados em amostragem são métodos de planejamento de trajetória que constroem soluções explorando o espaço de busca por meio da geração de amostras aleatórias, permitindo encontrar caminhos viáveis mesmo em ambientes complexos e de alta dimensionalidade, sem a necessidade de mapear completamente o espaço \cite{amostragm}. Aborda-se como exemplo de algoritmos baseados em amostragem, o algoritmo de árvore aleatória de exploração rápida.
+
+\subsubsection{Árvore Aleatória de Exploração Rápida}
+
+Os algoritmos de Árvores Aleatórias de Exploração Rápida (RRT) resolvem problemas de planejamento de trajetórias principalmente em sistemas com restrições não-holonômicas, onde o movimento não pode ser definido apenas por posições \cite{lavalle2001randomized, lavalle2006planning}. Diferentemente de algoritmos estáticos como o A*, os RRTs não precisam de um caminho previamente especificado. Eles funcionam expandindo uma árvore a partir de um ponto inicial, conectando novos nós até se aproximar do ponto-alvo. A cada iteração, um vértice aleatório é gerado e ligado ao vértice mais próximo já existente. Essa abordagem torna o RRT tendencioso a explorar regiões inexploradas, o que proporciona uma cobertura eficiente do espaço de configuração. Além disso, sua simplicidade torna-o aplicável a diferentes sistemas robóticos, desde robôs móveis até braços robóticos com múltiplos graus de liberdade \cite{planning_article}.
+
+Além disso, existem diversas variações do RRT com o intuito de melhorar a qualidade dos caminhos \cite{6761521}. O \textit{Smooth} RRT*, apresentado por \citeonline{9560804}, gera trajetórias mais suaves para robôs com restrições dinâmicas não lineares, enquanto o NRRT* incorpora redes neurais convolucionais treinadas com dados do algoritmo A* para otimizar o tempo de planejamento e reduzir o uso de memória \cite{9037111}. O KB-RRT limita a quantidade de nós gerados e utiliza restrições cinemáticas para criar trajetórias mais suaves, sendo eficaz em ambientes desordenados \cite{8793896}.
+
+Os RRTs podem gerar trajetórias de qualidade variável e apresentar instabilidades, especialmente em cenários complexos ou de alta dimensão. Com isso, ressalta-se a possibilidade de integrar RRTs com técnicas de aprendizado de máquina, visando aprimorar a estabilidade, suavidade e eficiência no planejamento de trajetórias \cite{Qin_PathPlanning}.
+
+\subsection{Outros Algoritmos}
+
+%2.4. Algoritmo Baseado em Inteligência Artificial
+%2.4.1. Redes Neurais
+%2.4.2. Aprendizado por Reforço
+%2.6. Algoritmos baseados em planejador
+%2.6.1. Planejamento de Movimento de Otimização de Hamilton Covariante
+%2.7. Algoritmos baseados em problemas de satisfação de restrições
+%2.8. Outros Algoritmos
+%2.8.1. Algoritmo Evolucionário Diferencial
+%2.8.5. Método da Lógica Fuzzy
+
+%Além desses algoritmos, \citeonline{Qin_PathPlanning} apresenta outras métodos como categorias principais como algoritmo evolucionário diferencial e método da lógica fuzzy ou ainda algoritmos baseados em planejador e algoritmos baseados em problemas de satisfação de restrições. Além desse, destacam-se também os algoritmos baseados em inteligência artificial, por exemplo os baseados em redes neurais ou aprendizado por reforço. Este último, que será explorado na sequência.
+
+Além dos algoritmos já discutidos, \citeonline{WAHAB2020233} mencionam outros métodos relevantes, incluindo evolução diferencial, técnicas baseadas em algoritmos de busca e abordagens fundamentadas em probabilidade. Destacam-se ainda, os algoritmos baseados em inteligência artificial, como os que utilizam redes neurais ou aprendizado por reforço, tema que é abordado na Seção \ref{sec:IA} Inteligência Artificial.
+
+%\subsection{Algoritmo Baseado em Inteligência Artificial}
+%\subsubsection{Evolução Diferencial}
+%\subsubsection{Redes Neurais}
+%\subsubsection{Aprendizado por Reforço}
+
+%Um algoritmo de planejamento de trajetória eficaz precisa satisfazer quatro critérios. Primeiro, a técnica de planejamento de movimento deve ser capaz de sempre encontrar a trajetória ideal em ambientes estáticos realistas. Segundo, deve ser expansível para ambientes dinâmicos. Terceiro, deve permanecer compatível e aprimorar a abordagem de autorreferência escolhida. Quarto, deve minimizar a complexidade, o armazenamento de dados e o tempo de computação [ 7 ]. \cite{planning_article}
+
+%\section{Inteligência Artificial}
+
+%Explicar o que é a IA.
+
+%\subsection{Ramos da Inteligência Artificial}
+
+%Comentar que possui diversas áreas.
+
+%\begin{figure}[htb]
+%	\caption{\label{fig:Ramos_IA}Ramos da Inteligência Artificial.}
+%	\begin{center}
+%		\includegraphics[width=\textwidth]{figuras/Descriçao IA.jpg}
+%	\end{center}
+%	\fonte{O autor.}
+%\end{figure}
+
+%Neste contexto, a IA Geral engloba subáreas como Modelagem Cognitiva, que busca simular processos mentais; Robótica Cognitiva, voltada para o desenvolvimento de robôs que processam informações de maneira semelhante aos seres humanos; e Sistemas Autônomos, que operam independentemente de intervenção humana. Essas subdivisões concentram-se em imitar ou reproduzir a capacidade de pensamento e raciocínio característica da inteligência humana \cite{russel}.
+
+%Por sua vez, a Neurociência contribui significativamente para a IA por meio do estudo das Conexões Cerebrais e da Neurociência Computacional, fornecendo a base sobre o processamento neural que fundamenta o desenvolvimento de modelos computacionais de aprendizado e percepção \cite{}.
+
+%No âmbito do aprendizado, destaca-se o emprego de RNAs para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, onde modelos são treinados com dados etiquetados, aprendizado não supervisionado, que detecta padrões em dados sem rótulos, e aprendizado profundo (\textit{Deep Learning}), que utiliza redes com múltiplas camadas para realizar tarefas complexas de classificação e reconhecimento de padrões \cite{}.
+
+%Além disso, a Computação Evolutiva, representada por Algoritmos Evolutivos e Estratégias Evolucionárias, explora mecanismos inspirados na teoria da evolução para resolver problemas de otimização. Algoritmos como a Evolução Diferencial e o Exame de Partículas são exemplos de métodos que ajustam soluções iterativamente com base na seleção natural e genética \cite{}.
+
+%%%%%%%%%
+
+%Dentre os ramos da inteligência artificial, ainda se destaca o Machine Learning. Além das Redes Neurais Artificiais, o Machine Learning clássico se divide em 4 principais formas de aprendizado, sendo elas o aprendizado supervisionado, não supervisionado, semi supervisionado e o aprendizado por reforço.
+
+%Aprendizado supervisionado
+%O algoritmo é treinado em um conjunto de dados rotulado, ou seja,
+%cada exemplo de entrada tem uma saída desejada associada.
+%Classificação e regressão são dois métodos comuns usados na
+%aprendizagem supervisionada.
+%O objetivo é aprender uma função que mapeie entradas para saídas
+%corretas.
+
+%Aprendizado não supervisionado
+%O algoritmo é treinado em um conjunto de dados não rotulado, sem
+%indicação explícita de saída desejada. Descobre como o agrupamento
+%precisa ser feito e prevê onde está cada conjunto de dados.
+%Aprendizagem não supervisionada é utilizada para Detecção de
+%Anomalias e Clustering.
+%O objetivo é encontrar padrões ou estrutura nos dados, como grupos
+%naturais ou características importantes.
+
+%Aprendizado semi supervisionado
+%Combina elementos do aprendizado supervisionado e não
+%supervisionado. O algoritmo é treinado em um conjunto de dados onde
+%uma parte está rotulada e outra não, seja por escassez de dados ou
+%custo de rotulação.
+%Classificação e Clustering são comuns usados na aprendizagem semisupervisionada.
+%O objetivo é usar a informação rotulada para orientar o aprendizado e
+%melhorar a precisão dos modelos.
+
+%Aprendizado por reforço
+%Um agente aprende a tomar decisões sequenciais interagindo com um
+%ambiente, ele não recebe instruções explícitas sobre quais ações tomar,
+%mas sim aprende através da tentativa e erro, recebendo feedback do
+%ambiente na forma de recompensas ou penalidades, o que ajuda a
+%determinar quais ações ou conjunto de ações são mais vantajosas em
+%determinadas situações.
+%O objetivo é aprender por meio da interação com o meio ambiente e
+%maximizar a recompensa total ao longo do tempo.
+
+%Neste ponto, cabe destacar que a otimização proveniente da CE (Computação Evolutiva) e o uso de RNAs (Redes Neurais Artificiais) desempenham um papel
+%crucial no desenvolvimento desta pesquisa e guiaram o processo de geração de trajetórias
+%proposto no presente documento. Dessa maneira, discutem-se na sequência os processos
+%associados à otimização usando computação evolutiva e às redes neurais para aprendizado
+%no processo de geração de trajetórias.
+
+\section{Inteligência Artificial}
+\label{sec:IA}
+%Explicar o que é a IA.
+
+A Inteligência Artificial (IA) pode ser definida de várias maneiras, dependendo da perspectiva adotada. Conforme abordado por \citeonline{deepLearning}, a IA refere-se ao desenvolvimento de sistemas que visam imitar aspectos do pensamento e comportamento humano, com o objetivo de executar tarefas que normalmente requerem inteligência humana. Segundo \citeonline{russel} algumas definições buscam modelar o processo de pensamento e raciocínio humano, enquanto outras se concentram no comportamento observável e na execução de ações que maximizam uma função de sucesso ou eficiência. Ainda, \citeonline{Luger} afirma que a IA visa aumentar a capacidade de se pensar e resolver problemas complexos.% caracterizando-se como uma ferramenta poderosa para tarefas que vão desde a tomada de decisões até a solução de problemas complexos \cite{russel}.
+
+%descrita por LUGER (2004) como uma ferramenta tecnológica dentro da computação que visa aumentar a capacidade de se pensar e resolver problemas \\
+
+%A Inteligência Artificial é um dos campos mais dinâmicos e interdisciplinares da ciência moderna, englobando uma vasta gama de técnicas e abordagens para desenvolver sistemas envolvendo domínios como a filosofia, indagando a natureza do conhecimento; a matemática, que oferece a linguagem para sua expressão; a neurociência, elucidando o funcionamento cerebral; a engenharia de computadores, responsável pela criação dos sistemas necessários à implementação dessas habilidades; a teoria de controle e cibernética, essenciais no gerenciamento de sistemas automatizados; e a linguística, crucial para a comunicação eficaz e significativa \cite{russel}.
+
+%Segundo Russell e Norvig (2013), a IA pode ser definida como o estudo de agentes inteligentes, ou seja, sistemas que recebem percepções do ambiente e realizam ações para atingir objetivos. A busca por agentes racionais, que tomam decisões ótimas ou quase ótimas dentro de um determinado contexto, é um dos pilares dessa área, representando um grande desafio computacional. A IA envolve a combinação de várias disciplinas, incluindo filosofia, matemática, neurociência e ciência da computação, refletindo sua natureza interdisciplinar e abrangente.
+
+A Inteligência Artificial é um dos campos mais dinâmicos e interdisciplinares da ciência moderna, englobando uma vasta gama de técnicas e abordagens com diferentes domínios \cite{oke2008literature}. Tais como a filosofia que questiona a natureza do conhecimento e da mente, fornecendo uma base para entender como os sistemas podem pensar e agir racionalmente. A matemática que oferece as ferramentas para modelar o raciocínio lógico e computacional. A neurociência que estuda o cérebro e as suas funções cognitivas, ajudando a criar modelos computacionais baseados no funcionamento do sistema nervoso. A engenharia de computadores que proporciona a infraestrutura e as tecnologias essenciais para implementação e operação, criando as máquinas que executam as tarefas. A teoria de controle e cibernética que ajudam a entender como os sistemas podem se autorregular. Ademais, a linguística que contribui com a compreensão de como a linguagem funciona e como pode ser modelada por máquinas, essencial para a compreensão e processamento de informações \cite{russel}.
+
+Atualmente, nota-se a aplicação da Inteligência Artificial em diversas áreas, dentre as quais, pode-se destacar o reconhecimento de fala e imagens onde os sistemas automatizados ajudam em tarefas como a reserva de passagens aéreas e embarque de passageiros \cite{kumar2022optimized}. Outro exemplo é no combate ao spam, onde algoritmos filtram bilhões de mensagens, economizando tempo dos usuários \cite{amayri2010study}. Além disso, a IA também tem sido usada na educação e por instituições de ensino \cite{9069875}. Concomitantemente, o seu uso na tradução automática entre idiomas tem facilitado a comunicação entre diferentes culturas \cite{mohamed2024impact}. Por fim, outro exemplo é no auxilio de diagnósticos médicos \cite{kaur2020medical}. Tais exemplos, refletem a crescente relevância da IA nas mais variadas tarefas cotidianas e os seus diversos ramos, que são discutidos na \autoref{sec:ramosIA} Ramos da Inteligência Artificial.
+
+%citar exemplos
+%percebe-se a sua presença em diversas aplicações, tais como na automação de tarefas repetitivas, no reconhecimento de imagens e interpretação de linguagem, em veículos autônomos, na realização de diagnósticos médicos e em jogos estratégicos onde as máquinas alcançam ou até superam as habilidades humanas.
+
+
+\subsection{Ramos da Inteligência Artificial}
+\label{sec:ramosIA}
+%Conforme exposto por \citeonline{russel}, a IA (Inteligência Artificial) revela-se um campo de aplicação universal, capaz de envolver uma ampla gama de tarefas intelectuais e abranger inúmeros subdomínios. Complementando esta visão, a \ref{fig:Ramos_IA} ilustra alguns dos ramos da inteligência artificial, destacando-se entre eles áreas como a IA Geral, a Neurociência, a Computação Evolutiva e o Aprendizado de Máquina.
+De acordo com \citeonline{russel} e \citeonline{gupta2017literature}, a Inteligência Artificial (IA) se configura como um campo altamente versátil, capaz de abordar uma ampla variedade de tarefas e subcampos. A Figura \ref{fig:Ramos_IA} complementa essa visão ao ilustrar alguns dos principais ramos da IA, entre os quais se destacam a IA Geral, a Neurociência, a Computação Evolutiva e o Aprendizado de Máquina.
+
+\begin{figure}[htb]
+	\caption{\label{fig:Ramos_IA}Ramos da Inteligência Artificial.}
+	\begin{center}
+		\includegraphics[width=\textwidth]{figuras/AreasIA2.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+%Neste contexto, a IA Geral engloba subáreas como Modelagem Cognitiva, que busca simular processos mentais; Robótica Cognitiva, voltada para o desenvolvimento de robôs que processam informações de maneira semelhante aos seres humanos; Sistemas Autônomos, que operam independentemente de intervenção humana \cite{russel}. Por sua vez, a Neurociência contribui significativamente para a IA por meio do estudo das Conexões Cerebrais e da Neurociência Computacional, fornecendo a base sobre o processamento neural que fundamenta o desenvolvimento de modelos computacionais de aprendizado e percepção \cite{russel}. Além disso, a Computação Evolutiva, representada por Algoritmos Evolutivos e Estratégias Evolucionárias, explora mecanismos inspirados na teoria da evolução para resolver problemas de otimização. Algoritmos como a Evolução Diferencial e o Exame de Partículas são exemplos de métodos que ajustam soluções iterativamente com base na seleção natural e genética \cite{russel}.
+
+Dentro da Inteligência Artificial, a IA Geral abrange subáreas como a Modelagem Cognitiva, que visa reproduzir processos mentais, a Robótica Cognitiva, que se dedica ao desenvolvimento de robôs com capacidades de processamento de informações análogas às humanas, e os Sistemas Autônomos, que funcionam sem a necessidade de intervenção humana \cite{LIETO20181}. A Neurociência, por sua vez, tem papel fundamental ao estudar as Conexões Cerebrais e a Neurociência Computacional, que servem como base para os modelos computacionais de aprendizado e percepção \cite{russel}. Já a Computação Evolutiva, por meio de Algoritmos Evolutivos e Estratégias Evolucionárias, aplica princípios da evolução biológica para resolver problemas de otimização \cite{6052374}. Exemplos de algoritmos, como a Evolução Diferencial e o Exame de Partículas, demonstram como soluções podem ser aprimoradas iterativamente com base em processos naturais de seleção e genética \cite{WAHAB2020233}.
+
+%No âmbito do aprendizado, destaca-se o emprego de RNAs para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, onde modelos são treinados com dados etiquetados, aprendizado não supervisionado, que detecta padrões em dados sem rótulos, e aprendizado profundo (\textit{Deep Learning}), que utiliza redes com múltiplas camadas para realizar tarefas complexas de classificação e reconhecimento de padrões \cite{russel}.
+
+%%%%%%%%%
+
+Dentre os ramos da inteligência artificial, destaca-se também o Machine Learning, que, além das redes neurais artificiais e o aprendizado profundo, se divide em quatro principais formas de aprendizado: supervisionado, não supervisionado, semi-supervisionado e por reforço \cite{russel}.
+%Dentre os ramos da inteligência artificial, destaca-se também o Machine Learning. Além das Redes Neurais Artificiais, o Machine Learning clássico se divide em quatro principais formas de aprendizado: aprendizado supervisionado, aprendizado não supervisionado, aprendizado semi-supervisionado e aprendizado por reforço.
+
+%Dentre os ramos da inteligência artificial, destaca-se também o Machine Learning, que, 
+%Além das redes neurais artificiais e o aprendizado profundo, se divide em quatro principais formas de aprendizado: supervisionado, não supervisionado, semi-supervisionado e por reforço \cite{russel}.
+
+No aprendizado supervisionado, o algoritmo é treinado utilizando um conjunto de dados rotulados, ou seja, para cada exemplo de entrada, existe uma saída desejada associada \cite{flach2012machine}. Neste caso, recebem-se os dados e rótulos, e deseja-se prever os rótulos a partir dos dados \cite{buduma}. O objetivo é aprender uma função que estabeleça uma correspondência entre as entradas e as saídas corretas \cite{7724478}. %A classificação para prever a categoria de um determinado conjunto de entradas e a regressão para prever um número real são métodos amplamente empregados nesse tipo de aprendizado \cite{wang_article}.
+
+Alguns dos algoritmos típicos de aprendizado supervisionado incluem: regressão linear, que busca a linha que melhor se ajusta aos dados para estimar a relação entre entradas e saída; Regressão logística, usada para classificação binária, com saída entre 0 e 1; 
+%CART, onde cada nó é uma característica e as folhas são classes, com instâncias seguindo diferentes ramos com base nos valores; Random Forests, coleções de árvores de decisão que pertencem a Métodos Ensemblados, como Máquinas de Gradiente Boosting (GBM) e AdaBoost; ANN, que emula o funcionamento do cérebro humano por meio de neurônios conectados e pesos ajustáveis; 
+K-Nearest Neighbour (KNN), modelo de aprendizado baseado em instância\footnote{Instância é um exemplo ou registro específico de um conjunto de dados. Atributo é uma característica ou variável que descreve uma instância.} que compara a instância predita com outras usando uma métrica de distância; Naive Bayes, um algoritmo estatístico baseado em Análise Discriminante Linear (LDA), que cria uma distribuição de probabilidade durante o treinamento; Máquinas de Vetores de Suporte (SVM), que buscam o hiperplano ideal que separa as instâncias com a maior margem, podendo usar núcleos Polinomial ou Gaussiano para transformar os dados \cite{pandey2019machine}.
+
+Por sua vez, no aprendizado não supervisionado, o algoritmo é treinado com dados não rotulados, sem indicação explícita das saídas desejadas onde é necessário obter as suas estruturas \cite{buduma}. Nesse contexto, o algoritmo descobre como realizar o agrupamento dos dados e de prevê qual conjunto cada dado pertence visando identificar padrões ou estruturas, tais como agrupamentos naturais ou características relevantes \cite{naeem2023unsupervised}. %Tarefas como detecção de anomalias, redução da dimensionalidade (PCA) e clustering (K-means) são comuns nesse tipo de aprendizado \cite{wang_article}. 
+
+Algumas formas comuns de aprendizado não supervisionado incluem: clusterização, que agrupa dados não rotulados com base em similaridades ou diferenças, sendo o algoritmo K-means um exemplo, onde os dados são divididos em k grupos com base na distância para o centroide de cada grupo; regras de associação, usadas para identificar relações entre produtos e fazer recomendações, como no algoritmo apriori, que gera uma lista de itens frequentes e suas associações; e redução de dimensionalidade, uma técnica para reduzir a complexidade dos dados mantendo suas informações essenciais, com a Análise de Componentes Principais (PCA) sendo um exemplo, que projeta variáveis correlacionadas em novas dimensões \cite{wang_article}.
+
+O aprendizado semi-supervisionado combina elementos dos aprendizados supervisionado e não supervisionado. Nesse tipo de abordagem, o algoritmo é treinado em um conjunto de dados onde uma parte está rotulada e a outra não, seja devido à escassez de dados rotulados ou ao custo elevado de rotulação \cite{Hady2013}. %Dessa forma, utiliza-se a informação rotulada para orientar o aprendizado e melhorar a precisão dos modelos desenvolvidos 
+Dessa forma, utiliza-se a informação rotulada para orientar o aprendizado e melhorar a precisão dos modelos, enquanto os dados não rotulados ajudam a expandir o conjunto de treinamento e aprimorar a generalização dos modelos \cite{4724730}. A classificação e o clustering são abordagens frequentemente utilizadas nesse cenário \cite{wang_article}.
+
+Por fim, no aprendizado por reforço, um agente aprende a tomar decisões sequenciais por meio da interação com o ambiente \cite{buduma}. Nesse contexto, o agente não recebe instruções explícitas sobre quais ações tomar, ao invés disso, ele aprende com base na tentativa e erro, recebendo \textit{feedback} do ambiente na forma de recompensas ou penalidades. Esse processo auxilia o agente a identificar quais ações ou sequências de ações são mais vantajosas em determinadas situações. Assim, o objetivo é maximizar a recompensa total ao longo do tempo, aprendendo por meio da interação contínua com o ambiente \cite{russel}.
+
+Alguns algoritmos de aprendizado por reforço incluem o Q-\textit{Learning}, um algoritmo livre de modelo que busca a melhor ação para cada estado com base na recompensa futura esperada; 
+%\textit{Deep} Q-\textit{Learning}, que substitui a tabela Q por uma Rede Neural Artificial para lidar com ambientes mais complexos; 
+\textit{Proximal Policy Optimization} (PPO), que é um algoritmo de gradiente de política que aprende diretamente a política sem usar um modelo; e \textit{Advantage Actor-Critic} (A2C), que combina métodos baseados em política e função valor, utilizando duas redes (ator e crítico) que interagem para selecionar e avaliar ações \cite{wang_article}. %É importante destacar  que no capítulo \ref{cap:RL} \textbf{Aprendizado por Reforço} abordam-se os conceitos de modelo, política e função valor.
+Abordam-se os conceitos de modelo, política e função de valor no \autoref{cap:RL} Aprendizado por Reforço.
+
+%Por fim, outro tópico que tem destaque na IA é o \textit{Deep Learning}, que avança em áreas onde o aprendizado de máquina tradicional não consegue, mesmo com grandes quantidades de dados. O aprendizado profundo aprende representações dos dados automaticamente, sem intervenção humana, e explora a estrutura desconhecida das distribuições de entrada, criando representações de múltiplos níveis. Algoritmos de aprendizado profundo, como as Redes Neurais Convolucionais (CNN), são eficazes em tarefas de reconhecimento de imagens e detecção de objetos, usando camadas de convolução e normalização. O \textit{Deep Reinforcement Learning} combina o aprendizado profundo e o aprendizado por reforço, por exemplo, no \textit{Deep} Q-\textit{Learning} substitui a tabela Q por redes neurais \cite{wang_article}.
+
+%No âmbito do aprendizado, destaca-se o emprego de RNAs (Redes Neurais Artificiais) para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, aprendizado não supervisionado, e aprendizado profundo \cite{deepLearning}.
+
+%Ademais, destaca-se o emprego de redes neurais artificiais para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, aprendizado não supervisionado, e aprendizado profundo \cite{deepLearning}. Por sua vez, o aprendizado profundo avança em áreas onde o aprendizado de máquina tradicional não consegue mesmo com grandes quantidades de dados. O aprendizado profundo aprende representações dos dados automaticamente, sem intervenção humana, e explora a estrutura desconhecida das distribuições de entrada, criando representações de múltiplos níveis. Ressalta-se nesse contexto o \textit{Deep Reinforcement Learning}, que combina o aprendizado profundo e o aprendizado por reforço, por exemplo, no \textit{Deep} Q-\textit{Learning} substituindo a tabela Q por redes neurais \cite{wang_article}.
+
+%Ademais, destaca-se o uso de redes neurais artificiais para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, não supervisionado e aprendizado profundo \cite{deepLearning}. O aprendizado profundo, por sua vez, se sobressai em áreas onde o aprendizado de máquina tradicional não é eficaz, mesmo com grandes volumes de dados. Ele aprende representações dos dados automaticamente, sem intervenção humana, explorando a estrutura desconhecida das distribuições de entrada e criando representações em múltiplos níveis. Nesse contexto, ressalta-se o \textit{Deep Reinforcement Learning}, que combina aprendizado profundo com aprendizado por reforço, como exemplo o \textit{Deep} Q-\textit{Learning}, que substitui a tabela Q por redes neurais \cite{wang_article}.
+
+%Neste ponto, cabe destacar que o aprendizado por reforço desempenha um papel crucial no desenvolvimento desta pesquisa e guiará o processo de geração de trajetórias proposto. Dessa maneira, discute-se na sequência os conceitos associados ao aprendizado por reforço.
+
+Ademais, destaca-se o uso de redes neurais artificiais para simular o funcionamento neural biológico com aplicações em aprendizado supervisionado, não supervisionado e aprendizado profundo \cite{deepLearning}. O aprendizado profundo possui vantagens onde o aprendizado de máquina tradicional não é eficaz, mesmo com grandes volumes de dados, ele aprende representações dos dados automaticamente, sem intervenção humana, explorando a estrutura desconhecida das distribuições de entrada e criando representações em múltiplos níveis. Com destaque ao \textit{Deep Reinforcement Learning}, que combina aprendizado profundo com aprendizado por reforço, como exemplo o \textit{Deep} Q-\textit{Learning}, que substitui a tabela Q por redes neurais \cite{wang_article}. Dessa forma, o aprendizado por reforço desempenha um papel crucial no desenvolvimento desta pesquisa e guiará o processo de geração de trajetórias proposto. Com isso, discute-se na sequência os conceitos associados ao aprendizado por reforço. 
+
+\subsection{Aprendizado por Reforço}
+\label{cap:RL}
+
+%%%%%%%%%%
+
+Nesse momento, antes de se aprofundar nos conceitos específicos do aprendizado por reforço, é pertinente um breve panorama histórico sobre sua origem e evolução. Compreender o contexto em que essa abordagem surgiu contribui para uma melhor apreciação de seus fundamentos teóricos, bem como das motivações que impulsionaram seu desenvolvimento ao longo do tempo.
+
+%Antes de andentras especificamente nos conceitos do aprendizado por reforço, vale a passagem no seu histórico e origem...
+
+\subsubsection{Histórico e Contextualização}
+
+Conforme apresentado por \citeonline{richard}, o aprendizado por reforço tem duas principais raízes, o aprendizado por tentativa e erro, originado na psicologia do aprendizado animal, e o problema do controle ótimo e sua solução usando funções de valor e programação dinâmica. Ambos, se desenvolveram de forma independente até se unirem no final dos anos 1980 através de métodos de diferença temporal \cite{richard}.
+
+A noção de aprendizado por tentativa e erro remete aos experimentos de \citeonline{thorndike1911}, que investigou o comportamento de animais diante de diferentes consequências para suas ações. Ele observou que animais tendem a repetir ações que levam a consequências satisfatórias, e a evitar aquelas que produzem desconforto. Essa relação entre experiência e comportamento foi formalizada na chamada Lei do Efeito, afirmando que ações seguidas de satisfação tornam-se mais prováveis de serem repetidas, enquanto ações seguidas de desconforto tendem a ser evitadas \cite{richard}. Em suas palavras:
+
+%(Thorndike, 1911, \emph{apud} \cite{richard}).
+
+
+\begin{citacao}
+	De várias respostas dadas a uma mesma situação, aquelas que forem acompanhadas ou seguidas de perto por satisfação para o animal serão, todas as outras coisas sendo iguais, mais fortemente associadas àquela situação, de modo que, quando ela se repetir, essas respostas serão mais prováveis de ocorrer novamente; aquelas que forem acompanhadas ou seguidas de perto por desconforto terão suas conexões com a situação enfraquecidas e, portanto, serão menos prováveis de ocorrer quando a situação se repetir. Quanto maior for a satisfação ou o desconforto, maior será o fortalecimento ou enfraquecimento do vínculo. 
+	%(\citeauthor{thorndike1911}, \citeyear{thorndike1911}, p. 244, apud \cite{richard}).
+	(\citeauthor{thorndike1911}, \citeyear{thorndike1911}, p. 244, \emph{apud} \cite[p. 18]{richard}).
+\end{citacao}
+
+%Em um relatório de 1948, Alan Turing descreveu um sistema de “prazer-dor” que funcionava segundo os princípios da Lei do Efeito:
+%Quando um estímulo de dor ocorre, todas as entradas provisórias são canceladas, e quando um estímulo de prazer ocorre, todas são tornadas permanentes.”
+%— Turing, 1948
+
+Na sequência, \citeonline{turing1948} propôs um modelo baseado em sinais de prazer e dor, que se alinha com os princípios comportamentais estabelecidos por \citeonline{thorndike1911}. \citeonline{turing1948} sugeriu que em enventos de prazer as entradas são reforçadas, enquanto estímulos de dor as mesmas são enfraquecidas \cite{russel}.
+
+Ademais, na década de 1950, alguns modelos computacionais de aprendizado por tentativa e erro foram desenvolvidos. \citeonline{minsky1954} projetou uma máquina analógica chamada SNARC (Stochastic Neural-Analog Reinforcement Calculator), composta por unidades que se ajustavam com base no aprendizado por reforço. No mesmo ano, na obra apresentada por \citeonline{farley1954}, descreveu-se uma rede neural capaz de aprender comportamentos com base em tentativa e erro. Já nos anos 1960, os termos “reforço” e “aprendizado por reforço” passaram a ser utilizados com maior frequência na literatura de engenharia \cite{richard}.
+
+Ainda no início da década de 1960, \citeonline{michie1961} desenvolveu o sistema MENACE, capaz de aprender estratégias para o jogo da velha por meio de um mecanismo de reforço, onde as ações associadas a vitórias eram fortalecidas. Esse sistema foi um dos primeiros exemplos concretos de aprendizagem baseada na repetição de ações bem-sucedidas, alinhando-se diretamente com os princípios da Lei do Efeito \cite{leiEfeito}. Na década de 1970, Klopf %\cite{klopf1972, klopf1975, klopf1982} 
+reforçou em suas obras (\citeyear{klopf1972}, \citeyear{klopf1975}, \citeyear{klopf1982}) a distinção entre aprendizado supervisionado e aprendizado por reforço, destacando o papel de mecanismos motivacionais no comportamento adaptativo, dentro da tentativa e erro \cite{richard}.
+
+%A Lei do Efeito foi amplamente debatida e refinada ao longo do tempo, mas permanece como um dos pilares das teorias de aprendizado baseadas em reforço \cite{richard}. No aprendizado por reforço, essa noção é retomada modelando agentes que aprendem a selecionar ações com base nas consequências recebidas, uma estrutura essencialmente herdada das ideias originais de Thorndike \cite{richard}.
+
+Por outro lado, o problema de controle ótimo consiste em projetar uma política que minimize (ou maximize) uma medida acumulativa do comportamento de um sistema dinâmico ao longo do tempo \cite{wang2022}. Uma das abordagens fundamentais para essa classe de problemas foi proposta por \citeonline{bellman1957a} e \citeonline{ bellman1957b}, 
+%Bellman na década de 1950 em \cite{bellman1957a, bellman1957b}, 10549765
+baseada na formulação de uma função de valor que quantifica o desempenho esperado de cada estado sob determinada política. Essa abordagem leva à formulação da equação de Bellman, uma equação funcional recursiva que expressa o valor ótimo de um estado em termos dos valores dos estados futuros alcançáveis a partir dele \cite{ding2020introduction}.
+
+A resolução da equação de Bellman deu origem à programação dinâmica, um conjunto de métodos que permite resolver problemas de controle ótimo determinístico e estocástico \cite{10549765}. Apesar do alto custo computacional associado à maldição da dimensionalidade \footnote{Refere-se ao problema de que o espaço de possibilidades cresce exponencialmente com o número de variáveis, tornando mais difícil encontrar soluções ou padrões nos dados \cite{dimensionalidade}.}, a programação dinâmica continua sendo uma das poucas abordagens viáveis para tratar problemas gerais de controle ótimo estocástico. Seu desenvolvimento levou à formulação dos processos de decisão de Markov (MDPs) e ao surgimento de algoritmos como iteração de política e iteração de valor, pilares do aprendizado por reforço \cite{szepesvari2010algorithms}.
+
+Na década de 1960, \citeonline{howard1960} introduziu o método de iteração de políticas, uma solução algorítmica eficiente para MDPs. Esse trabalho consolidou o uso de estruturas formais e matemáticas para a tomada de decisão sequencial, sendo relevante dentro do controle ótimo \cite{richard}.
+
+%Aprendizado por diferença temporal é um método em que o agente atualiza sua estimativa do valor de um estado com base em outra estimativa futura — em vez de aguardar o retorno total.
+A aproximação entre a programação dinâmica e o aprendizado por reforço consolidou-se com a introdução dos métodos de diferença temporal, que permitiu unir a atualização incremental baseada na experiência (típica da tentativa e erro) com a estrutura recursiva das funções de valor (típica da programação dinâmica) \cite{richard}. Essa integração tornou possível aprender diretamente a partir de interações com o ambiente, sem a necessidade de um modelo explícito. O principal avanço nesse contexto foi a proposta do algoritmo \textit{Q-Learning} por \citeonline{watkins1989}, que apresentou uma forma de aprender políticas em ambientes modelados como MDPs.
+
+%A aproximação entre programação dinâmica e aprendizado por reforço consolidou-se com as contribuições de Watkins (1989) \cite{Watkins}, que abordou o aprendizado por reforço utilizando MDPs \cite{richard}.
+
+%Aprendizagem por reforço - Richard Bellman
+
+%Algoritmo \textit{Q-Learning} - Chris Watkins
+
+A Figura \ref{fig:Historico_RL} apresenta uma linha do tempo com os principais pontos abordados.
+
+\begin{figure}[H]
+	\caption{\label{fig:Historico_RL}Histórico Aprendizado por Reforço.}
+	\begin{center}
+		\includegraphics[width=0.94\textwidth]{figuras/Historico_RL2.png}
+	\end{center}
+	\fonte{O autor.}
+\end{figure}
+
+
+%%%%%%%%%%
+%Como abordado anteriormente, o aprendizado por reforço 
+
+%um agente é colocado em um abiente e deve aprender a se comportar com sucesso nele \cite{russel}
+
+%Dado um ambiente e algumas recompensas, o agente aprende a interagir com esse ambiente para maximizar sua recompensa total.  \cite{buduma}
+
+%tenta maximizar um sinal de recompensa \cite{richard}
+
+%Conforme abordado anteriormente, o aprendizado por reforço envolve a maximização de um sinal de recompensa ao longo da interação de um agente com um ambiente. Dessa forma, ao receber recompensas associadas às suas ações, o agente é capaz de ajustar seu comportamento para alcançar melhores resultados futuros \cite{richard}. Assim, dado um ambiente com regras definidas e um sistema de recompensas, o agente aprende a interagir de forma eficiente com o objetivo de maximizar sua recompensa acumulada \cite{buduma, russel}.
+\subsubsection{Definições Iniciais}
+
+Conforme abordado anteriormente, o aprendizado por reforço envolve a maximização de um sinal de recompensa ao longo da interação de um agente com um ambiente. Dessa forma, ao receber recompensas associadas às suas ações, o agente é capaz de ajustar seu comportamento para alcançar melhores resultados \cite{9337653}. Não há uma classificação explícita de ações corretas ou incorretas, apenas recompensas ou penalizações que indicam o quão próximas ou distantes essas ações o colocam de seu objetivo final. Assim, dado um ambiente com regras definidas e um sistema de recompensas, o agente aprende a interagir de forma eficiente com o objetivo de maximizar sua recompensa acumulada, explorando diferentes possibilidades, aprendendo com erros e acertos e aprimorando sua estratégia com base em suas experiências \cite{buduma, russel}.
+
+%Dessa forma, imagina-se o exemplo da Figura \ref{fig:Ex_RL_1}, onde tem-se um agente representado pelo robô e um ambiente que é o tabuleiro em que ele está inserido. Além disso, cada célula representa um estado, andar para uma nova célula representa uma ação, o fogo representa uma penalidade e o alvo uma recompensa positiva. Assim, o seu objetivo é chegar ao alvo (recompensa) com o menor número de ações (passos) possíveis e sem sofrer colisões (penalização) com os objetos do tabuleiro. 
+%A Figura \ref{fig:Ex_RL_2} apresenta um conjunto de trajetórias possíveis para o agente. Ao compará-las, percebe-se rapidamente que a trajetória descrita em C é o menor caminho possível sem colisões. Neste caso,a trajetória em A é mais longa e além da trajetória em B ser maior ainda possui uma colisão.
+%De modo geral, esse exemplo serve apenas para demonstrar que na proposta do aprendizado por reforço, o agente se submete ao seu ambiente e aprende com sua experiência para encontrar seu objetivo.
+
+Dessa forma, considera-se o exemplo ilustrado na Figura \ref{fig:Ex_RL_1}, em que um agente, representado por um robô, está inserido em um ambiente modelado como um tabuleiro. Nesse ambiente, cada célula corresponde a um estado, o deslocamento entre as células representa uma ação, as células com fogo indicam penalizações e o alvo simboliza uma recompensa positiva. O objetivo do agente é alcançar o alvo com o menor número possível de ações, evitando colisões com os obstáculos.
+
+A Figura \ref{fig:Ex_RL_2} apresenta um conjunto de trajetórias alternativas que o agente pode seguir. A trajetória A, embora leve ao objetivo, é relativamente longa, exigindo várias ações até alcançá-lo. A trajetória B, por sua vez, é a menos eficiente: além de ser mais extensa, envolve uma colisão com um obstáculo, resultando em penalização. Já a trajetória C representa o caminho ideal, sendo o mais curto e livre de penalidades. Essa comparação evidencia como o agente pode aprender, por meio da experiência, a evitar decisões subótimas e a buscar trajetórias que maximizem sua recompensa.
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}{0.25\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/Ex_RL_1.png}
+		\caption{Ambiente Inicial.}
+		\label{fig:Ex_RL_1}
+	\end{minipage} \hfill
+	\begin{minipage}{0.35\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/Ex_RL_2.png}
+		\caption{Conjunto de Trajetórias.}
+		\label{fig:Ex_RL_2}
+	\end{minipage} \hfill
+	\begin{minipage}{0.25\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{figuras/Ex_RL_3.png}
+		\caption{Trajetória definida.}
+		\label{fig:Ex_RL_3}
+	\end{minipage}
+	
+	\caption{Conjunto de figuras exemplo de \textit{RL}.}
+	\fonte{O autor.}
+	\label{fig:Ex_RL}
+\end{figure}
+
+De modo geral, este exemplo ilustra a essência do aprendizado por reforço, o agente interage com o ambiente, aprende a partir de suas próprias experiências e ajusta seu comportamento para atingir seu objetivo \cite{buduma}. Na sequência, apresenta-se a definição dos componentes principais no aprendizado por reforço.
+
+\subsubsection{Componentes Principais}
+
+Dentre os principais componentes do aprendizado por reforço, destacam-se o agente, a ação, o estado, a recompensa e o ambiente.
+%agente, ambiente, recompensa, política
+%agente, ambiente, política, recompensa, função valor, modelo
+O agente é o tomador de decisões, ele representa o sistema que aprende a partir da interação com o ambiente \cite{Jia}. %O ambiente, por sua vez, é o contexto em que o agente opera e toma suas decisões.
+A ação representa a escolha efetuada pelo agente, isto é, o que um agente realiza no ambiente com base nas observações do estado \cite{memarian_scoping_2024}. Nesse sentido, o estado apresenta informações relevantes que descrevem a situação em que o agente se encontra, o que pode incluir informações como posição, velocidade, percepções e condições do ambiente \cite{ding2020introduction}. 
+
+Além disso, a recompensa é o \textit{feedback} imediato fornecido ao agente após cada ação ou conjunto de ações, podendo assumir valores positivos (recompensas) ou negativos (punições) \cite{memarian_scoping_2024}.
+Por fim, o ambiente é o contexto em que o agente opera, fornecendo os estados e as recompensas em resposta às ações do agente. Por sua vez, o ambiente pode apresentar diferentes características, conforme descrito a seguir.
+
+\subsubsubsection{Tipos de Ambiente}
+
+O ambiente pode ser classificado em diferentes tipos, sendo eles: totalmente observável ou parcialmente observável, determinístico ou não determinístico, episódico ou não episódico, estático ou dinâmico e discreto ou contínuo \cite{russel}. Sendo estes definidos como segue.
+
+\noindent\textbf{Totalmente Observável x Parcialmente Observável:} Um ambiente é totalmente observável quando o agente tem acesso a todas as informações relevantes sobre o estado atual. Caso contrário, é parcialmente observável \cite{franklink}.
+
+%Observável: Acesso a todas as informações relevantes sobre o estado atual do ambiente.
+%Parcialmente Observável: Acesso a algumas informações relevantes sobre o estado atual do ambiente.
+
+\noindent\textbf{Determinístico x Não Determinístico (Estocástico):} Em ambientes determinísticos, o próximo estado é inteiramente determinado pelo estado atual. Em ambientes não determinísticos, o mesmo estado atual
+pode gerar diferentes resultados a depender de estados anteriores \cite{lathi}.
+
+%Determinístico: Próximo estado determinado pelo estado atual.
+%Não determinístico: Depende de estados anteriores, o mesmo estado atual pode gerar diferentes resultados.
+
+\noindent\textbf{Episódico x Não Episódico:} Ambientes episódicos têm episódios com início e fim definidos, facilitando a separação de tarefas. Em ambientes contínuos, as interações se sucedem indefinidamente sem divisão clara entrem episódios \cite{russel}.
+
+%Episódico: Ambientes divididos em episódios com início e fim definidos.
+%Não Episódico: Ambientes contínuos sem divisão em episódios claros.
+
+\noindent\textbf{Estático x Dinâmico:} Em ambientes estáticos, o ambiente permanece constante enquanto o agente decide. Já em ambientes dinâmicos, as suas características podem mudar durante a ação do agente \cite{Soong}.
+
+%Estático: Características do ambiente permanecem constantes.
+%Dinâmico: Características do ambiente podem mudar durante a ação de agentes.
+
+\noindent\textbf{Discreto x Contínuo: } Um ambiente é discreto quando seus estados e ações são finitos e bem definidos. Em ambientes contínuos, estados e ações pertencem a espaços infinitos e contínuos \cite{seborg}.
+
+%Discreto: Conjunto de estados e ações é finito e bem definido.
+%Contínuo: Conjunto de estados e ações é infinito e contínuo.
+
+%Ambiente totalmente observável: estado atual fornecido por cada observação \cite{russel}
+
+A partir da definição dos tipos de ambiente, pode-se analisar a forma que o agente interage com o ambiente que está inserido. Tal interação é abordada na próxima seção.
+
+\subsubsection{Interação Agente e Ambiente}
+
+A interação entre agente e ambiente se define como um ciclo de ações e observações. Inicialmente, o agente observa o estado atual do ambiente ($S_t$) e, com base nessa percepção, seleciona uma ação ($A_t$) a ser executada. Como resultado dessa ação, o ambiente reage, retornando uma recompensa ($R_t$) ao agente, que serve como \textit{feedback} sobre a decisão tomada. Simultaneamente, o ambiente transita para um novo estado, iniciando um novo ciclo de decisão. Esse processo se repete, permitindo que o agente aprenda a partir de suas experiências para suas ações futuras \cite{buduma}. Esse fluxo de interação é ilustrado na Figura~\ref{fig:IT_Agent_Ambiente}.
+
+%Tem-se um agente e um ambiente onde o agente vai atuar. O agente toma ciência do estado do ambiente e com base no estado toma uma decisão sobre o ambiente. Reação da ação do agente produz uma recompensa e transita para o novo estado. Repete-se o ciclo. A cada iteração com o ambiente, o agente executa uma ação, observa o ambiente e adquire uma recompensa referente a sua última ação.
+
+\begin{figure}[H]
+	\caption{\label{fig:IT_Agent_Ambiente}Interação entre Agente e Ambiente.}
+	\begin{center}
+		\includegraphics[width=0.85\textwidth]{figuras/IT_Agent_Ambiente.png}
+	\end{center}
+	\fonte{Adaptado de \citeonline{memarian_scoping_2024}.}
+\end{figure}
+
+%\subsubsection{Métodos de Aprendizagem por Reforço}
+
+%Para atingir seu objetivo, os agentes podem ser baseados em diferentes métodos. 
+%Definimos um método de aprendizado por reforço como qualquer maneira eficaz de resolver problemas de aprendizado por reforço \cite{richard}. Um método de Aprendizagem por Reforço é qualquer técnica computacional usada para treinar um agente a tomar decisões sequenciais em um ambiente com o objetivo de maximizar uma recompensa cumulativa ao longo do tempo.
+
+%Tais métodos podem ser baseados em modelo ou não, métodos que usam modelos são chamados de baseados em modelo (model-based), enquanto métodos que aprendem apenas por tentativa e erro são chamados de sem modelo (model-free). \cite{richard}. Por sua vez, os sem modelo podem ser baseado em política ou valor.
+
+
+\subsubsection{Métodos de Aprendizagem por Reforço}
+
+Para atingir seu objetivo, os agentes podem adotar diferentes métodos. Assim, define-se como método qualquer maneira eficaz de resolver problemas onde um agente aprende a tomar decisões sequenciais em um ambiente com o objetivo de maximizar uma recompensa cumulativa ao longo do tempo \cite{10675394}.
+
+Tais métodos podem ser classificados em duas categorias principais: baseados em modelo (\textit{model-based}) e sem modelo (\textit{model-free}). Os baseados em modelo utilizam uma representação explícita das dinâmicas do ambiente para planejar ações, enquanto os sem modelo aprendem diretamente por tentativa e erro, sem modelar o ambiente. Ademais, dentro dos métodos sem modelo, é possível distingui-los em abordagens baseadas em política e baseadas em valor, conforme o tipo de função que o agente busca aprender \cite{articleOtterlo}.
+
+
+%Como quase todos os métodos convencionais exigem conhecimento completo do sistema a ser controlado, soa um pouco estranho dizer que eles fazem parte do aprendizado por reforço. Por outro lado, muitos algoritmos de programação dinâmica são incrementais e iterativos. Assim como os métodos de aprendizado, eles gradualmente alcançam a resposta correta por meio de sucessivas aproximações  \cite{richard}.
+
+%\subsubsection{Métodos Baseados em Modelo}
+
+%Um modelo simula como o ambiente se comporta: dados um estado e uma ação, ele prevê o próximo estado e a recompensa. \cite{richard}
+%Os modelos são usados para planejamento — ou seja, tomar decisões antecipadas considerando possibilidades futuras antes de executá-las. \cite{richard} Um exemplo disso são os processos de decião de markov.
+
+\subsubsection{Métodos Baseados em Modelo}
+
+Métodos baseados em modelo utilizam uma representação do ambiente para prever suas dinâmicas, isto é, a partir de um estado e uma ação, o modelo estima o próximo estado e a recompensa associada \cite{szepesvari2010algorithms}. Esses métodos são empregados em tarefas de planejamento, nas quais o agente avalia as possíveis consequências futuras de suas ações antes de executá-las \cite{richard}. Um exemplo desse tipo de abordagem são os Processos de Decisão de Markov (MDPs), que permitem ao agente antecipar resultados e selecionar ações que maximizem a recompensa esperada.
+
+%\subsubsubsection{Processo de Decisão de Markov}
+
+%O Processo de Decisão de Markov é um modelo matemático que descreve a dinâmica de um ambiente, representando a sequência de eventos possíveis que um agente pode enfrentar ao longo de sua interação com o ambiente.
+
+%Um MDP modela os \textit{estados} do ambiente, que correspondem às diferentes situações que um agente pode encontrar. A cada instante, o agente está em um estado e pode executar uma ação que o leva a outro estado, com uma determinada \textit{probabilidade de transição} associada. Essa característica define a natureza estocástica do processo, em que o resultado de uma ação não é determinístico, mas probabilístico.
+
+%A dinâmica das transições entre os estados pode ser representada por uma \textit{matriz de transição}, cujos elementos $p_{ij}$ indicam a probabilidade de transição do estado $i$ para o estado $j$. A estrutura geral de uma matriz de transição é dada por:
+
+%\[
+%P = 
+%\begin{bmatrix}
+%	p_{11} & p_{12} & p_{13} & p_{14} & p_{15} \\
+%	0      & p_{22} & p_{23} & 0      & p_{25} \\
+%	0      & 0      & p_{33} & p_{34} & p_{35} \\
+%	0      & 0      & 0      & p_{44} & p_{45} \\
+%	0      & 0      & 0      & 0      & p_{55} \\
+%\end{bmatrix}
+%\]
+
+%Com essa matriz, é possível calcular a probabilidade de o agente alcançar um determinado estado futuro a partir de um estado atual.
+
+\subsubsection{Processo de Decisão de Markov}
+
+%Um conceito fundamental no contexto dos métodos baseados em modelo é o \textit{Processo de Decisão de Markov} (Markov Decision Process — MDP). Trata-se de um modelo matemático que descreve a dinâmica de um ambiente estocástico, representando a sequência de eventos possíveis que um agente pode enfrentar ao longo de sua interação com o ambiente.
+O Processo de Decisão de Markov (MDP) é um modelo matemático que descreve a dinâmica de um ambiente, representando a sequência de eventos possíveis que um agente pode enfrentar ao longo de sua interação com o ambiente \cite{garciaMDP}.
+
+Um MDP modela os estados do ambiente, que correspondem às diferentes situações que um agente pode encontrar. A cada instante, o agente está em um estado e pode executar uma ação que o leva a outro estado, com uma determinada probabilidade de transição associada. Essa característica define a natureza estocástica do processo, em que o resultado de uma ação não é determinístico, mas probabilístico \cite{russel}.
+
+A dinâmica das transições entre os estados pode ser representada por uma matriz de transição, cujos elementos $p_{ij}$ indicam a probabilidade de transição do estado $i$ para o estado $j$ \cite{bertsekas}. A estrutura geral de uma matriz de transição é dada por:
+
+\[
+P = 
+\begin{bmatrix}
+	p_{11} & p_{12} & p_{13} & p_{14} & p_{15} \\
+	0      & p_{22} & p_{23} & p_{24} & p_{25} \\
+	0      & 0      & p_{33} & p_{34} & p_{35} \\
+	0      & 0      & 0      & p_{44} & p_{45} \\
+	0      & 0      & 0      & 0      & p_{55} \\
+\end{bmatrix}
+\]
+
+%Com isso, é possível calcular a probabilidade de o agente alcançar um determinado estado futuro a partir de um estado atual. Utiliza-se esse mecanismo para tarefas de planejamento, em que o agente avalia antecipadamente os possíveis resultados de suas ações, a fim de selecionar aquelas que maximizam sua recompensa esperada \cite{bertsekas}.
+
+Formalmente, um MDP é definido por um quádruplo $(S, A, P, R)$ \cite{buduma}, onde:
+
+\begin{itemize}
+	\item $S$ é um conjunto finito de estados;
+	\item $A$ é um conjunto finito de ações;
+	\item $P(s', s, a)$ é a função de transição de estados, que retorna a probabilidade de transição para $s'$ dado $s$ e $a$;
+	\item $R$ é a função de recompensa, que atribui um valor real ao agente após uma transição.
+\end{itemize}
+
+À medida que o agente interage com o ambiente, forma-se uma sequência de tuplas contendo estados, ações e recompensas $(s_0, a_0, r_0), (s_1, a_1, r_1), \dots, (s_n, a_n, r_n)$, caracterizando um episódio, que se encerra ao atingir um estado terminal \cite{buduma}.
+
+Esses elementos tornam o MDP uma estrutura para modelar problemas de decisão sequencial em ambientes observáveis, em que o agente avalia antecipadamente os possíveis resultados de suas ações, a fim de selecionar aquelas que maximizam sua recompensa esperada \cite{ding2020introduction}.
+
+\subsubsection{Métodos sem Modelo}
+
+%Por outro lado, existem métodos de aprendizado por reforço que não precisam de nenhum tipo de modelo do ambiente, esse tipo de método não prevê como o ambiente mudará de acordo com as ações do agente \cite{richard}. Além disso, podem ser vantajosos sobre os métodos com modelo quando a complexidade de construir um modelo do ambiente se torna alta pois precisam ser mais precisos para se tornar úteis \cite{richard}.
+
+Por outro lado, os métodos de aprendizado por reforço que não utilizam modelos do ambiente não preveem como ele mudará em resposta às ações do agente \cite{articleOtterlo}. Esses métodos podem ser vantajosos quando a construção de um modelo preciso é complexa, o que torna a utilização de métodos baseados em modelos menos viável \cite{richard}.
+
+Neste caso, os métodos sem modelos podem ser baseados em política ou em função valor. Os métodos baseados em função valor aprendem a estimar o valor de cada estado ou par estado-ação e tomam decisões com base nesses valores. Já os métodos baseados em política aprendem diretamente a política ótima, ou seja, a probabilidade de escolher cada ação em cada estado, sem precisar calcular os valores dos estados. Em resumo, utilizando função valor avalia-se quão boa é uma ação, e na política aprende-se diretamente qual ação tomar \cite{russel}.
+
+%Como os modelos precisam ser razoavelmente precisos para serem úteis, métodos model-free podem ter vantagens sobre métodos mais complexos quando o verdadeiro gargalo para resolver um problema é a dificuldade de construir um modelo de ambiente suficientemente preciso
+
+%Complexidade de aprendizagem relativamente menor
+
+\subsubsubsection{Política}
+
+Uma política determina como o agente se comporta em um momento específico de aprendizagem, relacionando os estados observados no ambiente com as ações a serem executadas \cite{buduma}. Em termos simples, é um mapeamento de percepções (ou estados) para ações, funcionando como um conjunto de regras estímulo-resposta, incluindo estímulos originados do próprio agente \cite{russel}.
+
+%Uma política determina como o agente se comporta em um momento específico de aprendizagem. Relaciona e mapeia os estados observados no ambiente com as ações a serem executadas nesses estados. A forma como o ator escolhe suas ações é chamada de política \cite{buduma}. Uma política define o modo de agir de um agente em determinado momento. Em termos simples, uma política é um mapeamento de percepções (ou estados) do ambiente para as ações a serem tomadas. É um conjunto de regras estímulo-resposta ou associações (desde que os estímulos incluam os que vêm do próprio agente). \cite{russel}
+
+%A política pode ser uma função simples ou uma tabela de referência, enquanto em outros casos pode exigir cálculos mais complexos, como um processo de busca.
+%Às vezes, a política pode ser apenas uma função simples ou uma tabela de consulta; em outros casos, pode envolver um processo de busca computacional. A política sozinha já pode determinar o comportamento de um agente de aprendizado por reforço. Em geral, as políticas podem ser estocásticas. \cite{russel}
+
+A forma como o ator escolhe suas ações é chamada de política, e ela pode ser representada por uma função simples, uma tabela de referência ou, em casos mais complexos, por um processo de busca computacional \cite{buduma}. A política sozinha já pode determinar o comportamento do agente, e, em geral, pode ser estocástica \cite{russel}.
+
+Uma política ótima é aquela que maximiza a recompensa total esperada. O objetivo do aprendizado por reforço, é usar as recompensas observadas para aprender uma política ótima, ou quase ótima, para o ambiente \cite{bertsekas}. O agente, portanto, busca maximizar sua recompensa aprendendo a melhor política possível \cite{932842}.
+
+%Uma política ótima é uma política que maximiza a recompensa total esperada. A tarefa do aprendizado por reforço é usar recompensas observadas para aprender uma política ótima (ou quase ótima) para o ambiente \cite{russel}.
+%O ator deseja aumentar a recompensa que recebe e, portanto, deve aprender uma política ótima para interagir com o ambiente. \cite{buduma} 
+
+%Alguns métodos comuns baseados em políticas incluem Policy Gradient (PG), Ator-Crítico de Vantagem Assíncrona, Otimização de Política Proximal (PPO) e Gradiente de Política Determinística Profunda (DDPG).
+
+Alguns métodos comuns baseados em políticas incluem \textit{Policy Gradient} (PG), \textit{Asynchronous Advantage Actor-Critic} (A3C), \textit{Proximal Policy Optimization} (PPO) e \textit{Deep Deterministic Policy Gradient} (DDPG).
+
+\subsubsubsection{\textit{Policy Gradient}}
+%\subsubsubsection{Métodos Sem Modelo Baseados em Política: \textit{Policy Gradient}}
+
+Entre os métodos sem modelo baseados em política, destacam-se os chamados \textit{policy gradient}, que ajustam os parâmetros da política com base no gradiente da expectativa da recompensa. Neste caso, atualiza-se os parâmetros da política de forma a aumentar a probabilidade de ações que resultam em maiores recompensas, penalizando aquelas associadas a recompensas baixas \cite{richard}. Para isso, utiliza-se uma função objetivo ponderada pelos retornos obtidos, cuja derivada permite realizar a atualização por gradiente descendente estocástico.
+
+A função a ser minimizada é baseada na log-verossimilhança das ações tomadas, ponderada pelo retorno acumulado:
+
+\begin{equation}
+	\arg\min_\theta -\sum_i R_i \log \rho(y_i \mid x_i; \theta)
+\end{equation}
+
+onde \( y_i \) representa a ação tomada pelo agente, \( x_i \) o estado observado, \( R_i \) o retorno acumulado, e \( \rho \) a política estocástica parametrizada.
+
+O gradiente da política pode ser estimado por:
+
+\begin{equation}
+	\nabla_\theta \rho(\theta) \approx \frac{1}{N} \sum_{j=1}^N \frac{\nabla_\theta \pi_\theta(s, a_j)}{\pi_\theta(s, a_j)} R_j(s)
+\end{equation}
+
+em que \( a_j \) é a ação executada no estado \( s \) durante a \( j \)-ésima tentativa, e \( R_j(s) \) o retorno total a partir de \( s \) nessa tentativa \cite{NIPS1999_464d828b}.
+
+\subsubsubsection{Função Valor}
+
+%Além dos métodos de aprendizado por reforço sem modelo baseados em política, exitem os baseados em função valor. Neste caso, uma função valor especifica o que é bom a longo prazo com base na experiência acumulada do agente \cite{russel}. 
+Além dos métodos de aprendizado por reforço sem modelo baseados em política, existem os baseados em função valor. Nesse caso, uma função valor representa o que é vantajoso a longo prazo, com base nos potenciais de um caminho a ser seguido pelo agente \cite{russel}.
+
+%De maneira geral, as recompensas explicadas anteriormente representam um feedback imediado e momentâneo da ação executada pelo agente no ambiente. Diferentemente disso, uma função valor é capaz de indicar valores de longo prazo desses estados, considerando os estados futuros prováveis e as recompensas disponíveis neles \cite{richard}. Fazendo uma analogia com o comportamento humano, as recompensas são como prazer e dor imediatos, enquanto valores são como um julgamento mais ponderado sobre nossa situação geral. \cite{russel}.
+De maneira geral, as recompensas discutidas anteriormente fornecem um retorno imediato e pontual da ação tomada pelo agente no ambiente. Em contrapartida, a função valor estima a utilidade futura dos estados, considerando os possíveis estados futuros e as recompensas associadas a eles \cite{li2018deepreinforcementlearningoverview}. Em analogia ao comportamento humano, recompensas seriam como sensações imediatas de prazer ou dor, enquanto valores corresponderiam a um julgamento sobre a situação geral \cite{russel}.
+
+
+%Por exemplo, um estado pode sempre fornecer uma recompensa imediata baixa, mas ainda ter um valor alto porque é frequentemente seguido por outros estados que oferecem recompensas altas \cite{richard}. Assim, o valor de um estado é a quantidade total de recompensa que um agente pode esperar acumular no futuro, a partir de seu estado atual \cite{russel}.
+Por exemplo, um estado pode oferecer uma recompensa imediata baixa, mas ter alto valor se for frequentemente seguido por estados que proporcionam recompensas elevadas \cite{richard}. Assim, o valor de um estado corresponde à recompensa total que o agente pode esperar acumular a partir dele ao longo do tempo \cite{li2018deepreinforcementlearningoverview}.
+
+
+Entre os métodos baseados em função valor, destacam-se o \textit{Q-learning} e a \textit{Deep Q-Network} (DQN). O \textit{Q-learning} utiliza uma tabela para armazenar os valores de pares estado-ação, enquanto a DQN substitui essa estrutura por redes neurais artificiais.
+
+%Enquanto o sinal de recompensa diz o que é bom no momento, a função de valor especifica o que é bom no longo prazo. Em termos gerais, o valor de um estado é a soma esperada de recompensas futuras que o agente pode obter a partir dele. \cite{russel}.
+
+%As funções valor ajudam o agente a tomar decisões com visão de futuro, avaliando não apenas recompensas imediatas, mas também as potenciais ao seguir um caminho. \cite{russel}.
+
+%Fazendo uma analogia com o comportamento humano: recompensas são como prazer e dor imediatos, enquanto valores são como um julgamento mais ponderado sobre nossa situação geral. \cite{russel}.
+
+%As recompensas são fornecidas pelo ambiente, mas os valores precisam ser estimados e atualizados com base na experiência acumulada. %Na prática, a estimativa de valor é o componente mais importante de quase todos os algoritmos de aprendizado por reforço. \cite{russel}.
+
+%Dois métodos baseados em valor são \textit{Q-Learning} e Deep Q-Network. O \textit{Q-Learning} utiliza uma tabela Q para armazenar os valores dos pares de estado e ação. A Deep Q-Network (DQN) utiliza RNAs em vez de tabelas Q.
+
+%\subsubsubsection{Métodos Sem Modelo Baseados em Função Valor: \textit{Q-Learning}}
+\subsubsubsection{\textit{Q-Learning}}
+
+O \textit{Q-Learning} é uma técnica interativa de aprendizado por reforço utilizada para controlar agentes com base exclusivamente em funções valor. Nesse método, a escolha das ações é guiada diretamente pelos valores estimados para cada par estado-ação, sem a necessidade de uma política explícita ou de um modelo do ambiente \cite{buduma}. Essa abordagem permite ao agente aprender, por meio da interação, quais ações tendem a maximizar as recompensas acumuladas ao longo do tempo \cite{clifton2020qlearning}.
+
+O \textit{Q-Learning} baseia-se na Tabela Q, uma matriz que armazena os valores \( Q(s, a) \) para cada par estado-ação. Esses valores representam a estimativa do retorno esperado ao executar a ação \( a \) no estado \( s \) \cite{russel}. A cada interação com o ambiente, o agente atualiza essa estimativa com base na recompensa recebida e na melhor ação disponível no próximo estado. A equação de atualização dos valores Q é descrita por \citeonline{russel} e dada por:
+
+\begin{equation}
+	Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha \cdot \left[ r_t + \gamma \cdot \max_{a \in A} Q(s_{t+1}, a) - Q(s_t, a_t) \right]
+\end{equation}
+onde:
+%\begin{itemize}
+%	\item \( \alpha \) é a taxa de aprendizado,
+%	\item \( \gamma \) é o fator de desconto,
+%	\item \( r_t \) é a recompensa imediata recebida,
+%	\item \( s_t \) é o estado atual,
+%	\item \( a_t \) é a ação executada,
+%	\item \( s_{t+1} \) é o próximo estado observado.
+%\end{itemize}
+
+\begin{itemize}
+	\item \( Q(s_t,a_t) \) representa o valor Q do par estado-ação atual \( (s_t,a_t) \). Isto é, o valor ao tomar a ação \( a_t \) no estado \( s_t \) no momento \( t \).
+	
+	\item \( \alpha \) representa a taxa de aprendizado. Determina a rapidez com que o agente atualiza seus valores Q com base nas novas informações. Quanto maior o seu valor, mais rápido o agente aprende com experiências novas em relação as antigas.
+	
+	\item \( r_t \) é a recompensa imediata recebida após tomar a ação \( a_t \) no estado \( s_t \) no momento \( t \).
+	
+	\item \( \gamma \) é o fator de desconto. Indica a importância relativa das recompensas futuras em relação às recompensas imediatas. Varia de 0 a 1.
+	
+	\item \( \max_{a \in A} Q(s_{t+1}, a) \) representa o valor-Q máximo do próximo estado \( s_{t+1} \) considerando todas as ações \( a \) possíveis neste estado. Ou seja, é a melhor recompensa esperada que o agente pode alcançar a partir do próximo estado, escolhendo a melhor ação.
+	
+	%\item \( Q(s_t,a_t) \)  Valor-Q do par estado-ação atual \( (s_t,a_t) \). Este termo é subtraído do valor máximo do próximo estado para calcular a diferença entre a recompensa atual e a melhor recompensa futura (ponderada pelo fator de desconto).
+\end{itemize}
+
+%Dessa forma, a nova experiência é calculada como o aprendimento já adquirido somado com a recompensa imediata recebida, ponderada pela taxa de aprendizado e com a máxima experiência que se obtém no estado seguinte, ponderada por um fator de desconto e pela taxa de aprendizado. Ainda, subtraída pelo aprendimento já adquirido, ponderado pela taxa de aprendizado.
+
+Dessa forma, a nova experiência é calculada como o valor já aprendido, somado à recompensa imediata recebida ponderada pela taxa de aprendizado e à melhor estimativa de valor no próximo estado, ponderada tanto pelo fator de desconto quanto pela taxa de aprendizado. Além disso, subtrai-se o valor já aprendido, também ponderado pela taxa de aprendizado.
+
+Conforme apresentado por \citeonline{low_empirical_2023}, o funcionamento do \textit{Q-Learning} pode ser descrito como um ciclo iterativo, representado na Figura \ref{fig:fluxo_qlearning}. Inicialmente, a tabela Q é criada e preenchida com valores arbitrários. A cada episódio, o agente verifica seu estado atual no ambiente, escolhe uma ação com base na tabela Q, executa essa ação e observa o resultado. Em seguida, mede a recompensa recebida e identifica o novo estado alcançado. Com essas informações, aplica a equação de atualização para ajustar o valor Q correspondente ao par estado-ação executado. Esse processo se repete continuamente, permitindo que o agente aprimore suas decisões com base nas experiências acumuladas.
+%\textcite{low_empirical_2023}
+
+\begin{figure}[H]
+	\caption{\label{fig:fluxo_qlearning}Fluxograma do \textit{Q-Learning}.}
+	\begin{center}
+		\includegraphics[width=0.3\textwidth]{figuras/Fluxo_QLearning.png}
+		%\includegraphics[width=\textwidth]{figuras/Fluxo_QLearning.png}
+	\end{center}
+	\fonte{Adaptado de \citeonline{low_empirical_2023}.}
+\end{figure}
+
+%\subsubsection{Pros e Contras}
+
+%O \textit{Q-Learning} apresenta vantagens importantes, como alta flexibilidade para lidar com diferentes problemas, capacidade de aprendizado contínuo e habilidade para explorar amplos espaços de estado e ação, mesmo em ambientes complexos. Por outro lado, também possui limitações, como alto custo de exploração em cenários complexos, sensibilidade à escolha de hiperparâmetros e dificuldades na definição da função de recompensa. Além disso, em algumas aplicações, pode ser necessário criar ambientes simulados específicos para viabilizar o aprendizado.
+
+Por fim, vale a pena ressaltar que o \textit{Q-Learning}, apresenta tanto vantagens quanto limitações. O método oferece alta flexibilidade para lidar com diferentes problemas, permite aprendizado contínuo e é capaz de explorar amplos espaços de estado e ação, mesmo em ambientes complexos. Por outro lado, possui desafios como o alto custo de exploração em cenários mais elaborados, sensibilidade à escolha de hiperparâmetros e por vezes dificuldades na definição da função de recompensa. Além disso, pode exigir ambientes simulados específicos para seu treinamento em certas aplicações \cite{russel}.
+
+
+\subsubsection{Conceitos Adicionais}
+
+Nesta seção, apresentam-se conceitos adicionais importantes do ponto de vista do aprendizado por reforço e do planejamento de trajetórias, como o dilema de \textit{Exploration x Exploitation}, a diferença entre aprendizado passivo e ativo, e algumas métricas de desempenho de trajetória.
+
+\subsubsubsection{Exploration x Exploitation}
+
+% discutido por \citeonline{richard}, um dos desafios que surgem no aprendizado por reforço é o equilíbrio entre \textit{exploration} e \textit{exploitation}. Para obter muitas recompensas, um agente de aprendizado por reforço deve preferir ações que já testou anteriormente e que demonstraram ser eficazes em produzir recompensas. No entanto, para descobrir essas boas ações, ele precisa tentar ações que ainda não escolheu. O agente deve explorar o que já sabe para obter recompensas, mas também precisa explorar novas possibilidades para melhorar suas escolhas no futuro. O dilema está no fato de que nenhuma das duas podem ser seguidas de forma exclusiva sem comprometer o desempenho na tarefa. O agente precisa experimentar diferentes ações e, gradualmente, favorecer aquelas que parecem ser as melhores.
+Conforme discutido por \citeonline{richard}, um dos desafios no aprendizado por reforço é a necessidade de equilibrar \textit{exploration} e \textit{exploitation}. Para maximizar a obtenção de recompensas, o agente tende a repetir ações previamente executadas que se mostraram eficazes na geração de bons resultados. No entanto, para identificar essas ações vantajosas, é necessário que ele também experimente opções ainda não testadas. Assim, o agente precisa tanto utilizar o conhecimento acumulado quanto buscar novas alternativas que possam levar a decisões melhores no futuro. Dessa forma, o dilema consiste no fato de que focar exclusivamente em uma dessas abordagens compromete o desempenho da tarefa, sendo essencial uma combinação gradual e adaptativa entre elas \cite{kaelbling1995introducao}.
+
+
+%Outra característica fundamental da aprendizagem por reforço é que ela considera explicitamente todo o problema de um agente orientado a um objetivo interagindo com um ambiente incerto \cite{richard}. O agente não sabe como o ambiente funciona ou o que suas ações fazem e isso permite utilizar probabilidade \cite{russel}. Nesse sentido, o método \(\varepsilon\)-greedy é uma estratégia de seleção de ações em algoritmos de aprendizado por reforço que busca equilibrar \textit{exploration} e \textit{exploitation} \cite{richard}. 
+Outra característica central do aprendizado por reforço é que ele trata explicitamente da interação de um agente com um ambiente incerto em busca de um objetivo \cite{articleOtterlo}. Nesse cenário, o agente não possui conhecimento prévio sobre o funcionamento do ambiente nem sobre as consequências de suas ações, o que justifica a utilização de modelos probabilísticos \cite{russel}. Com base nessa premissa, o método \textit{\(\varepsilon\)-greedy} surge como uma estratégia que visa justamente conciliar os aspectos de \textit{exploration} e \textit{exploitation} na escolha de ações \cite{richard}.
+
+%Nessa abordagem, o agente age de forma gananciosa na maior parte do tempo, escolhendo a ação com o maior valor estimado de recompensa. No entanto, com uma pequena probabilidade \(\varepsilon\) ele escolhe aleatoriamente entre todas as ações possíveis, independentemente de suas estimativas. Isso garante que todas as ações sejam eventualmente exploradas, evitando que o agente se prenda prematuramente a escolhas subótimas. À medida que o número de interações aumenta, cada ação é selecionada um número suficiente de vezes, permitindo que as estimativas de valor \(Q(a)\) converjam aos valores reais \(q(a)\). Como resultado, a probabilidade de selecionar a ação ótima tende a valores próximos de \(1 - \varepsilon\) \cite{richard}.
+Por meio dessa técnica, o agente geralmente seleciona a ação associada à maior estimativa de recompensa, adotando uma postura gananciosa. Contudo, com uma pequena probabilidade \(\varepsilon\), ele opta por uma ação aleatória dentre todas as possíveis, desconsiderando temporariamente as estimativas. Esse mecanismo visa que diferentes alternativas sejam consideradas, evitando a fixação prematura em escolhas subótimas. Com o aumento das interações, cada ação tende a ser executada vezes suficientes para que as estimativas de valor se aproximem dos valores reais \cite{richard}.
+
+\subsubsubsection{Aprendizado passivo e ativo}
+
+Outra distinção que pode ser aplicada no aprendizado por reforço e é apresentada por \citeonline{russel} está entre os modos passivo e ativo, que diferem quanto ao grau de controle que o agente possui sobre suas ações durante o processo de aprendizado.
+
+No aprendizado por reforço passivo, o agente segue uma política fixa e conhecida, e seu objetivo é apenas avaliar quão boa essa política é, ou seja, estimar a função de utilidade\footnote{Essa função representa a soma esperada de recompensas futuras quando o agente segue a política \(\pi\) a partir do estado \(s\) \cite{russel}.} \( U^\pi(s) \) associada a cada estado com base nas recompensas observadas. O agente não escolhe suas ações, apenas aprende a partir da experiência seguindo a política imposta. 
+
+Já no aprendizado por reforço ativo, o agente precisa, além de aprender os resultados de suas ações e a função de utilidade, descobrir a melhor política a ser adotada. Isso implica em explorar diferentes ações, estimar suas consequências, e gradualmente convergir para uma política ótima. Portanto, enquanto o aprendizado passivo foca na avaliação de políticas, o aprendizado ativo envolve também a tomada de decisão e a melhoria da política ao longo do tempo.
+
+
+\subsubsubsection{Métricas de Desempenho}
+\label{sec:metricas}
+
+Conforme apresentado por \citeonline{low_modified_2023} e por \citeonline{WAHAB2020233}, ressalta-se a utilização de métricas de desempenho para avaliar a trajetória planejada para um robô atuando em ambientes com obstáculos. Dentre elas, destacam-se o tempo computacional, a distância percorrida, a taxa de colisões e a taxa de sucesso.
+
+A distância percorrida pode ser calculada pela equação \ref{eq:dist}:
+
+\begin{equation}
+	\text{Distância} = \sum_{i=1}^{n-1} \sqrt{(x_{i+1} - x_i)^2 + (y_{i+1} - y_i)^2}
+	\label{eq:dist}
+\end{equation}
+onde \((x_i, y_i)\) representa a posição do AMR em uma iteração \(i\), e \((x_{i+1}, y_{i+1})\) é a posição subsequente. O valor \(n\) corresponde ao número total de iterações da simulação.
+
+A taxa de colisões, por sua vez, é definida como a razão entre o número de execuções em que ocorreram colisões e o número total de execuções, conforme a equação \ref{eq:colisao}:
+
+\begin{equation}
+	\text{Taxa de Colisão} = \frac{\text{Número de Execuções com Colisão}}{\text{Número Total de Execuções}}
+	\label{eq:colisao}
+\end{equation}
+
+No contexto da navegação do AMR, considera-se que uma execução falha se houver colisões com obstáculos ou caso o robô não consiga atingir a posição final.
+
+Por fim, a taxa de sucesso é dada pela equação \ref{eq:sucesso}:
+
+\begin{equation}
+	\text{Taxa de Sucesso} = \frac{\text{Número de Execuções Bem-sucedidas}}{\text{Número Total de Execuções}}
+	\label{eq:sucesso}
+\end{equation}
+
+%"aprendizado passivo, onde a política do agente é fixa e a tarefa é aprender as utilidades dos estados (ou pares estado-ação); isso também pode envolver o aprendizado de um modelo do ambiente" \cite{russel}
+%"aborda o aprendizado ativo, onde o agente também deve aprender o que fazer. A questão principal é a exploração: um agente deve experimentar o máximo possível de seu ambiente para aprender como se comportar nele" \cite{russel}
+
+%\subsubsection{Exemplos \textit{Q-Learning}}
+%\subsubsection{\textit{Q-Learning}}
+
+%\subsection{Redes Neurais}
+%\subsubsection{Deep Learning}
+%\subsubsection{Deep Q-Networks}
+
+%\paragraph{Política (\textit{Policy})}
+%A política é a estratégia adotada pelo agente para escolher ações com base nos estados observados. Pode ser determinística ou estocástica e define o comportamento do agente ao longo do tempo. É o elemento central do aprendizado por reforço, pois representa diretamente o que o agente "aprendeu".
+
+%\paragraph{Sinal de Recompensa (\textit{Reward Signal})}
+%É o mecanismo pelo qual o ambiente comunica ao agente o resultado imediato de suas ações. A função de recompensa define o objetivo do problema de RL e é usada para avaliar a qualidade das decisões do agente.
+
+%\paragraph{Função de Valor (\textit{Value Function})}
+%Enquanto o sinal de recompensa indica o valor imediato de uma ação, a função de valor estima a recompensa total esperada a longo prazo a partir de um determinado estado (ou par estado-ação). Ela permite ao agente avaliar o potencial futuro de suas decisões.
+
+%\paragraph{Modelo do Ambiente (\textit{Model})}
+%Um modelo prevê a dinâmica do ambiente, ou seja, como ele evolui em resposta às ações do agente. Em métodos baseados em modelo (\textit{model-based}), essa previsão é usada para simular cenários futuros e realizar planejamento. Já métodos \textit{model-free} aprendem diretamente com a experiência, sem construir um modelo explícito.
+
+%% Isso vai depois - encontrar um lugar ainda
+%% Daqui
+
+%dilema entre exploration and exploitation \cite{richard}
+
+%Outra característica fundamental da aprendizagem por reforço é que ela considera explicitamente todo o problema de um agente orientado a um objetivo interagindo com um ambiente incerto.  \cite{richard} agente não sabe como o ambiente funciona ou o que suas ações fazem, isso permite utilizar probabilidade \cite{russel}
+
+%Aprendizado por reforço adota a abordagem oposta, começando com um agente completo, interativo e voltado para objetivos. Todos os agentes de aprendizado por reforço têm metas explícitas, conseguem perceber aspectos de seus ambientes e podem escolher ações para influenciá-los. Além disso, normalmente assume-se desde o início que o agente precisa operar apesar de enfrentar incertezas significativas sobre o ambiente em que se encontra. \cite{richard}
+
+%agente baseado em utilidade precisa ter modelo do ambiente para tomar decisão pois precisa conhecer os estados aos quais suas ações levarão \cite{russel}
+
+%agente \textit{Q-Learning} pode comparar as utilidades esperadas para suas escolhas disponíveis sem precisar conhecer os seus resultados, não precisa de modelo do ambiente. Como não sabem pra onde suas ações o levarão, não podem prever o futuro \cite{russel}
+
+%% Ate aqui
+
+\section{Trabalhos Relacionados}
+\label{sec:estadoArte}
+% Adicionar em algum lugar
+% Além das abordagens clássicas de design de controle, métodos de Inteligência Artificial e Aprendizado de Máquina estão presentes em quase todos esses campos.
+% Survey of Deep Reinforcement Learning for Motion  Planning of Autonomous Vehicles. 
+
+%Esse sistema é não linear, não holonômico, instável e subatuado \cite{caminhaoReboque}.
+
+%O Aprendizado por Reforço é um subconjunto do aprendizado de máquina que lida com decisões de aprendizado a partir de recompensas dadas pelo ambiente. O modelo clássico de aprendizado por reforço (RL) geralmente é aplicado a conjuntos pequenos de estados e uma ação. No entanto, em aplicações reais, os espaços de estado são de grande escala e isso traz problemas de generalização e a maldição da dimensionalidade \cite{RL_AMR_2}.
+
+%----
+% Introdução
+
+Para compreender as pesquisas atualmente realizadas no campo da robótica, mais especificamente, em geração de  trajetórias para veículos autônomos e articulados, faz-se necessário abordar o estado da arte com as contribuições já realizadas neste meio. Dessa forma, aborda-se o planejamento de trajetória, os seus tipos e as estratégias utilizadas para veículos autônomos e articulados. Concomitantemente, discutem-se abordagens baseadas em inteligência artificial, com a aplicação do aprendizado por reforço nesse contexto.
+
+%De maneira geral, existem diferentes tipos de planejamento de trajetória, como por exemplo, motion e path planning. O foco do planejamento de caminho (path planning) está em garantir trajetórias suaves e viáveis cinematicamente \cite{ArticulatedTrackedVehicleHybrid}. "O planejamento de movimento entre obstáculos dinâmicos é uma capacidade essencial para alcançar a navegação no mundo real" \cite{MP_CarLike}.
+
+De maneira geral, existem diferentes abordagens para o planejamento de trajetórias, cujo objetivo principal é assegurar movimentos suaves e cinematicamente viáveis \cite{ArticulatedTrackedVehicleHybrid}. A capacidade de planejar o deslocamento em meio a obstáculos representa uma habilidade fundamental para garantir a navegação eficiente dos robôs \cite{MP_CarLike}. Especialmente, os robôs móveis autônomos devem ser capazes de detectar, identificar e evitar tanto obstáculos estáticos quanto móveis, a fim de garantir a segurança e a eficiência durante sua operação em ambientes dinâmicos \cite{MP_CarLike}.
+
+%----
+% Artigo 1 - \cite{MP_CarLike}
+
+O artigo desenvolvido por \citeonline{MP_CarLike} foca no planejamento de movimento de robôs em ambientes com obstáculos dinâmicos, lidando com mudanças no ambiente enquanto se mantém uma trajetória suave e livre de colisões. Neste caso, utiliza-se uma abordagem híbrida que combina o algoritmo \textit{Timed Elastic Band} (TEB)\sigla{TEB}{Timed Elastic Band} com o modelo \textit{Optimal Reciprocal Collision Avoidance} (ORCA)\sigla{ORCA}{Optimal Reciprocal Collision Avoidance} para otimizar a trajetórias em tempo real, prever e evitar colisões com obstáculos móveis.
+
+O algoritmo TEB é um método de planejamento de trajetórias que otimiza a trajetória de um robô em tempo real, ajustando o caminho inicialmente gerado para encontrar uma sequência livre de colisões. Ele transforma a trajetória em uma sequência dependente do tempo, composta por uma série de posições e orientações do robô e os intervalos de tempo correspondentes entre elas. O processo de otimização é tratado como um problema de mínimos quadrados não linear, onde diferentes restrições de movimento são aplicadas, como as restrições não-holonômicas\footnote{Sistemas não-holônomos são aqueles cujos movimentos são restritos por condições cinemáticas que limitam suas trajetórias possíveis, mas não restringem diretamente suas posições finais.},  %ADD REFERENCIA PARA O FOOTNOTE
+que limitam as possíveis manobras do robô, garantindo que o movimento seja suave e fisicamente realizável \cite{MP_CarLike}.
+
+Adicionalmente, o modelo ORCA permite que o robô selecione sua velocidade de modo a evitar colisões com outros objetos móveis presentes em seu ambiente. Por exemplo, assume-se que o robô $A$ e o obstáculo $B$ estão se movendo em velocidades $V_a$ e $V_b$, respectivamente. Então, calculam-se as velocidades que resultariam em uma colisão entre $A$ e $B$, permitindo que o robô evite colisões ajustando sua velocidade fora desse conjunto \cite{MP_CarLike}. Assim, o artigo propõe uma abordagem que combina as duas metodologias para realizar o planejamento de trajetórias de forma eficiente, garantindo a navegação segura do robô em ambientes dinâmicos.
+
+%--- lacunas e perspectivas futuras do artigo 1
+
+Neste artigo desenvolvido por \citeonline{MP_CarLike}, observou-se o problema do robô congelante em ambientes muito dinâmicos e complexos. Tal problema ocorre quando o robô enfrenta uma situação onde ele não consegue prever uma trajetória segura e, por isso, para completamente ou oscila entre direções. Ademais, o autor deixa como sugestão a abordagem e pesquisas futuras que visam integrar técnicas de aprendizagem por reforço para que o robô possa melhorar sua navegação e resposta a obstáculos em tempo real, especialmente em ambientes onde a variabilidade dos obstáculos é alta.
+
+%---- 
+% Pensar melhor onde encaixar esses tópicos
+%"Modelo de direção Ackerman (com rodas dianteiras que giram para controlar a direção), o que complica o planejamento da trajetória, pois eles não podem se mover lateralmente como robôs com rodas omnidirecionais" \cite{MP_CarLike}.
+
+%Um dos grandes desafios para os veículos articulados é devido as limitações de movimento (não-holonomia), o que força uma abordagem específica para manobrar em ambientes com obstáculos \cite{ArticulatedTrackedVehicleHybrid}.
+
+%"Métodos globais de planejamento de caminho calculam o melhor caminho do ponto de partida ao ponto de chegada no mapa de um ambiente conhecido, que pode evitar obstáculos estáticos. Um método de planejamento de caminho eficiente e em tempo real é necessário para obstáculos dinâmicos, especialmente humanos" \cite{MP_CarLike}.
+
+%"A robótica móvel está em expansão, e sua contribuição está presente em diversas áreas, como exploração de ambientes, segurança, educação, entretenimento, execução de tarefas perigosas, entre muitas outras aplicações" \cite{L_N_PetriNets}.
+
+%"Assim, para cada tipo de situação existe um robô móvel adequado. Avaliando o caso interno, em um ambiente industrial, os robôs com rodas são os mais comumente utilizados. No caso de escritórios, casas e restaurantes, podem ser utilizados robôs humanoides. Quando se fala de ambientes com terreno irregular, com rampas, declives e saliências, os ideais são robôs com esteiras ou robôs hexápodes. Na verdade, independentemente do ambiente, uma característica comum aos AGVs (Veículos Guiados Automaticamente) é a existência de um sistema de navegação. Mais especificamente, a atenção se concentra nos módulos de mapeamento, localização e controle de movimento do robô" \cite{L_N_PetriNets}.
+
+%"Um sistema de deslocamento que se adapta a vários tipos de ambientes e capacidades de locomoção que podem ser usadas em combinação ou alternadamente, conforme necessário. Graças ao seu potencial, robôs móveis com reboques tornaram-se uma ferramenta indispensável para realizar tarefas complexas, muitas vezes repetitivas e volumosas, realizadas em curtos períodos e em grandes volumes de trabalho. As aplicações abrangem áreas diversas, como transporte, agricultura, logística e outros" \cite{TP_AM_WithTrailer}.
+
+%"Este problema de planejamento de trajetória é um problema complexo de otimização não linear restrita" \cite{TP_AM_WithTrailer}.
+
+%"Métodos típicos de planejamento de movimento incluem a abordagem de janela dinâmica (DWA), campo potencial artificial (APF), árvores de busca rápida aleatória (RRT), controle preditivo de modelo (MPC) e otimização por colônia de formigas (ACO)" \cite{MP_CarLike}.
+
+%----
+% Artigo 2 - \cite{L_N_PetriNets}
+
+No artigo abordado e desenvolvido por \citeonline{L_N_PetriNets} a navegação e a localização de robôs móveis autônomos em ambientes internos é feita utilizando Redes de Petri. A proposta visa modelar matematicamente os caminhos a serem seguidos pelos robôs em um ambiente estruturado, utilizando tecnologia de Identificação por radiofrequência (RFID)\sigla{RFID}{Identificação por Radiofrequência} para garantir a localização precisa do robô ao longo do percurso.
+
+A Rede de Petri utilizada para o controle do robô modela o ambiente como um sistema de eventos discretos, onde cada lugar representa uma posição no trajeto e cada transição corresponde a uma ação de movimento, como virar à esquerda, à direita ou seguir em frente. A localização do robô é determinada por etiquetas RFID posicionadas nas interseções do caminho, de modo que, ao ler uma etiqueta o robô atualiza seu estado na Rede de Petri e ativa a transição correspondente para definir o próximo movimento. Adicionalmente, sensores infravermelhos permitem que o robô siga linhas conectando as etiquetas RFID, garantindo a trajetória correta enquanto navega entre os pontos programados \cite{L_N_PetriNets}. Ademais, \citeonline{L_N_PetriNets} ainda destaca que técnicas de aprendizado de máquina e visão computacional podem ser utilizadas como trabalhos futuros para aprimorar o sistema.
+
+%----
+% Artigo 3 - \cite{HybridStar}
+
+O artigo de \citeonline{ArticulatedTrackedVehicleHybrid} aborda o planejamento e controle de rastreamento de trajetória para veículos articulados, combinando técnicas de grafos e heurísticas. O método utilizado é baseado no algoritmo \textit{Hybrid} A* para o planejamento de trajetória, juntamente com o método de suavização \textit{minimum snap}.
+
+Concomitantemente ao que é apresentado por \citeonline{ArticulatedTrackedVehicleHybrid}, o artigo de \citeonline{HybridStar} também propõe o planejamento de trajetória baseado no \textit{Hybrid} A* e afirma que o uso desta técnica no planejamento de trajetória de sistemas não-holonômicos assegura o cumprimento das restrições cinemáticas impostas pelo sistema. O \textit{Hybrid} A* é uma versão aprimorada do algoritmo tradicional A*, expandindo os pontos e tendo como objetivo encontrar o caminho mais curto e de menor custo em um grafo \cite{HybridStar}.
+
+%planejamento de trajetória baseado no Hybrid a-star
+
+Além do \textit{Hybrid} A*, \citeonline{ArticulatedTrackedVehicleHybrid} discute a aplicação do método \textit{minimum snap}, que otimiza a trajetória, assegurando suavidade nas variações de velocidade e aceleração. Com o intuito de minimizar variações abruptas na aceleração e garantir transições suaves, o método otimiza a trajetória por meio do cálculo das derivadas de ordem superior da posição \cite{ArticulatedTrackedVehicleHybrid}.
+
+Como destaque, o autor \citeonline{ArticulatedTrackedVehicleHybrid} sugere que a proposta do artigo poderia ser aprimorada com uma estrutura de algoritmo mais refinada, algo que representa um desafio para aplicações em tempo real. Ademais, o planejamento de trajetórias em ambientes mais complexos e com obstáculos dinâmicos pode ser mais investigados, o que é crucial para robôs autônomos móveis navegarem em ambientes imprevisíveis.
+
+%----
+% Artigo 4 - \cite{TP_AM_WithTrailer}
+
+O artigo apresentado por \citeonline{TP_AM_WithTrailer} visa otimizar o tempo de execução e a distância percorrida no planejamento de trajetórias para robôs móveis autônomos com reboque em ambientes estruturados, respeitando as restrições cinemáticas, dinâmicas e físicas do sistema e do ambiente. Para isso, utiliza-se uma abordagem baseada em otimização dinâmica, mais especificamente, uma extensão da metodologia de Perfis Aleatórios (RPA),\sigla{RPA}{Random Profiles Approach} %que transforma o problema de planejamento de trajetória em uma otimização paramétrica, 
+permitindo encontrar trajetórias ótimas ao longo do tempo.
+
+A metodologia de Perfis Aleatórios, transforma o problema de planejamento de trajetória em uma tarefa de otimização paramétrica restrita \cite{TP_AM_WithTrailer}. O conceito central, consiste em representar a trajetória do robô como uma função de tempo e perfil. Neste caso, as restrições temporais dependem do tempo total da tarefa e são resolvidas por transformação, via mapeamento. Concomitantemente, as restrições que dependem diretamente do perfil de trajetória, são tratadas com condições específicas, por exemplo, não colidir com obstáculos \cite{TP_AM_WithTrailer}.
+
+Assim, \citeonline{TP_AM_WithTrailer} decompõe a trajetória em três componentes principais, o caminho geométrico que o robô deve seguir, o perfil de movimento que determina como esse caminho será percorrido ao longo do tempo e a otimização paramétrica. O caminho é definido como uma função vetorial que descreve as posições do robô no espaço, o perfil de movimento ajusta a sequência temporal ao longo da trajetória para garantir que o robô respeite suas limitações dinâmicas e cinemáticas. E por fim, cada caminho e perfil é encontrado por meio de pontos de controle ligados por funções paramétricas, os quais são posicionados para obter a trajetória otimizada.
+
+% Lacunas e trabalhos futuros do artigo 5
+
+No artigo desenvolvido por \citeonline{TP_AM_WithTrailer}, o autor identificou alguns pontos que ainda podem ser desenvolvidos. Tais como, a consideração da orientação do reboque, o aprimoramento e detalhe do modelo dinâmico e também a aplicação em diferentes tipos de robôs móveis com reboque, ampliando o estudo para sistemas holonômicos e não-holonômicos.
+
+%-----\cite{Rostami2019_ObstacleAvoidance}.
+
+%----
+% Artigo 5 - \cite{PP_OpAMR2}
+
+O artigo apresentado por \citeonline{PP_OpAMR2}, aborda o planejamento de trajetória otimizada para um veículo autônomo com dois reboques, focando em gerar caminhos livres de colisão em ambientes com obstáculos. A proposta combina o Campo Potencial Artificial (APF)\sigla{APF}{Campo Potencial Artificial}e a Teoria de Controle Ótimo, visando encontrar a trajetória ideal entre o ponto de partida e o destino, respeitando as restrições dinâmicas do sistema.
+
+Segundo \citeonline{PP_OpAMR2}, o APF modela os obstáculos como fontes de repulsão e o objetivo como uma atração, utilizando uma função sigmoide que descreve de forma precisa o ambiente tridimensional e reduz a carga computacional. Para complementar o sistema, a Teoria de Controle Ótimo é aplicada para minimizar a função de custo relacionada à distância do veículo aos obstáculos, controlando o ângulo de direção de forma eficiente. Nesta pesquisa, o reboque da frente serve como meta para o próximo reboque, assim o movimento do conjunto articula-se de forma controlada para que os reboques sigam a trajetória gerada para o veículo principal \cite{PP_OpAMR2}.
+
+Os autores \citeonline{PP_OpAMR2} ressaltam que a proposta aborda apenas obstáculos estáticos, com isso, estimula-se buscar aprimoramentos para lidar com obstáculos dinâmicos, o que pode representa um desafio adicional em ambientes mais complexos.
+
+%----
+% Artigo 6 - \cite{RL_AMR}
+
+A abordagem utilizada pelos autores \citeonline{RL_AMR} para resolver o problema de planejamento de trajetória para robôs autônomos móveis baseia-se no uso de redes neurais integradas ao aprendizado por reforço. A combinação do aprendizado por reforço com redes neurais permite adaptação em ambiente complexo sem necessidade de conhecimento prévio sobre ele, proporcionando capacidade de evitar obstáculos presentes na trajetória do robô.
+
+Ademais, conforme apresentado por \citeonline{RL_AMR}, implementa-se o \textit{Deep} Q-\textit{Learning} em uma rede neural com três camadas, empregando o algoritmo de retropropagação para atualizar os valores de Q a cada interação do robô com o ambiente. A rede neural armazena os valores de Q de forma compacta e generalizar para situações de estado-ação não visitadas previamente. A política de ação utiliza uma seleção gananciosa após a convergência dos valores Q, mas inclui um fator de exploração probabilística durante o aprendizado, o que permite ao robô experimentar diferentes ações e otimizar sua trajetória evitando colisões.
+
+%----
+% Artigo 7 - \cite{RL_AMR_2}
+
+O artigo de \citeonline{RL_AMR_2} apresenta uma abordagem semelhante, onde os autores abordam o problema de navegação autônoma de robôs móveis em ambientes desconhecidos usando um método baseado em aprendizado por reforço aliado a redes neurais. Este modelo visa permitir que o robô navegue com segurança, aprendendo e adaptando-se ao ambiente. %Simulações realizadas no software Gazebo demonstram a viabilidade da proposta, onde o robô navega com eficiência em ambientes simulados e desconhecidos, ajustando sua trajetória para evitar colisões.
+
+A solução apresentada por \citeonline{RL_AMR_2} centra-se na aplicação do algoritmo \textit{Deep} Q-\textit{Learning}, que utiliza redes neurais para aproximar a função de valor associada ao par estado-ação. O espaço de ações é discretizado em seis comandos operacionais, incluindo movimentos frontais, rotações em ângulos de 30° e 60° para ambos os lados e uma ação de emergência para recuo em situações críticas. Além disso, a função de recompensa classifica o estado em seguro, confortável, perigoso, vitória ou falha. Nesse sentido, o sistema de recompensas orienta o robô em direção a estados de operação estáveis e eficientes, penalizando aproximações de estados inseguros e recompensando transições para estados de sucesso.
+
+Concomitantemente, \citeonline{RL_AMR_2} propõe uma rede neural ajustada através do método de 
+descida de gradiente estocástica\sigla{SGD}{Descida de Gradiente Estocástica} (SGD), que realiza a atualização dos valores de estado-ação com base nas interações do robô com o ambiente. Durante a navegação, o robô detecta e incorpora obstáculos novos em tempo real, utilizando sensores para atualizar seu mapa de navegação. Esse mapeamento é estruturado em três camadas: uma camada que contém informações sobre todos os obstáculos e marcos estáticos, uma camada para obstáculos desconhecidos recém-detectados e uma camada de segurança que calcula o raio em torno do robô para evitar que ele entre na zona de risco.
+
+%----
+% Artigo 8 - \cite{caminhaoReboque}
+
+Ainda, \citeonline{caminhaoReboque} apresentam o problema de controle de trajetória de ré para veículos autônomos do tipo caminhão-reboque aplicando uma estratégia híbrida baseada em aprendizado por reforço profundo %(\textit{Deep Reinforcement Learning})
+e lógica \textit{fuzzy}. O algoritmo \textit{Deep Deterministic Policy Gradient} (DDPG)\sigla{DDPG}{Deep Deterministic Policy Gradient}é utilizado para treinar o controlador, com uma função de recompensa que avalia o estado final desejado do sistema. Adicionalmente, o controle de lógica \textit{fuzzy} é integrado para prevenir o estado de \textit{jackknife}, uma configuração crítica em que o ângulo entre o caminhão e o reboque se torna muito fechado, formando um "L" ou "V", que pode inviabilizar a manobra de controle.
+
+%Para a implementação, \cite{caminhaoReboque} utiliza o DDPG, que combina redes neurais profundas para aprendizado de representações complexas com um mecanismo de otimização de políticas de controle baseado em métodos ator-crítico. A rede do ator determina as ações de controle, enquanto a rede do crítico avalia o valor dessas ações em relação à função de recompensa cumulativa. O controle fuzzy é aplicado para ajustar o ângulo de direção do caminhão com base no ângulo relativo entre caminhão e reboque, limitando o risco de jackknife. Essa combinação é validada em simulações, nas quais o controlador alcança performance comparável a métodos de última geração, mas com uma estrutura de design mais simples e uma eficiência de treino superior, necessitando de menos episódios para alcançar resultados satisfatórios.
+
+%Para a implementação, \citeonline{caminhaoReboque} utilizam um controlador neuro-fuzzy, que combina redes neurais e lógica fuzzy. A base do controlador é o algoritmo de aprendizado DDPG, um tipo específico de aprendizado por reforço profundo. Nesse sistema, o controlador possui duas redes neurais principais, chamadas de rede de ator e rede de crítico. A rede de ator toma decisões sobre as ações que o caminhão deve realizar, ou seja, define as ações ideais que o controlador deve executar a cada momento para melhorar o desempenho. A rede de crítico, por sua vez, avalia as ações propostas pela rede de ator, atribuindo um valor de recompensa a cada uma com base em quão bem essa ação contribui para o objetivo final.
+Para a implementação, \citeonline{caminhaoReboque} utilizam um controlador que possui duas redes neurais principais, chamadas de rede de ator e rede de crítico. A rede de ator toma decisões sobre as ações que o caminhão deve realizar, ou seja, define as ações ideais que o controlador deve executar a cada momento para melhorar o desempenho. A rede de crítico, por sua vez, avalia as ações propostas pela rede de ator, atribuindo um valor de recompensa a cada uma com base em quão bem essa ação contribui para o objetivo final.
+
+Além disso, \citeonline{caminhaoReboque} integram a lógica \textit{fuzzy} ao controlador. Para isso, são definidas funções de pertinência que classificam o ângulo relativo entre o caminhão e o reboque em três categorias: positiva (inclinação do reboque para um lado), zero (posição neutra) e negativa (inclinação para o lado oposto). Essas funções não tratam o ângulo de maneira rígida, mas sim de forma gradual, permitindo que ele pertença parcialmente a mais de uma dessas categorias ao mesmo tempo. Com base nessa classificação, são aplicadas regras \textit{fuzzy} que ajustam o ângulo de direção de forma flexível, evitando que o caminhão e o reboque formem ângulos críticos que poderiam levar ao travamento.
+
+% Justificativa da minha abordagem
+
+Dessa forma, notam-se diversas abordagens para o planejamento de trajetórias em robôs autônomos, incluindo técnicas para lidar com obstáculos dinâmicos e restrições cinemáticas \cite{HybridStar}. No entanto, o problema de trajetórias adaptativas em AWMRTs envolve desafios específicos e diferentes em relação aos AMR's convencionais e os próprios veículos autônomos. Por apresentarem características de não linearidade, e serem subatuados, a articulação acrescenta restrições cinemáticas mais complexas e limites não-holonômicos, tornando inadequada a aplicação direta dos métodos que não consideram o comportamento do trailer \cite{caminhaoReboque}. Assim, este projeto de pesquisa, ao propor aprendizado por reforço ajustado a essas particularidades, apresenta uma possível solução para trajetórias adaptativas em veículos autônomos articulados.
+
+Por fim, a Tabela \ref{tab:resumo_artigos} apresenta um resumo com os principais artigos abordados, seus objetivos, metodologia utilizada, contribuições e limitações.
+
+\begin{table}[H]
+\centering
+\caption{Resumo das metodologias, objetivos, contribuições e limitações dos artigos apresentados na Revisão Teórica.}
+\label{tab:resumo_artigos}
+\begin{tabular}{|p{2.2cm}|p{2cm}|p{3cm}|p{3.3cm}|p{3.3cm}|}
+\hline
+\textbf{Artigo} & \textbf{Tipo de AMR} & \textbf{Objetivo} & \textbf{Metodologia} & \textbf{Contribuições e Limitações} \\ \hline
+\cite{MP_CarLike} & AMR sem reboque & Planejamento de trajetórias em ambientes dinâmicos. & Combinação de TEB e ORCA para planejamento em tempo real. & Contribui com suavidade e prevenção de colisões. Limitação: problema do robô congelante. \\ \hline
+\cite{L_N_PetriNets} & AMR sem reboque & Navegação e localização em ambientes internos. & Redes de Petri com RFID e sensores infravermelhos. & Contribui com precisão em ambientes estruturados. Limitação: pouco adaptável. \\ \hline
+\cite{ArticulatedTrackedVehicleHybrid} & AMR articulado & Planejamento de trajetórias para veículos articulados. & Algoritmo \textit{Hybrid} A* e suavização com \textit{minimum snap}. & Planejamento suave e cinemático. Limitação: refinamento para tempo real. \\ \hline
+\cite{TP_AM_WithTrailer} & AMR com reboque & Otimização de trajetórias para robôs com reboque. & Perfis Aleatórios para otimização dinâmica. & Otimização eficiente. Limitação: não considera obstáculos dinâmicos. \\ \hline
+\cite{PP_OpAMR2} & AMR com dois reboques & Planejamento de trajetórias em ambientes estáticos. & APF combinado com Teoria de Controle Ótimo. & Gera caminhos livres de colisão. Limitação: ausência de obstáculos móveis. \\ \hline
+\cite{RL_AMR} & AMR sem reboque & Planejamento adaptativo em ambientes complexos. & Redes neurais com aprendizado por reforço (Q-learning). & Adaptação sem mapeamento prévio. Limitação: ausência de obstáculos móveis. \\ \hline
+\cite{RL_AMR_2} & AMR sem reboque & Navegação autônoma em ambientes desconhecidos. & Q-learning modificado e redes neurais. & Navegação segura e adaptável. Limitação: voltado para simulação. \\ \hline
+\cite{caminhaoReboque} & Caminhão-reboque & Controle de trajetória de ré. & DDPG com lógica \textit{fuzzy} para evitar \textit{jackknife}. & Manobra segura de ré. Limitação: generalização limitada. \\ \hline
+\end{tabular}
+\end{table}
+
+
+%\section{Teste}
+
+%Logo, nota-se que existem diversas abordagens para realizar o controle e planejamento de trajetórias para veículos autônomos e também veículos autônomos articulados. Porém, esse projeto de pesquisa visa resolver o problema de trajetórias adaptativas em veículos autônomos articulados utilizando aprendizado por reforço.
+
+%As técnicas aplicadas AMR com trailer são...
+%E não é adequado aplicar uma técnica de AMR em um AMR com trailer devido a isso e isso. 
+%Então, esse trabalho torna-se viável devido a sua maior simplicidade em relação aos outros métodos apresentados...
+
+%Esse último é um veículo autônomo e não um robô autônomo...
+
+%\section{Fundamentação Teórica}
+
+%\textbf{Fundamentação Teórica}
+% \textit{Seção separada para aprofundar os conhecimentos e explicar os conceitos básios utilizados no planejamento de trajetórias no âmbito da robótica.}
+
+%Seção separada para aprofundar os conhecimentos e explicar os conceitos básios utilizados no planejamento de trajetórias no âmbito da robótica
+
+%\subsection{Planejamento de Trajetória}
+%Escrever sobre os tipos de planejamento de trajetória
+
+%\subsection{Veículos Articulados}
+%Falar de veículos articulados
+
+%Trajetória para veículos articulados
+
+%\subsection{Inteligência Artificial Aplicada}
+%\subsubsection{Redes Neurais Artificiais}
+%\subsubsection{Aprendizado por Reforço}

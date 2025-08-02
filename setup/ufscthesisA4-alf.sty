@@ -1,0 +1,642 @@
+%% ------------------------------------------------------------------------
+%% ------------------------------------------------------------------------
+%% Customizações do abnTeX2 para a Universidade Federal de Santa Catarina
+%%
+%% Autor: Alisson Lopes Furlani
+%% 	Modificações:
+%% 	- 27/08/2019: Alisson L. Furlani, add pacote 'glossaries' para listas
+%%	- 15/10/2019: Valdir P. de Tomin Jr., criação de novos comandos, pequenas alterações de layout em alguns elementos pré-textuais, inclusão de cabeçalho com número do capítulo nos elementos textuais, uso do estilo abntex2-alf com \bibliographystyle para referências (havia um problema de compilação com arquivos do abntex2 na forma anterior criada e revisada por Alisson L. Furlani), criação das listas de símbolos e abreviaturas de forma automática com tocloft através dos comandos \simbolo e \sigla
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% Further information about abnTeX2 are available on https://github.com/abntex/abntex2
+%% ------------------------------------------------------------------------
+%% ------------------------------------------------------------------------
+
+% ------------------------------------------------------------
+% INÍCIO DAS CUSTOMIZACOES PARA A UNIVERSIDADE FEDERAL DE SANTA CATARINA
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Pacotes básicos 
+% ------------------------------------------------------------
+\RequirePackage{lmodern}			% Usa a fonte Latin Modern			
+%\RequirePackage{fourier}			% Usa a fonte Adobe Utopia	
+% \RequirePackage{mathptmx}			% Usa a fonte Times
+%\RequirePackage{newtxtext,newtxmath}
+\RequirePackage{helvet}
+\RequirePackage[T1]{fontenc}			% Selecao de codigos de fonte.
+\RequirePackage[utf8]{inputenc}			% Codificacao do documento (conversão automática dos acentos)
+\RequirePackage{indentfirst}			% Indenta o primeiro parágrafo de cada seção.
+\RequirePackage{color}				% Controle das cores
+\RequirePackage{graphicx}			% Inclusão de gráficos
+\newsubfloat{figure}
+\providecommand{\subfigure}{}
+\makeatletter
+\let\subfigure\subbottom
+\makeatother
+\RequirePackage[factor=1100,
+  stretch=10,shrink=10]{microtype} 		% para melhorias de justificação
+\RequirePackage{lastpage} 			% Usado para a ficha catalografica
+\RequirePackage{fix-cm}				% Permite tamanhos arbitrários para fontes Computer Modern (math warning)
+%\RequirePackage{paralist} 			% Usado na ficha catalografica
+\RequirePackage{pdfpages} 			% Incluir páginas em PDF
+\RequirePackage{textcase}
+\RequirePackage{csquotes}
+\RequirePackage[alf]{abntex2cite}		% Pacotes de citações
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Corrige justificação
+% ------------------------------------------------------------
+\emergencystretch 3em
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Cria comandos
+% ------------------------------------------------------------
+\newcommand{\ifnotempty}[2]{\ifthenelse{\not\equal{#1}{}}{#2}{}}
+\newcommand{\ifnotdefined}[3]{\ifdefined #1 #3 \else #2 \fi}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Posiciona figuras e tabelas no topo da página quando adicionadas sozinhas
+% em um página em branco. Ver https://github.com/abntex/abntex2/issues/170
+% ------------------------------------------------------------
+\makeatletter
+\setlength{\@fptop}{5pt} % Set distance from top of page to first float
+\makeatother
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Ajuste de nomes
+% ------------------------------------------------------------
+\addto\captionsbrazil{
+	%% ajusta nomes padroes do babel
+	\renewcommand{\bibname}{Referências}
+	\renewcommand{\indexname}{Índice}
+	\renewcommand{\listfigurename}{Lista de figuras}
+	\renewcommand{\listtablename}{Lista de tabelas}
+	\renewcommand{\orientadorname}{Orientador}
+	\renewcommand{\coorientadorname}{Coorientador}
+	%% ajusta nomes usados com a macro \autoref
+	\renewcommand{\pageautorefname}{página}
+	\renewcommand{\sectionautorefname}{Seção}
+	\renewcommand{\subsectionautorefname}{Seção}
+	\renewcommand{\paragraphautorefname}{Seção}
+	\renewcommand{\subsubsectionautorefname}{Seção}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------ 
+% Espaçamentos entre linhas e parágrafos 
+% ------------------------------------------------------------
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.25cm}
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.0cm}  % tente também 
+% \onelineskip
+% Espaçamento depois do título
+\setlength{\afterchapskip}{\onelineskip}%{11pt}%{0.38cm}
+% Recuo citação 
+\setlength{\ABNTEXcitacaorecuo}{3cm} %4, mas abntex2 está somando 1cm 
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Fontes dos títulos e seções
+% ------------------------------------------------------------
+% Fonte padrão utilizada no texto
+%%\renewcommand{\normalsize}{\fontsize{12pt}{16pt}\selectfont}
+\renewcommand{\familydefault}{\sfdefault}
+% Fontes padroes de part, chapter, section, subsection e subsubsection
+\renewcommand{\ABNTEXchapterfont}{\sffamily\fontseries{bx}\fontshape{n}\selectfont}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize\selectfont}
+\renewcommand{\ABNTEXpartfont}{\sffamily\fontseries{bx}\fontshape{n}\selectfont}
+\renewcommand{\ABNTEXpartfontsize}{\Huge\selectfont}
+\renewcommand{\ABNTEXsectionfont}{\sffamily\fontseries{m}\fontshape{n}\selectfont}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize\selectfont}
+\renewcommand{\ABNTEXsubsectionfont}{\sffamily\fontseries{b}\fontshape{n}\selectfont}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize\selectfont}
+\renewcommand{\ABNTEXsubsubsectionfont}{\sffamily\fontseries{m}\fontshape{n}\selectfont}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize\selectfont}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\sffamily\fontseries{m}\fontshape{it}\selectfont}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize\selectfont}
+% Tamanho da fonte para a epígrafe UFSC
+\expandafter\def\expandafter\epigrafe\expandafter{\epigrafe\ABNTEXfontereduzida}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Faz SECTION maíusculo inclusive no sumário
+% ------------------------------------------------------------
+\makeatletter
+\let\oldcontentsline\contentsline
+\def\contentsline#1#2{%
+	\expandafter\ifx\csname l@#1\endcsname\l@section
+	\expandafter\@firstoftwo
+	\else
+	\expandafter\@secondoftwo
+	\fi
+	{%
+		\oldcontentsline{#1}{\MakeTextUppercase{#2}}%
+	}{%
+		\oldcontentsline{#1}{#2}%
+	}%
+}
+\makeatother
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Numera figuras e tabelas de acordo com os capítulos
+% ------------------------------------------------------------
+\RequirePackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Comandos de dados - programa
+% ------------------------------------------------------------
+\providecommand{\imprimirsubtitulo}{}
+\newcommand{\subtitulo}[1]{\renewcommand{\imprimirsubtitulo}{#1}}
+
+\providecommand{\imprimirprograma}{}
+\newcommand{\programa}[1]{\renewcommand{\imprimirprograma}{#1}}
+
+\providecommand{\imprimirprogramasigla}{}
+\newcommand{\programasigla}[1]{\renewcommand{\imprimirprogramasigla}{#1}}
+
+\providecommand{\imprimirformacao}{}
+\newcommand{\formacao}[1]{\renewcommand{\imprimirformacao}{#1}}
+
+\providecommand{\imprimirnivel}{}
+\newcommand{\nivel}[1]{\renewcommand{\imprimirnivel}{#1}}
+
+\providecommand{\imprimircategoriatrabalho}{}
+\newcommand{\categoriatrabalho}[1]{\renewcommand{\imprimircategoriatrabalho}{#1}}
+
+\providecommand{\imprimirarea}{}
+\newcommand{\area}[1]{\renewcommand{\imprimirarea}{#1}}
+
+\providecommand{\imprimirinstituicaosigla}{}
+\newcommand{\instituicaosigla}[1]{\renewcommand{\imprimirinstituicaosigla}{#1}}
+
+\providecommand{\imprimirano}{}
+\newcommand{\ano}[1]{\renewcommand{\imprimirano}{#1}}
+
+\providecommand{\imprimircentro}{}
+\newcommand{\centro}[1]{\renewcommand{\imprimircentro}{#1}}
+
+\providecommand{\imprimirnumeroDefesa}{}
+\newcommand{\numeroDefesa}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirnumeroDefesa}{~--~#2~--~\imprimirprogramasigla~--~#1}}}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Dedicatória
+% ------------------------------------------------------------
+\newenvironment{Dedicatoria}
+{
+%     
+    \begin{dedicatoria}
+	\vspace*{\fill}
+	\noindent
+	\begin{adjustwidth*}{}{5.5cm}  
+}
+{
+	\end{adjustwidth*}
+    \end{dedicatoria}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Agradecimentos
+% ------------------------------------------------------------
+\newenvironment{Agradecimentos}
+{    
+    \begin{agradecimentos}
+}
+{
+    \end{agradecimentos}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Epígrafe
+% ------------------------------------------------------------
+\newenvironment{Epigrafe}
+{
+    \begin{epigrafe}
+    \vspace*{\fill}
+	\begin{flushright}
+	    \textit
+}
+{
+	\end{flushright}
+    \end{epigrafe}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Resumo
+% ------------------------------------------------------------
+\providecommand{\imprimirpalavrasChave}{}
+\newcommand{\palavrasChave}[1]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirpalavrasChave}{#1}}}
+
+\newenvironment{Resumo}[1]
+{
+    \setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
+    \palavrasChave{#1} 
+    \begin{resumo}
+	\SingleSpacing
+}
+{
+	\par\textbf{Palavras-chave}:~\imprimirpalavrasChave
+    \end{resumo}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Abstract
+% ------------------------------------------------------------
+\providecommand{\imprimirkeywords}{}
+\newcommand{\keywords}[1]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirkeywords}{#1}}}
+
+\newenvironment{Abstract}[1]
+{
+    \setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
+    \keywords{#1} 
+    \begin{resumo}[Abstract]
+	\SingleSpacing
+	\begin{otherlanguage*}{english}
+}
+{
+	\end{otherlanguage*}
+	\par\textbf{Keywords}:~\imprimirkeywords
+    \end{resumo}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Folha de Aprovação
+% ------------------------------------------------------------
+\RequirePackage{ifthen}
+\RequirePackage{xifthen}
+
+\providecommand{\imprimirmembrobancaA}{}
+\newcommand{\membrobancaA}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirmembrobancaA}{#1 \par #2\\\vspace*{\baselineskip}}}}
+
+\providecommand{\imprimirmembrobancaB}{}
+\newcommand{\membrobancaB}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirmembrobancaB}{#1 \par #2\\\vspace*{\baselineskip}}}}
+
+\providecommand{\imprimirmembrobancaC}{}
+\newcommand{\membrobancaC}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirmembrobancaC}{#1 \par #2\\\vspace*{\baselineskip}}}}
+
+\providecommand{\imprimirmembrobancaD}{}
+\newcommand{\membrobancaD}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirmembrobancaD}{#1 \par #2\\\vspace*{\baselineskip}}}}
+
+\providecommand{\imprimirmembrobancaE}{}
+\newcommand{\membrobancaE}[2]{\ifthenelse{\isempty{#1}}{}{\renewcommand{\imprimirmembrobancaE}{#1 \par #2\\\vspace*{\baselineskip}}}}
+
+\newcommand{\coordenadorname}{Coordenador}
+\providecommand{\imprimircoordenadorRotulo}{}
+\providecommand{\imprimircoordenador}{}
+\newcommand{\coordenador}[2][\coordenadorname]%
+{\renewcommand{\imprimircoordenadorRotulo}{#1}%
+	\renewcommand{\imprimircoordenador}{#2}}	
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Sumário e listas
+% ------------------------------------------------------------
+\RequirePackage{tocloft}
+
+\setlength{\cftbeforechapterskip}{0pt}
+\setlength{\cftlastnumwidth}{0em}
+
+\renewcommand{\tocprintchapter}{%
+    \addtocontents{toc}{\cftsetindents{chapter}{0em}{2em}}}
+
+\cftsetindents{section}{0pt}{2.8em}
+\cftsetindents{subsection}{0pt}{3.6em}
+\cftsetindents{subsubsection}{0pt}{4.4em}
+\cftsetindents{paragraph}{0pt}{5.2em}
+
+\renewcommand{\cftpartfont}{\ABNTEXpartfont}
+\renewcommand{\cftpartpagefont}{\cftpartfont}
+
+\renewcommand{\cftchapterfont}{\ABNTEXchapterfont}
+\renewcommand{\cftchapterpagefont}{\cftchapterfont}
+
+\renewcommand{\cftsectionfont}{\ABNTEXsectionfont}
+\renewcommand{\cftsectionpagefont}{\cftsectionfont}
+
+\renewcommand{\cftsubsectionfont}{\ABNTEXsubsectionfont}
+\renewcommand{\cftsubsectionpagefont}{\cftsubsectionfont}
+
+\renewcommand{\cftsubsubsectionfont}{\ABNTEXsubsubsectionfont}
+\renewcommand{\cftsubsubsectionpagefont}{\cftsubsubsectionfont}
+
+\renewcommand{\cftparagraphfont}{\ABNTEXsubsubsubsectionfont}
+\renewcommand{\cftparagraphpagefont}{\cftparagraphfont}
+
+\setlength{\cftfigurenumwidth}{13mm}
+\setlength{\cfttablenumwidth}{13mm}
+
+\newcommand{\imprimirsumario}
+{
+    \pdfbookmark{\contentsname}{toc}
+    \tableofcontents*
+}
+
+\newcommand{\imprimirlistadefiguras}
+{
+    \pdfbookmark{\listfigurename}{lof}
+    \listoffigures*
+    \cleardoublepage
+}
+
+\newcommand{\imprimirlistadetabelas}
+{
+    \pdfbookmark{\listtablename}{lot}
+    \listoftables*
+    \cleardoublepage
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Impressão da Capa
+% ------------------------------------------------------------
+\renewcommand{\imprimircapa}
+{%
+	\pdfbookmark{Capa}{}
+	\thispagestyle{empty}
+	\begin{capa}%
+		\OnehalfSpacing
+		%{\fontfamily{lmss}\selectfont
+		\centering   
+		%\vspace*{\baselineskip}
+		%\vbox to 12cm{%
+		\includegraphics[width=1.84cm,keepaspectratio]{setup/vertical_sigla_fundo_claro.eps}\par%     
+		%\large
+		\MakeTextUppercase{\imprimirinstituicao}\par%
+		\MakeTextUppercase{\imprimircentro}\par%
+		\MakeTextUppercase{\imprimirprograma}\par%
+% 		\vfill
+		\vspace*{5\baselineskip}
+		\MakeTextUppercase{\imprimirautor}\par%
+		\vfill
+		\vfill
+% 		\vspace*{8\baselineskip}
+		\MakeTextUppercase{\textbf{\imprimirtitulo}}%
+		\ifnotempty{\imprimirsubtitulo}{:~\par\MakeTextUppercase{\imprimirsubtitulo}}\par% 
+		\vfill
+		\MakeTextUppercase{\imprimircategoriatrabalho} DE \MakeTextUppercase{\imprimirnivel}~\imprimirnumeroDefesa\par
+		%}  
+		\vfill		
+		\vfill
+		\vspace*{5\baselineskip}
+		{%
+			%\large
+			\imprimirlocal\par%
+			\imprimirano\par%
+		}
+		%}
+	\end{capa}
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Reformata Folha de Rosto
+% ------------------------------------------------------------
+\makeatletter
+\renewcommand{\folhaderostocontent}
+{%
+	\thispagestyle{empty}
+	\OnehalfSpacing
+	\centering   
+	\vbox to 10cm{%12
+		\imprimirautor\par% 
+		\vspace*{\fill}
+		\MakeTextUppercase{\textbf{\imprimirtitulo}}%
+		\ifnotempty{\imprimirsubtitulo}{:~\par\MakeTextUppercase{\imprimirsubtitulo}}\par%
+	}
+	\vspace*{\fill}
+	%\vspace*{5cm}%4
+	\abntex@ifnotempty{\imprimirpreambulo}{%
+		\begin{flushright}			
+			\begin{minipage}{8.5cm}
+				\begin{hyphenrules}{nohyphenation}
+					\begin{SingleSpace}
+						{\footnotesize\imprimirpreambulo\par% 
+						\imprimirorientadorRotulo:~\imprimirorientador\par%
+						\abntex@ifnotempty{\imprimircoorientador}{\imprimircoorientadorRotulo:~\imprimircoorientador}}\par%
+					\end{SingleSpace}	
+				\end{hyphenrules}	 
+			\end{minipage}		
+		\end{flushright}
+
+
+% *}{8cm}{}%8.5              
+% 
+% 		\end{adjustwidth*}
+	}
+	\vspace*{\fill}
+	\imprimirlocal\par% 
+	\imprimirano            
+	%\vspace*{\baselineskip}
+}
+\makeatother
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Folha de Aprovação
+% ------------------------------------------------------------
+\newcommand{\imprimirfolhaaprovacao}
+{
+  \begin{folhadeaprovacao}
+	  \thispagestyle{empty}
+	  \OnehalfSpacing
+	  \centering
+	  \imprimirautor\\%
+	  \vspace*{10pt}		
+	  \textbf{\imprimirtitulo}%
+	  \ifnotempty{\imprimirsubtitulo}{:~\imprimirsubtitulo}\par%
+	  %		\vspace*{31.5pt}%3\baselineskip
+	  \vspace*{\baselineskip}
+	  %\begin{minipage}{\textwidth}
+	  O presente trabalho em nível de \imprimirnivel~foi avaliado e aprovado por banca examinadora composta pelos seguintes membros:\\
+	  %\end{minipage}%
+	  \vspace*{\baselineskip}
+	  \imprimirmembrobancaA
+	  \imprimirmembrobancaB
+	  \imprimirmembrobancaC
+	  \imprimirmembrobancaD
+	  \imprimirmembrobancaE
+	  \vspace*{\baselineskip}
+	  \begin{minipage}{\textwidth}
+		  Certificamos que esta é a \textbf{versão original e final} do trabalho de conclusão que foi julgado adequado para obtenção do título de \imprimirformacao.\\
+	  \end{minipage}
+	  %    \vspace{-0.7cm}
+	  \vspace*{\fill}
+	  \assinatura{\OnehalfSpacing\imprimircoordenador \\ \imprimircoordenadorRotulo~do Programa}
+	  \vspace*{\fill}
+	  \assinatura{\OnehalfSpacing\imprimirorientador \\ \imprimirorientadorRotulo}
+	  %	\ifnotempty{\imprimircoorientador}{
+	  %	\assinatura{\imprimircoorientador \\ \imprimircoorientadorRotulo \\
+	  %		\imprimirinstituicao~--~\imprimirinstituicaosigla}
+	  %	}
+	  % \newpage
+	  \vspace*{\fill}
+	  \imprimirlocal, \imprimirdata.
+  \end{folhadeaprovacao}
+}
+
+\newcommand{\includefolhadeaprovacao}
+{
+\thispagestyle{empty}
+\pdfbookmark{Folha de Aprovação}{foa}
+\includepdf{./beforetext/aprovacao.pdf}
+\cleardoublepage
+}
+% ------------------------------------------------------------
+
+\RequirePackage{xspace}
+
+% ------------------------------------------------------------
+% Lista de Símbolos
+% ------------------------------------------------------------
+\newcommand{\listsymbolsname}{Lista de S\'imbolos}
+\newlistof{listofsymbols}{los}{\listsymbolsname}
+
+\makeatletter
+\let\l@Symbols\l@figure
+\makeatother
+
+\newcommand{\simbolo}[2]
+{
+    \addcontentsline{los}{Symbols}{\numberline{#1}{#2}}\xspace
+}
+
+\newcommand{\imprimirlistadesimbolos}
+{
+    \pdfbookmark{\listsymbolsname}{los}
+    \listofsymbols*
+    \cleardoublepage
+}
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+% Lista de Abreviaturas e Siglas
+% ------------------------------------------------------------
+\newcommand{\listabbrevsname}{Lista de Abreviaturas e Siglas}
+\newlistof{listofabbrevs}{loa}{\listabbrevsname}
+
+\makeatletter
+\let\l@Abbrevs\l@figure
+\makeatother
+
+\newcommand{\sigla}[2]
+{
+    \addcontentsline{loa}{Abbrevs}{\numberline{#1}{#2}}\xspace
+}
+
+\newcommand{\imprimirlistadeabreviaturas}
+{
+    \pdfbookmark{\listabbrevsname}{loa}
+    \listofabbrevs*
+    \cleardoublepage
+}
+% ------------------------------------------------------------
+
+% ----------------------------------------------------------
+% Estilos de numeração
+% ----------------------------------------------------------
+% criar um novo estilo de cabeçalhos e rodapés
+\makepagestyle{UFSCpagestyle}
+\copypagestyle{chapter}{UFSCpagestyle}
+  % cabeçalhos
+  \makeevenhead{UFSCpagestyle} %página par
+     {\thepage}
+     {}
+     {\chaptername~\thechapter}
+  \makeoddhead{UFSCpagestyle} %página ímpar ou com oneside
+     {\chaptername~\thechapter}
+     {}
+     {\thepage}
+  \makeheadrule{UFSCpagestyle}{\textwidth}{\normalrulethickness} %linha
+  % rodapé
+%   \makeevenfoot{UFSCpagestyle} %%pagina par
+%      {\imprimirautor} 
+%      {}
+%      {\imprimircategoriatrabalho~de~\imprimirnivel} 
+%   \makeoddfoot{UFSCpagestyle} %%pagina ímpar ou com oneside
+%      {\imprimircategoriatrabalho~de~\imprimirnivel}
+%      {}
+%      {\imprimirautor}
+%   \makefootrule{UFSCpagestyle}{\textwidth}{\normalrulethickness}{3pt}
+% ----------------------------------------------------------
+
+% ----------------------------------------------------------
+% Estilos textuais
+% ----------------------------------------------------------
+\newenvironment{elementosPreTextuais}
+{
+    % início do estilo de numeração de página como vazio
+    \pagestyle{empty}
+}
+{
+    % término do estilo de numeração de página como vazio
+    \cleardoublepage
+
+}
+
+\newenvironment{elementosTextuais}
+{
+    % início do estilo de numeração de página como ``UFSC''
+    \pagestyle{UFSCpagestyle} 
+    \aliaspagestyle{chapter}{UFSCpagestyle}
+}
+{
+    % término do estilo de numeração de página como ``UFSC''
+    \cleardoublepage
+}
+
+\newenvironment{elementosPosTextuais}
+{
+    % início do estilo de numeração de página como vazio
+    \pagestyle{empty}
+	
+    \addtocontents{toc}{\protect\setcounter{tocdepth}{0}} % somente capítulos entram no sumário a partir desse ponto
+    
+    % figuras, tabelas, siglas e símbolos não entram nas suas respectivas listas a partir desse ponto
+    \let\svaddcontentsline\addcontentsline
+    \renewcommand\addcontentsline[3]
+    {%
+	\ifthenelse{\equal{##1}{lof}}{}%
+	{
+	    \ifthenelse{\equal{##1}{lot}}{}
+	    {
+		\ifthenelse{\equal{##1}{los}}{}
+		{
+		    \ifthenelse{\equal{##1}{loa}}{}
+		    {
+			\svaddcontentsline{##1}{##2}{##3}
+		    }
+		}
+	    }
+	}
+    }    
+}
+{
+    % término do estilo de numeração de página como vazio
+}
+% ----------------------------------------------------------
+
+% ---
+% FIM DAS CUSTOMIZACOES PARA A UNIVERSIDADE FEDERAL DE SANTA CATARINA
+% ---
