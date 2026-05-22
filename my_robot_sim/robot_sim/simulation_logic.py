@@ -1,0 +1,466 @@
+import math
+import pygame
+import random
+import numpy as np
+from .constants import (
+    SPEED, ANGULAR_SPEED, GRID_WIDTH, GRID_HEIGHT, CELL_WIDTH, CELL_HEIGHT,
+    NUM_ANGLES, ACTIONS, LEARNING_RATE, DISCOUNT_FACTOR, INITIAL_EPSILON,
+    MIN_EPSILON, EPSILON_DECAY, ROBOT_WIDTH, ROBOT_LENGTH, HITCH_ARM_LENGTH,
+    TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS
+)
+from .model_kinematics import integrate_step, model_to_scene
+
+# --------------------------------------------------------------
+# Funções de discretização e escolha de ação (Q-Learning clássico)
+# --------------------------------------------------------------
+
+def get_state(x, y, theta):
+    """Obtém o estado discretizado do robô."""
+    # Transforma a posição contínua em estado discreto mapeável para o Q-Learning
+    if x is None or y is None:
+        return (0, 0, 0)
+    # Converte x para um índice de coluna de 0 até GRID_WIDTH - 1
+    grid_x = min(int(x / CELL_WIDTH), GRID_WIDTH - 1)
+    # Converte y para um índice de linha de 0 até GRID_HEIGHT - 1
+    grid_y = min(int(y / CELL_HEIGHT), GRID_HEIGHT - 1)
+    # Normaliza o ângulo para [0, 2pi) e discretiza em NUM_ANGLES intervalos
+    angle_idx = int((theta % (2 * math.pi)) / (2 * math.pi / NUM_ANGLES)) % NUM_ANGLES
+    # Retorna (x, y, theta) discretizados
+    return (grid_x, grid_y, angle_idx)
+
+def choose_action(q_table, state, episode):
+    """Escolhe uma ação usando a política epsilon-greedy."""
+    # Define epsilon de forma decrescente ao longo dos episódios
+    epsilon = max(MIN_EPSILON, INITIAL_EPSILON * (1 - episode / EPSILON_DECAY))
+    # Com probabilidade epsilon escolhe uma ação aleatória
+    if random.random() < epsilon:
+        # Escolhe uma ação aleatória de 0 até len(ACTIONS)-1
+        return random.choice(range(len(ACTIONS)))
+    # Caso contrário, escolhe a melhor ação (maior valor Q) para o estado atual
+    return int(np.argmax(q_table[state]))
+
+def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_y, x, y, theta):
+    """Calcula a recompensa com base na ação e estado."""
+    # Inicia recompensa em 0
+    reward = 0
+    # Se o trator colidir, punição forte
+    if collided:
+        reward -= 200
+    # Se o trailer colidir, punição adicional
+    if trailer_collided:
+        reward -= 50
+    # Penaliza ações de virar
+    if action in ['turn_left', 'turn_right']:
+        reward -= 2
+    # Penaliza por cada passo (para incentivar trajetórias curtas)
+    reward -= 1
+    # Se não tiver objetivo definido, retorna a recompensa parcial
+    if goal_x is None or goal_y is None:
+        return reward
+
+    # Recompensa baseada na variação da distância em relação ao objetivo
+    # Calcula a posição da frente do robô (para considerar a "cabeça" do trator)
+    front_x = x + (ROBOT_WIDTH / 2) * math.cos(theta)
+    front_y = y + (ROBOT_WIDTH / 2) * math.sin(theta)
+    # Distância atual até o objetivo
+    old_distance = math.hypot(goal_x - front_x, goal_y - front_y)
+
+    # Calcula posição futura da frente do robô
+    next_front_x = next_x + (ROBOT_WIDTH / 2) * math.cos(theta)
+    next_front_y = next_y + (ROBOT_WIDTH / 2) * math.sin(theta)
+    # Distância futura até o objetivo
+    new_distance = math.hypot(goal_x - next_front_x, goal_y - next_front_y)
+
+    # Se aproximar do objetivo gera recompensa positiva; afastar gera punição
+    reward += (old_distance - new_distance) * 10.0
+
+    # Se o robô atingiu o objetivo (dentro de uma distância de um passo)
+    if new_distance < SPEED:
+        reward += 100
+    return reward
+
+def has_reached_goal(x, y, theta, goal_x, goal_y):
+    """Verifica se o objetivo está na área (retângulo) do robô."""
+    # Se ainda não há objetivo definido, retorna falso
+    if goal_x is None or goal_y is None:
+        return False
+
+    # Calcula as 4 pontas do retângulo do robô baseado no centro e ângulo
+    half_width = ROBOT_WIDTH / 2
+    half_length = ROBOT_LENGTH / 2
+
+    cos_t = math.cos(theta)
+    sin_t = math.sin(theta)
+
+    corners = [
+        (x + half_length * cos_t - half_width * sin_t, y + half_length * sin_t + half_width * cos_t),
+        (x + half_length * cos_t + half_width * sin_t, y + half_length * sin_t - half_width * cos_t),
+        (x - half_length * cos_t + half_width * sin_t, y - half_length * sin_t - half_width * cos_t),
+        (x - half_length * cos_t - half_width * sin_t, y - half_length * sin_t + half_width * cos_t)
+    ]
+
+    # Bounding box do robô (AABB) que contém o retângulo rotacionado
+    min_x = min(c[0] for c in corners)
+    max_x = max(c[0] for c in corners)
+    min_y = min(c[1] for c in corners)
+    max_y = max(c[1] for c in corners)
+
+    robot_rect = pygame.Rect(min_x, min_y, max_x - min_x, max_y - min_y)
+    # Retorna true se o objetivo estiver dentro da bounding box do robô
+    return robot_rect.collidepoint(goal_x, goal_y)
+
+# --------------------------------------------------------------
+# Movimento em linha reta (modo "straight_line" original)
+# --------------------------------------------------------------
+
+def move_robot_straight_line(node):
+    """Move o robô em linha reta até o objetivo, ignorando colisões."""
+    # Se não está em movimento, não tem objetivo ou posição do robô indefinida, não faz nada
+    if node.state != "moving" or node.goal_x is None or node.x is None:
+        return
+    # Verifica se já atingiu o objetivo
+    if has_reached_goal(node.x, node.y, node.theta, node.goal_x, node.goal_y):
+        return
+
+    # Calcula a distância para o objetivo
+    dx = node.goal_x - node.x
+    dy = node.goal_y - node.y
+    distance = math.hypot(dx, dy)
+
+    # Se está a menos de um passo de distância, "encaixa" no objetivo
+    if distance < SPEED:
+        node.x, node.y = node.goal_x, node.goal_y
+        node.hitch_x = node.x - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
+        node.hitch_y = node.y - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
+        node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
+        node.trailer_y = node.hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(node.trailer_theta)
+        node.path.append((node.x, node.y))
+        node.hitch_path.append((node.hitch_x, node.hitch_y))
+        node.trailer_path.append((node.trailer_x, node.trailer_y))
+        return
+
+    # Ângulo desejado da linha até o objetivo
+    desired_theta = math.atan2(dy, dx)
+    angle_diff = (desired_theta - node.theta) % (2 * math.pi)
+    if angle_diff > math.pi:
+        angle_diff -= 2 * math.pi
+    elif angle_diff < -math.pi:
+        angle_diff += 2 * math.pi
+
+    # Ajusta a orientação gradualmente
+    max_angle_change = ANGULAR_SPEED
+    if abs(angle_diff) > max_angle_change:
+        node.theta += max_angle_change if angle_diff > 0 else -max_angle_change
+    else:
+        node.theta = desired_theta
+
+    # Move o robô na direção do objetivo (engate + trator + trailer)
+    move_distance = min(SPEED, distance)
+    node.hitch_x += move_distance * math.cos(node.theta)
+    node.hitch_y += move_distance * math.sin(node.theta)
+    node.x = node.hitch_x + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
+    node.y = node.hitch_y + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
+
+    dx_trailer = node.hitch_x - node.trailer_x
+    dy_trailer = node.hitch_y - node.trailer_y
+    trailer_dist = math.hypot(dx_trailer, dy_trailer)
+    if trailer_dist > 1e-5:
+        node.trailer_theta = math.atan2(dy_trailer, dx_trailer)
+        node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
+        node.trailer_y = node.hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(node.trailer_theta)
+
+    node.path.append((node.x, node.y))
+    node.hitch_path.append((node.hitch_x, node.hitch_y))
+    node.trailer_path.append((node.trailer_x, node.trailer_y))
+
+# --------------------------------------------------------------
+# Movimento usando Q-Learning original (sem modelo cinemático)
+# --------------------------------------------------------------
+
+def move_robot_q_learning(node, obstacles):
+    """Move o robô e o reboque usando Q-Learning simples (original)."""
+    # Verifica se está em movimento e se há objetivo
+    if node.state != "moving" or node.goal_x is None:
+        return
+    # Verifica se já chegou ao objetivo
+    if has_reached_goal(node.x, node.y, node.theta, node.goal_x, node.goal_y):
+        return
+
+    # Estado atual
+    current_state = get_state(node.x, node.y, node.theta)
+    # Escolhe ação via política epsilon-greedy
+    action_idx = choose_action(node.q_table, current_state, node.episode)
+    action = ACTIONS[action_idx]
+
+    # Determina o novo ângulo (theta) em função da ação
+    next_theta = node.theta
+    if action == 'turn_left':
+        next_theta += ANGULAR_SPEED
+    elif action == 'turn_right':
+        next_theta -= ANGULAR_SPEED
+
+    # Determina a nova posição do ponto de engate
+    next_hitch_x = node.hitch_x
+    next_hitch_y = node.hitch_y
+    if action == 'move_forward':
+        next_hitch_x += SPEED * math.cos(next_theta)
+        next_hitch_y += SPEED * math.sin(next_theta)
+
+    # Calcula posição futura do trator
+    next_x = next_hitch_x + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(next_theta)
+    next_y = next_hitch_y + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(next_theta)
+
+    # Verifica colisão do trator (bounding box simples)
+    robot_rect = pygame.Rect(next_x - ROBOT_WIDTH / 2, next_y - ROBOT_LENGTH / 2, ROBOT_WIDTH, ROBOT_LENGTH)
+    collided = any(robot_rect.colliderect(ob) for ob in obstacles)
+
+    # Calcula posição futura do trailer
+    next_trailer_x = node.trailer_x
+    next_trailer_y = node.trailer_y
+    if not collided:
+        dx_trailer = next_hitch_x - node.trailer_x
+        dy_trailer = next_hitch_y - node.trailer_y
+        trailer_dist = math.hypot(dx_trailer, dy_trailer)
+        if trailer_dist > 1e-5:
+            next_trailer_theta = math.atan2(dy_trailer, dx_trailer)
+            next_trailer_x = next_hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(next_trailer_theta)
+            next_trailer_y = next_hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(next_trailer_theta)
+
+    trailer_rect = pygame.Rect(next_trailer_x - TRAILER_WIDTH / 2,
+                               next_trailer_y - TRAILER_LENGTH / 2,
+                               TRAILER_WIDTH, TRAILER_LENGTH)
+    trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
+
+    # Calcula recompensa
+    reward = get_reward(next_x, next_y, collided, action, trailer_collided,
+                        node.goal_x, node.goal_y, node.x, node.y, node.theta)
+
+    # Se o robô não colidiu, atualiza o estado
+    if not collided:
+        node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
+        node.x, node.y = next_x, next_y
+        node.theta = next_theta
+        node.hitch_theta = node.theta
+        node.path.append((node.x, node.y))
+        node.hitch_path.append((node.hitch_x, node.hitch_y))
+
+        dx_trailer = node.hitch_x - node.trailer_x
+        dy_trailer = node.hitch_y - node.trailer_y
+        trailer_dist = math.hypot(dx_trailer, dy_trailer)
+        if trailer_dist > 1e-5:
+            node.trailer_theta = math.atan2(dy_trailer, dx_trailer)
+            node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
+            node.trailer_y = node.hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(node.trailer_theta)
+            node.trailer_path.append((node.trailer_x, node.trailer_y))
+
+    # Atualiza a tabela Q
+    next_state = get_state(node.x, node.y, node.theta)
+    current_q = node.q_table[current_state][action_idx]
+    next_max_q = np.max(node.q_table[next_state])
+    new_q = current_q + LEARNING_RATE * (reward + DISCOUNT_FACTOR * next_max_q - current_q)
+    node.q_table[current_state][action_idx] = new_q
+
+# --------------------------------------------------------------
+# Auxiliares de colisão para o modelo cinemático (Q-Learning Model)
+# --------------------------------------------------------------
+
+def rotated_rect_aabb(cx, cy, theta, w, h):
+    """
+    Retorna uma pygame.Rect (AABB) que contém o retângulo rotacionado
+    de centro (cx, cy), ângulo theta e dimensões w x h.
+    """
+    cos_t = math.cos(theta)
+    sin_t = math.sin(theta)
+    half_w = w / 2.0
+    half_h = h / 2.0
+
+    corners = [
+        (cx + half_w * cos_t - half_h * sin_t, cy + half_w * sin_t + half_h * cos_t),
+        (cx + half_w * cos_t + half_h * sin_t, cy + half_w * sin_t - half_h * cos_t),
+        (cx - half_w * cos_t + half_h * sin_t, cy - half_w * sin_t - half_h * cos_t),
+        (cx - half_w * cos_t - half_h * sin_t, cy - half_w * sin_t + half_h * cos_t),
+    ]
+    xs = [p[0] for p in corners]
+    ys = [p[1] for p in corners]
+    min_x, max_x = min(xs), max(xs)
+    min_y, max_y = min(ys), max(ys)
+    return pygame.Rect(min_x, min_y, max_x - min_x, max_y - min_y)
+
+def predict_collision(node, first_action, obstacles):
+    """
+    Faz um rollout curto (ROLLOUT_STEPS) usando o modelo cinemático
+    para prever se uma ação leva à colisão (trator ou reboque).
+    """
+    # Snapshot do estado do modelo
+    state = {
+        'x0': node.x0,
+        'y0': node.y0,
+        'theta0': node.theta0,
+        'beta1': node.beta1,
+        'gamma_F': node.gamma_F,
+    }
+
+    def action_to_cmd(a):
+        # Sempre anda pra frente; a ação só ajusta o esterçamento
+        if a == 'turn_left':
+            return (V_FWD, +DGAMMA)
+        if a == 'turn_right':
+            return (V_FWD, -DGAMMA)
+        # move_forward (padrão): anda reto
+        return (V_FWD, 0.0)
+
+    a = first_action
+    for k in range(ROLLOUT_STEPS):
+        v0, dgam = action_to_cmd(a if k == 0 else 'move_forward')
+        state, (th1, x1, y1), (xh, yh) = integrate_step(state, v0, dgam)
+        (rcx, rcy, rth), (tcx, tcy, tth) = model_to_scene(state, (th1, x1, y1))
+
+        rbox = rotated_rect_aabb(rcx, rcy, rth, ROBOT_WIDTH, ROBOT_LENGTH)
+        tbox = rotated_rect_aabb(tcx, tcy, tth, TRAILER_WIDTH, TRAILER_LENGTH)
+
+        if any(rbox.colliderect(ob) for ob in obstacles):
+            return True
+        if any(tbox.colliderect(ob) for ob in obstacles):
+            return True
+
+    return False
+
+# --------------------------------------------------------------
+# Movimento usando Q-Learning + modelo cinemático (Q-Learning Model)
+# --------------------------------------------------------------
+
+def move_robot_q_learning_model(node, obstacles):
+    """
+    Move o robô e o reboque usando Q-Learning + modelo cinemático.
+
+    Passos:
+    1) Escolhe ação via RL (epsilon-greedy).
+    2) Usa rollout cinemático para verificar se a ação é segura (shield).
+    3) Integra 1 passo no modelo.
+    4) Atualiza estados, trajetórias e tabela Q.
+    """
+    # Só anda se estiver em movimento e com objetivo definido
+    if node.state != "moving" or node.goal_x is None:
+        return
+
+    # Se já atingiu o objetivo, não faz nada
+    if has_reached_goal(node.x, node.y, node.theta, node.goal_x, node.goal_y):
+        return
+
+    # Estado discreto atual
+    current_state = get_state(node.x, node.y, node.theta)
+
+    # Escolha de ação via epsilon-greedy
+    action_idx = choose_action(node.q_table, current_state, node.episode)
+    action = ACTIONS[action_idx]
+
+    # Shield: verifica se a ação leva à colisão
+    if predict_collision(node, action, obstacles):
+        alternatives = ['move_forward']
+        if action == 'turn_left':
+            alternatives.append('turn_right')
+        elif action == 'turn_right':
+            alternatives.append('turn_left')
+
+        for a in alternatives:
+            if not predict_collision(node, a, obstacles):
+                action = a
+                break
+        # Se todas derem colisão, segue com a original e o Q-Learning penaliza
+
+    # Mapeia ação -> comandos do modelo
+    # Sempre anda pra frente; ação define quanto girar o volante
+    v0 = V_FWD
+    dgam = 0.0
+    if action == 'turn_left':
+        dgam = +DGAMMA
+    elif action == 'turn_right':
+        dgam = -DGAMMA
+    # move_forward => dgam = 0.0 (segue reto)
+
+    # Integra um passo no modelo cinemático
+    new_state, (th1, x1, y1), (xh, yh) = integrate_step(
+        {
+            'x0': node.x0,
+            'y0': node.y0,
+            'theta0': node.theta0,
+            'beta1': node.beta1,
+            'gamma_F': node.gamma_F,
+        },
+        v0,
+        dgam,
+    )
+
+    # Converte para as variáveis usadas no desenho (centros)
+    (rcx, rcy, rth), (tcx, tcy, tth) = model_to_scene(new_state, (th1, x1, y1))
+
+    # Retângulos de colisão para o novo passo
+    robot_rect = rotated_rect_aabb(rcx, rcy, rth, ROBOT_WIDTH, ROBOT_LENGTH)
+    trailer_rect = rotated_rect_aabb(tcx, tcy, tth, TRAILER_WIDTH, TRAILER_LENGTH)
+
+    collided = any(robot_rect.colliderect(ob) for ob in obstacles)
+    trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
+
+    # Calcula recompensa compatível com o código original
+    reward = get_reward(
+        rcx, rcy, collided, action, trailer_collided,
+        node.goal_x, node.goal_y, node.x, node.y, node.theta
+    )
+
+    # Só atualiza estados se não houve colisão
+    if not collided and not trailer_collided:
+        # Atualiza estado do modelo
+        node.x0 = new_state['x0']
+        node.y0 = new_state['y0']
+        node.theta0 = new_state['theta0']
+        node.beta1 = new_state['beta1']
+        node.gamma_F = new_state['gamma_F']
+
+        # Atualiza variáveis usadas pelo renderizador
+        node.hitch_x = xh
+        node.hitch_y = yh
+        node.x = rcx
+        node.y = rcy
+        node.theta = rth
+        node.trailer_x = tcx
+        node.trailer_y = tcy
+        node.trailer_theta = tth
+
+        # Salva trajetórias
+        node.path.append((node.x, node.y))
+        node.hitch_path.append((node.hitch_x, node.hitch_y))
+        node.trailer_path.append((node.trailer_x, node.trailer_y))
+
+    # Atualiza a Q-table (regra do Q-Learning)
+    next_state = get_state(node.x, node.y, node.theta)
+    current_q = node.q_table[current_state][action_idx]
+    next_max_q = np.max(node.q_table[next_state])
+    new_q = current_q + LEARNING_RATE * (reward + DISCOUNT_FACTOR * next_max_q - current_q)
+    node.q_table[current_state][action_idx] = new_q
+
+# --------------------------------------------------------------
+# Seleção do modo de movimento
+# --------------------------------------------------------------
+
+def move_robot_and_trailer(node, obstacles):
+    """Move o robô e o reboque usando a estratégia selecionada."""
+    # Durante o treinamento, usa o modo selecionado pelo usuário:
+    # - "q_learning"         -> Q-Learning simples
+    # - "q_learning_model"   -> Q-Learning com modelo cinemático
+    # - "straight_line"      -> não faz muito sentido treinar, mas deixamos como está
+    if getattr(node, 'training', False):
+        if node.planning_mode == "q_learning_model":
+            move_robot_q_learning_model(node, obstacles)
+        elif node.planning_mode == "q_learning":
+            move_robot_q_learning(node, obstacles)
+        elif node.planning_mode == "straight_line":
+            move_robot_straight_line(node)
+        return
+
+    # Fora do modo treinamento, usa o modo selecionado no painel
+    if node.planning_mode == "q_learning":
+        move_robot_q_learning(node, obstacles)
+    elif node.planning_mode == "q_learning_model":
+        move_robot_q_learning_model(node, obstacles)
+    elif node.planning_mode == "straight_line":
+        move_robot_straight_line(node)
