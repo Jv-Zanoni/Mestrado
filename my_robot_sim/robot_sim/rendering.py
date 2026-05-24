@@ -28,6 +28,19 @@ def draw_rotated_rect(screen, cx, cy, angle, w, h, color):
     # Retorna o retângulo na tela (para possíveis colisões, etc.)
     return pygame.Rect(rect_center.x, rect_center.y, rect_center.width, rect_center.height)
 
+
+def draw_lidar(node):
+    if not getattr(node, "use_lidar", False) or not getattr(node, "lidar_render", False):
+        return
+    if node.hitch_x is None:
+        return
+    origin = (int(node.hitch_x), int(node.hitch_y))
+    for (px, py), hit in getattr(node, "lidar_hits", []):
+        end = (int(px), int(py))
+        color = (255, 140, 0) if hit else (180, 180, 180)
+        pygame.draw.line(node.screen, color, origin, end, 1)
+        if hit:
+            pygame.draw.circle(node.screen, (255, 0, 0), end, 2)
 def draw_scene(node):
     """Desenha todos os elementos da simulação na tela."""
     # Preenche a tela inteira com branco
@@ -95,6 +108,8 @@ def draw_scene(node):
 
         # Linha ligando o ponto de engate até a parte frontal do trailer
         pygame.draw.line(node.screen, (0, 0, 0), (int(node.hitch_x), int(node.hitch_y)), (int(trailer_front_x), int(trailer_front_y)), 2)
+
+    draw_lidar(node)
 
     # Desenho do ponto final da trajetória
     if node.goal_x is not None:

@@ -6,7 +6,8 @@ from .constants import (
     SPEED, ANGULAR_SPEED, GRID_WIDTH, GRID_HEIGHT, CELL_WIDTH, CELL_HEIGHT,
     NUM_ANGLES, ACTIONS, LEARNING_RATE, DISCOUNT_FACTOR, INITIAL_EPSILON,
     MIN_EPSILON, EPSILON_DECAY, ROBOT_WIDTH, ROBOT_LENGTH, HITCH_ARM_LENGTH,
-    TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS
+    TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS,
+    LIDAR_SAFE_DISTANCE, LIDAR_IMMINENT_DISTANCE
 )
 from .model_kinematics import integrate_step, model_to_scene
 
@@ -39,7 +40,33 @@ def choose_action(q_table, state, episode):
     # Caso contrário, escolhe a melhor ação (maior valor Q) para o estado atual
     return int(np.argmax(q_table[state]))
 
-def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_y, x, y, theta):
+
+
+def _update_lidar(node, obstacles):
+    if not getattr(node, "use_lidar", False) or node.hitch_x is None:
+        node.lidar_readings = []
+        node.lidar_hits = []
+        return []
+
+    readings = node.lidar_sensor.scan((node.hitch_x, node.hitch_y), node.theta, obstacles)
+    node.lidar_readings = readings
+    if readings:
+        min_read = min(readings)
+        max_range = node.lidar_sensor.config.max_range
+        node.min_lidar_distance = min_read * max_range if node.lidar_sensor.config.normalize else min_read
+    else:
+        node.min_lidar_distance = None
+    node.lidar_hits = node.lidar_sensor.endpoints((node.hitch_x, node.hitch_y), node.theta, readings)
+    return readings
+
+
+def get_observation(node):
+    base_obs = [float(node.x or 0.0), float(node.y or 0.0), float(node.theta or 0.0), float(node.goal_x or 0.0), float(node.goal_y or 0.0)]
+    if getattr(node, "use_lidar", False):
+        return base_obs + list(getattr(node, "lidar_readings", []))
+    return base_obs
+
+def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_y, x, y, theta, min_lidar_distance=None):
     """Calcula a recompensa com base na ação e estado."""
     # Inicia recompensa em 0
     reward = 0
@@ -77,6 +104,15 @@ def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_
     # Se o robô atingiu o objetivo (dentro de uma distância de um passo)
     if new_distance < SPEED:
         reward += 100
+
+    if min_lidar_distance is not None:
+        if min_lidar_distance < LIDAR_IMMINENT_DISTANCE:
+            reward -= 60
+        elif min_lidar_distance < LIDAR_SAFE_DISTANCE:
+            reward -= (LIDAR_SAFE_DISTANCE - min_lidar_distance) * 0.8
+        else:
+            reward += 0.5
+
     return reward
 
 def has_reached_goal(x, y, theta, goal_x, goal_y):
@@ -186,6 +222,7 @@ def move_robot_q_learning(node, obstacles):
     if has_reached_goal(node.x, node.y, node.theta, node.goal_x, node.goal_y):
         return
 
+    _update_lidar(node, obstacles)
     # Estado atual
     current_state = get_state(node.x, node.y, node.theta)
     # Escolhe ação via política epsilon-greedy
@@ -233,7 +270,9 @@ def move_robot_q_learning(node, obstacles):
 
     # Calcula recompensa
     reward = get_reward(next_x, next_y, collided, action, trailer_collided,
-                        node.goal_x, node.goal_y, node.x, node.y, node.theta)
+                        node.goal_x, node.goal_y, node.x, node.y, node.theta,
+                        getattr(node, "min_lidar_distance", None))
+
 
     # Se o robô não colidiu, atualiza o estado
     if not collided:
@@ -402,10 +441,13 @@ def move_robot_q_learning_model(node, obstacles):
     trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
 
     # Calcula recompensa compatível com o código original
+    _update_lidar(node, obstacles)
     reward = get_reward(
         rcx, rcy, collided, action, trailer_collided,
-        node.goal_x, node.goal_y, node.x, node.y, node.theta
+        node.goal_x, node.goal_y, node.x, node.y, node.theta,
+        getattr(node, "min_lidar_distance", None)
     )
+
 
     # Só atualiza estados se não houve colisão
     if not collided and not trailer_collided:
@@ -464,3 +506,6 @@ def move_robot_and_trailer(node, obstacles):
         move_robot_q_learning_model(node, obstacles)
     elif node.planning_mode == "straight_line":
         move_robot_straight_line(node)
+
+
+    _update_lidar(node, obstacles)

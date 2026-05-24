@@ -42,3 +42,14 @@ DGAMMA = 0.10    # Incremento por ação turn_left/right (rad por ciclo)
 V_FWD = SPEED / DT   # Velocidade para frente padrão quando a ação é move_forward
 
 ROLLOUT_STEPS = 8  # Horizonte de predição de colisão (nº de passos simulados à frente)
+
+# Parâmetros do LIDAR (integração opcional)
+USE_LIDAR = False
+LIDAR_NUM_BEAMS = 72
+LIDAR_FOV_DEGREES = 360.0
+LIDAR_MAX_RANGE = 180.0
+LIDAR_NOISE_STD = 0.0
+LIDAR_NORMALIZE = True
+LIDAR_RENDER = False
+LIDAR_SAFE_DISTANCE = 35.0
+LIDAR_IMMINENT_DISTANCE = 15.0

@@ -7,7 +7,9 @@ import random
 import numpy as np
 from .constants import *
 from .simulation_logic import move_robot_and_trailer, get_state, has_reached_goal
+from .observation import get_observation
 from .rendering import draw_scene
+from .lidar import Lidar2D, LidarConfig
 from .event_handling import handle_events
 import math
 
@@ -93,6 +95,19 @@ class RobotSim(Node):
         # Ângulo de direção (esterçamento) do trator
         self.gamma_F = 0.0
 
+      # Configuração de percepção (modo legado preservado por USE_LIDAR=False)
+        self.use_lidar = USE_LIDAR
+        self.lidar_render = LIDAR_RENDER
+        self.lidar_sensor = Lidar2D(LidarConfig(
+            num_beams=LIDAR_NUM_BEAMS,
+            fov_degrees=LIDAR_FOV_DEGREES,
+            max_range=LIDAR_MAX_RANGE,
+            noise_std=LIDAR_NOISE_STD,
+            normalize=LIDAR_NORMALIZE,
+        ))
+        self.lidar_readings = []
+        self.lidar_hits = []
+        
         # Chama reset() depois de todas as inicializações
         self.reset()
 
@@ -241,6 +256,9 @@ class RobotSim(Node):
 
         # Move o robô e o trailer com base no modo de planejamento
         move_robot_and_trailer(self, self.obstacles)
+
+        # Atualiza observação e leituras de LIDAR para agente/depuração
+        self.current_observation = get_observation(self)
 
         # Durante o treinamento, verifica se o robô atingiu o objetivo
         if self.training and self.state == "moving":
