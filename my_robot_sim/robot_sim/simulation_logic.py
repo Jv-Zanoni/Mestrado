@@ -6,10 +6,11 @@ from .constants import (
     SPEED, ANGULAR_SPEED, GRID_WIDTH, GRID_HEIGHT, CELL_WIDTH, CELL_HEIGHT,
     NUM_ANGLES, ACTIONS, LEARNING_RATE, DISCOUNT_FACTOR, INITIAL_EPSILON,
     MIN_EPSILON, EPSILON_DECAY, ROBOT_WIDTH, ROBOT_LENGTH, HITCH_ARM_LENGTH,
-    TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS,
+    TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS, Lh1,
     LIDAR_SAFE_DISTANCE, LIDAR_IMMINENT_DISTANCE
 )
 from .model_kinematics import integrate_step, model_to_scene
+
 
 # --------------------------------------------------------------
 # Funções de discretização e escolha de ação (Q-Learning clássico)
@@ -40,8 +41,6 @@ def choose_action(q_table, state, episode):
     # Caso contrário, escolhe a melhor ação (maior valor Q) para o estado atual
     return int(np.argmax(q_table[state]))
 
-
-
 def _update_lidar(node, obstacles):
     if not getattr(node, "use_lidar", False) or node.hitch_x is None:
         node.lidar_readings = []
@@ -58,7 +57,6 @@ def _update_lidar(node, obstacles):
         node.min_lidar_distance = None
     node.lidar_hits = node.lidar_sensor.endpoints((node.hitch_x, node.hitch_y), node.theta, readings)
     return readings
-
 
 def get_observation(node):
     base_obs = [float(node.x or 0.0), float(node.y or 0.0), float(node.theta or 0.0), float(node.goal_x or 0.0), float(node.goal_y or 0.0)]
@@ -339,18 +337,22 @@ def predict_collision(node, first_action, obstacles):
         'gamma_F': node.gamma_F,
     }
 
+    # Evita singularidades geométricas e satura incrementos por passo
+    max_dgamma = 0.95 * DGAMMA
+
     def action_to_cmd(a):
-        # Sempre anda pra frente; a ação só ajusta o esterçamento
+        # Entradas do modelo: [zeta_F, v0].
+        # Aqui mantemos v0 constante e mapeamos a ação discreta para zeta_F.
         if a == 'turn_left':
-            return (V_FWD, +DGAMMA)
+            return (V_FWD, +max_dgamma)
         if a == 'turn_right':
-            return (V_FWD, -DGAMMA)
-        # move_forward (padrão): anda reto
+            return (V_FWD, -max_dgamma)
         return (V_FWD, 0.0)
 
-    a = first_action
     for k in range(ROLLOUT_STEPS):
-        v0, dgam = action_to_cmd(a if k == 0 else 'move_forward')
+        # Aplica a ação candidata apenas no 1º passo e depois "segue reto".
+        step_action = first_action if k == 0 else 'move_forward'
+        v0, dgam = action_to_cmd(step_action)
         state, (th1, x1, y1), (xh, yh) = integrate_step(state, v0, dgam)
         (rcx, rcy, rth), (tcx, tcy, tth) = model_to_scene(state, (th1, x1, y1))
 
@@ -370,13 +372,8 @@ def predict_collision(node, first_action, obstacles):
 
 def move_robot_q_learning_model(node, obstacles):
     """
-    Move o robô e o reboque usando Q-Learning + modelo cinemático.
-
-    Passos:
-    1) Escolhe ação via RL (epsilon-greedy).
-    2) Usa rollout cinemático para verificar se a ação é segura (shield).
-    3) Integra 1 passo no modelo.
-    4) Atualiza estados, trajetórias e tabela Q.
+    Usa Q-Learning "base" para planejar e executar o movimento (lógica original),
+    mas faz um pré-check de segurança com o modelo cinemático antes de executar.
     """
     # Só anda se estiver em movimento e com objetivo definido
     if node.state != "moving" or node.goal_x is None:
@@ -390,60 +387,66 @@ def move_robot_q_learning_model(node, obstacles):
     current_state = get_state(node.x, node.y, node.theta)
 
     # Escolha de ação via epsilon-greedy
-    action_idx = choose_action(node.q_table, current_state, node.episode)
-    action = ACTIONS[action_idx]
+    original_action_idx = choose_action(node.q_table, current_state, node.episode)
+    action = ACTIONS[original_action_idx]
 
     # Shield: verifica se a ação leva à colisão
+    chosen_action = action
     if predict_collision(node, action, obstacles):
-        alternatives = ['move_forward']
-        if action == 'turn_left':
-            alternatives.append('turn_right')
-        elif action == 'turn_right':
-            alternatives.append('turn_left')
-
+        # Ordem de fallback: mantém segurança e reduz oscilação
+        alternatives = ['move_forward', 'turn_left', 'turn_right']
+        if action in alternatives:
+            alternatives.remove(action)
         for a in alternatives:
             if not predict_collision(node, a, obstacles):
-                action = a
+                chosen_action = a
                 break
-        # Se todas derem colisão, segue com a original e o Q-Learning penaliza
+        else:
+            # Se todas colidem, mantém a original para o RL aprender penalização.
+            chosen_action = action
 
-    # Mapeia ação -> comandos do modelo
-    # Sempre anda pra frente; ação define quanto girar o volante
-    v0 = V_FWD
-    dgam = 0.0
-    if action == 'turn_left':
-        dgam = +DGAMMA
-    elif action == 'turn_right':
-        dgam = -DGAMMA
-    # move_forward => dgam = 0.0 (segue reto)
+    # ------------------------------------------------------------------
+    # Execução do passo: mantém a mesma base do Q-Learning original
+    # (para evitar drift/círculos do modo puramente cinemático).
+    # ------------------------------------------------------------------
+    next_theta = node.theta
+    if chosen_action == 'turn_left':
+        next_theta += ANGULAR_SPEED
+    elif chosen_action == 'turn_right':
+        next_theta -= ANGULAR_SPEED
 
-    # Integra um passo no modelo cinemático
-    new_state, (th1, x1, y1), (xh, yh) = integrate_step(
-        {
-            'x0': node.x0,
-            'y0': node.y0,
-            'theta0': node.theta0,
-            'beta1': node.beta1,
-            'gamma_F': node.gamma_F,
-        },
-        v0,
-        dgam,
-    )
+    next_hitch_x = node.hitch_x
+    next_hitch_y = node.hitch_y
+    if chosen_action == 'move_forward':
+        next_hitch_x += SPEED * math.cos(next_theta)
+        next_hitch_y += SPEED * math.sin(next_theta)
 
-    # Converte para as variáveis usadas no desenho (centros)
-    (rcx, rcy, rth), (tcx, tcy, tth) = model_to_scene(new_state, (th1, x1, y1))
+    next_x = next_hitch_x + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(next_theta)
+    next_y = next_hitch_y + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(next_theta)
 
-    # Retângulos de colisão para o novo passo
-    robot_rect = rotated_rect_aabb(rcx, rcy, rth, ROBOT_WIDTH, ROBOT_LENGTH)
-    trailer_rect = rotated_rect_aabb(tcx, tcy, tth, TRAILER_WIDTH, TRAILER_LENGTH)
-
+    robot_rect = pygame.Rect(next_x - ROBOT_WIDTH / 2, next_y - ROBOT_LENGTH / 2, ROBOT_WIDTH, ROBOT_LENGTH)
     collided = any(robot_rect.colliderect(ob) for ob in obstacles)
+
+    next_trailer_x = node.trailer_x
+    next_trailer_y = node.trailer_y
+    if not collided:
+        dx_trailer = next_hitch_x - node.trailer_x
+        dy_trailer = next_hitch_y - node.trailer_y
+        trailer_dist = math.hypot(dx_trailer, dy_trailer)
+        if trailer_dist > 1e-5:
+            next_trailer_theta = math.atan2(dy_trailer, dx_trailer)
+            next_trailer_x = next_hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(next_trailer_theta)
+            next_trailer_y = next_hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(next_trailer_theta)
+
+    trailer_rect = pygame.Rect(next_trailer_x - TRAILER_WIDTH / 2,
+                               next_trailer_y - TRAILER_LENGTH / 2,
+                               TRAILER_WIDTH, TRAILER_LENGTH)
     trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
 
     # Calcula recompensa compatível com o código original
     _update_lidar(node, obstacles)
     reward = get_reward(
-        rcx, rcy, collided, action, trailer_collided,
+        next_x, next_y, collided, chosen_action, trailer_collided,
         node.goal_x, node.goal_y, node.x, node.y, node.theta,
         getattr(node, "min_lidar_distance", None)
     )
@@ -451,34 +454,41 @@ def move_robot_q_learning_model(node, obstacles):
 
     # Só atualiza estados se não houve colisão
     if not collided and not trailer_collided:
-        # Atualiza estado do modelo
-        node.x0 = new_state['x0']
-        node.y0 = new_state['y0']
-        node.theta0 = new_state['theta0']
-        node.beta1 = new_state['beta1']
-        node.gamma_F = new_state['gamma_F']
+        node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
+        node.x, node.y = next_x, next_y
+        node.theta = next_theta
+        node.hitch_theta = node.theta
 
-        # Atualiza variáveis usadas pelo renderizador
-        node.hitch_x = xh
-        node.hitch_y = yh
-        node.x = rcx
-        node.y = rcy
-        node.theta = rth
-        node.trailer_x = tcx
-        node.trailer_y = tcy
-        node.trailer_theta = tth
+        dx_trailer = node.hitch_x - node.trailer_x
+        dy_trailer = node.hitch_y - node.trailer_y
+        trailer_dist = math.hypot(dx_trailer, dy_trailer)
+        if trailer_dist > 1e-5:
+            node.trailer_theta = math.atan2(dy_trailer, dx_trailer)
+            node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
+            node.trailer_y = node.hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(node.trailer_theta)
 
         # Salva trajetórias
         node.path.append((node.x, node.y))
         node.hitch_path.append((node.hitch_x, node.hitch_y))
         node.trailer_path.append((node.trailer_x, node.trailer_y))
 
+        # Sincroniza o estado do modelo cinemático com a pose realmente executada.
+        node.theta0 = node.theta
+        node.x0 = node.hitch_x + Lh1 * math.cos(node.theta0)
+        node.y0 = node.hitch_y + Lh1 * math.sin(node.theta0)
+        node.beta1 = node.theta - node.trailer_theta
+        # Evita acúmulo de esterçamento que induz órbitas no predictor.
+        node.gamma_F = 0.0
+
     # Atualiza a Q-table (regra do Q-Learning)
     next_state = get_state(node.x, node.y, node.theta)
-    current_q = node.q_table[current_state][action_idx]
+    # Importante: atualizar a ação realmente executada (após shield),
+    # e não necessariamente a ação originalmente amostrada.
+    executed_action_idx = ACTIONS.index(chosen_action)
+    current_q = node.q_table[current_state][executed_action_idx]
     next_max_q = np.max(node.q_table[next_state])
     new_q = current_q + LEARNING_RATE * (reward + DISCOUNT_FACTOR * next_max_q - current_q)
-    node.q_table[current_state][action_idx] = new_q
+    node.q_table[current_state][executed_action_idx] = new_q
 
 # --------------------------------------------------------------
 # Seleção do modo de movimento

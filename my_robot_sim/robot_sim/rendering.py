@@ -41,6 +41,7 @@ def draw_lidar(node):
         pygame.draw.line(node.screen, color, origin, end, 1)
         if hit:
             pygame.draw.circle(node.screen, (255, 0, 0), end, 2)
+            
 def draw_scene(node):
     """Desenha todos os elementos da simulação na tela."""
     # Preenche a tela inteira com branco
