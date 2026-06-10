@@ -45,6 +45,7 @@ def _update_lidar(node, obstacles):
     if not getattr(node, "use_lidar", False) or node.hitch_x is None:
         node.lidar_readings = []
         node.lidar_hits = []
+        node.min_lidar_distance = None
         return []
 
     readings = node.lidar_sensor.scan((node.hitch_x, node.hitch_y), node.theta, obstacles)
@@ -113,6 +114,14 @@ def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_
 
     return reward
 
+
+def add_distance_traveled(node, old_x, old_y, new_x, new_y):
+    """Acumula a distância realmente percorrida pelo centro do trator."""
+    if None in (old_x, old_y, new_x, new_y):
+        return
+    step_distance = math.hypot(new_x - old_x, new_y - old_y)
+    node.distance_traveled = getattr(node, "distance_traveled", 0.0) + step_distance
+
 def has_reached_goal(x, y, theta, goal_x, goal_y):
     """Verifica se o objetivo está na área (retângulo) do robô."""
     # Se ainda não há objetivo definido, retorna falso
@@ -163,7 +172,9 @@ def move_robot_straight_line(node):
 
     # Se está a menos de um passo de distância, "encaixa" no objetivo
     if distance < SPEED:
+        old_x, old_y = node.x, node.y
         node.x, node.y = node.goal_x, node.goal_y
+        add_distance_traveled(node, old_x, old_y, node.x, node.y)
         node.hitch_x = node.x - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
         node.hitch_y = node.y - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
         node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
@@ -189,11 +200,13 @@ def move_robot_straight_line(node):
         node.theta = desired_theta
 
     # Move o robô na direção do objetivo (engate + trator + trailer)
+    old_x, old_y = node.x, node.y
     move_distance = min(SPEED, distance)
     node.hitch_x += move_distance * math.cos(node.theta)
     node.hitch_y += move_distance * math.sin(node.theta)
     node.x = node.hitch_x + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
     node.y = node.hitch_y + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
+    add_distance_traveled(node, old_x, old_y, node.x, node.y)
 
     dx_trailer = node.hitch_x - node.trailer_x
     dy_trailer = node.hitch_y - node.trailer_y
@@ -274,8 +287,10 @@ def move_robot_q_learning(node, obstacles):
 
     # Se o robô não colidiu, atualiza o estado
     if not collided:
+        old_x, old_y = node.x, node.y
         node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
         node.x, node.y = next_x, next_y
+        add_distance_traveled(node, old_x, old_y, node.x, node.y)
         node.theta = next_theta
         node.hitch_theta = node.theta
         node.path.append((node.x, node.y))
@@ -454,8 +469,10 @@ def move_robot_q_learning_model(node, obstacles):
 
     # Só atualiza estados se não houve colisão
     if not collided and not trailer_collided:
+        old_x, old_y = node.x, node.y
         node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
         node.x, node.y = next_x, next_y
+        add_distance_traveled(node, old_x, old_y, node.x, node.y)
         node.theta = next_theta
         node.hitch_theta = node.theta
 
@@ -507,6 +524,7 @@ def move_robot_and_trailer(node, obstacles):
             move_robot_q_learning(node, obstacles)
         elif node.planning_mode == "straight_line":
             move_robot_straight_line(node)
+        _update_lidar(node, obstacles)
         return
 
     # Fora do modo treinamento, usa o modo selecionado no painel

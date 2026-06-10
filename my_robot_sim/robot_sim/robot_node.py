@@ -82,6 +82,8 @@ class RobotSim(Node):
         self.path = []
         self.trailer_path = []
         self.hitch_path = []
+        # Distância acumulada pelo centro do trator na trajetória atual (pixels)
+        self.distance_traveled = 0.0
 
         # -----------------------------
         # ESTADOS DO MODELO CINEMÁTICO
@@ -95,9 +97,10 @@ class RobotSim(Node):
         # Ângulo de direção (esterçamento) do trator
         self.gamma_F = 0.0
 
-      # Configuração de percepção (modo legado preservado por USE_LIDAR=False)
+        # Configuração de percepção e visualização do LIDAR
         self.use_lidar = USE_LIDAR
         self.lidar_render = LIDAR_RENDER
+        self.lidar_sweep_hz = LIDAR_SWEEP_HZ
         self.lidar_sensor = Lidar2D(LidarConfig(
             num_beams=LIDAR_NUM_BEAMS,
             fov_degrees=LIDAR_FOV_DEGREES,
@@ -107,6 +110,7 @@ class RobotSim(Node):
         ))
         self.lidar_readings = []
         self.lidar_hits = []
+        self.min_lidar_distance = None
         
         # Chama reset() depois de todas as inicializações
         self.reset()
@@ -132,6 +136,10 @@ class RobotSim(Node):
         self.path = []
         self.trailer_path = []
         self.hitch_path = []
+        self.distance_traveled = 0.0
+        self.lidar_readings = []
+        self.lidar_hits = []
+        self.min_lidar_distance = None
 
         # Reseta estados do modelo cinemático
         self.x0 = 0.0
@@ -236,6 +244,7 @@ class RobotSim(Node):
         self.path = [(self.x, self.y)]
         self.trailer_path = [(self.trailer_x, self.trailer_y)]
         self.hitch_path = [(self.hitch_x, self.hitch_y)]
+        self.distance_traveled = 0.0
 
         # Atualiza o estado do robô para se movendo
         self.state = "moving"

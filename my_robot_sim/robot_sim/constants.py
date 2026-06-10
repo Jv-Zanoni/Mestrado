@@ -44,12 +44,13 @@ V_FWD = SPEED / DT   # Velocidade para frente padrão quando a ação é move_fo
 ROLLOUT_STEPS = 8  # Horizonte de predição de colisão (nº de passos simulados à frente)
 
 # Parâmetros do LIDAR (integração opcional)
-USE_LIDAR = False
+USE_LIDAR = True
 LIDAR_NUM_BEAMS = 72
 LIDAR_FOV_DEGREES = 360.0
 LIDAR_MAX_RANGE = 180.0
 LIDAR_NOISE_STD = 0.0
 LIDAR_NORMALIZE = True
-LIDAR_RENDER = False
+LIDAR_RENDER = True
+LIDAR_SWEEP_HZ = 1.5
 LIDAR_SAFE_DISTANCE = 35.0
 LIDAR_IMMINENT_DISTANCE = 15.0

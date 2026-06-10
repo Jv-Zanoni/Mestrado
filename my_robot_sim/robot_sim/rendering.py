@@ -1,6 +1,10 @@
 import math
 import pygame
-from .constants import WIDTH, HEIGHT, CONTROL_WIDTH, ROBOT_WIDTH, ROBOT_LENGTH, TRAILER_WIDTH, TRAILER_LENGTH, HITCH_ARM_LENGTH
+from .constants import (
+    WIDTH, HEIGHT, CONTROL_WIDTH, ROBOT_WIDTH, ROBOT_LENGTH,
+    TRAILER_WIDTH, TRAILER_LENGTH, HITCH_ARM_LENGTH,
+    LIDAR_SAFE_DISTANCE, LIDAR_IMMINENT_DISTANCE
+)
 
 def draw_button(screen, font, text, rect, color=(200, 200, 200)):
     """Desenha um botão na interface gráfica."""
@@ -30,18 +34,86 @@ def draw_rotated_rect(screen, cx, cy, angle, w, h, color):
 
 
 def draw_lidar(node):
+    """Desenha o LIDAR como uma varredura giratória sobre os dados processados."""
     if not getattr(node, "use_lidar", False) or not getattr(node, "lidar_render", False):
         return
     if node.hitch_x is None:
         return
+
     origin = (int(node.hitch_x), int(node.hitch_y))
-    for (px, py), hit in getattr(node, "lidar_hits", []):
+    hits = getattr(node, "lidar_hits", [])
+    if not hits:
+        return
+
+    # Desenha parte dos feixes processados em cinza/laranja para indicar o mapa sensoriado
+    # sem poluir a tela. Todos os feixes continuam sendo calculados em _update_lidar().
+    sample_step = max(1, len(hits) // 24)
+    for idx, ((px, py), hit) in enumerate(hits):
+        if idx % sample_step != 0:
+            continue
         end = (int(px), int(py))
-        color = (255, 140, 0) if hit else (180, 180, 180)
+        color = (255, 170, 60) if hit else (190, 215, 215)
         pygame.draw.line(node.screen, color, origin, end, 1)
         if hit:
-            pygame.draw.circle(node.screen, (255, 0, 0), end, 2)
-            
+            pygame.draw.circle(node.screen, (255, 80, 0), end, 2)
+
+    # Simula a cabeça giratória do sensor: um feixe destacado percorre os raios
+    # usando o relógio do pygame, como um LIDAR 2D real em varredura contínua.
+    sweep_hz = max(0.1, float(getattr(node, "lidar_sweep_hz", 1.0)))
+    sweep_idx = int((pygame.time.get_ticks() / 1000.0) * sweep_hz * len(hits)) % len(hits)
+    (sweep_px, sweep_py), sweep_hit = hits[sweep_idx]
+    sweep_end = (int(sweep_px), int(sweep_py))
+    sweep_color = (0, 210, 0) if not sweep_hit else (255, 50, 0)
+
+    # Pequeno rastro para deixar claro visualmente que o sensor está rodando.
+    for trail in range(1, 5):
+        trail_idx = (sweep_idx - trail) % len(hits)
+        (trail_px, trail_py), _ = hits[trail_idx]
+        pygame.draw.line(
+            node.screen,
+            (90, max(80, 220 - trail * 35), 90),
+            origin,
+            (int(trail_px), int(trail_py)),
+            1
+        )
+
+    pygame.draw.line(node.screen, sweep_color, origin, sweep_end, 3)
+    pygame.draw.circle(node.screen, sweep_color, sweep_end, 4 if sweep_hit else 3)
+
+    # Corpo do sensor no ponto de engate.
+    pygame.draw.circle(node.screen, (0, 0, 0), origin, 7, 2)
+    pygame.draw.circle(node.screen, (0, 210, 0), origin, 3)
+
+
+def draw_lidar_status(node, top):
+    """Mostra no overlay o estado e o processamento do LIDAR."""
+    if not getattr(node, "use_lidar", False):
+        status = "LIDAR: desligado"
+        color = (80, 80, 80)
+    else:
+        readings = getattr(node, "lidar_readings", [])
+        min_distance = getattr(node, "min_lidar_distance", None)
+        if min_distance is None:
+            min_text = "sem leitura"
+            color = (80, 80, 80)
+        elif min_distance < LIDAR_IMMINENT_DISTANCE:
+            min_text = f"min: {min_distance:.1f} px (perigo)"
+            color = (190, 0, 0)
+        elif min_distance < LIDAR_SAFE_DISTANCE:
+            min_text = f"min: {min_distance:.1f} px (atenção)"
+            color = (200, 120, 0)
+        else:
+            min_text = f"min: {min_distance:.1f} px (livre)"
+            color = (0, 120, 0)
+        status = f"LIDAR: ativo | feixes: {len(readings)} | {min_text}"
+
+    lidar_text = node.font.render(status, True, color)
+    lidar_bg = pygame.Rect(10, top, lidar_text.get_width() + 16, lidar_text.get_height() + 12)
+    pygame.draw.rect(node.screen, (255, 255, 255), lidar_bg)
+    pygame.draw.rect(node.screen, color, lidar_bg, 1)
+    node.screen.blit(lidar_text, (lidar_bg.x + 8, lidar_bg.y + 6))
+
+
 def draw_scene(node):
     """Desenha todos os elementos da simulação na tela."""
     # Preenche a tela inteira com branco
@@ -116,6 +188,18 @@ def draw_scene(node):
     if node.goal_x is not None:
         # Desenha o ponto de destino como um pequeno círculo vermelho
         pygame.draw.circle(node.screen, (255, 0, 0), (int(node.goal_x), int(node.goal_y)), 5)
+
+    # Métrica: distância percorrida acumulada pelo centro do trator
+    distance_text = node.font.render(
+        f"Distância percorrida: {getattr(node, 'distance_traveled', 0.0):.1f} px",
+        True,
+        (0, 0, 0)
+    )
+    distance_bg = pygame.Rect(10, 10, distance_text.get_width() + 16, distance_text.get_height() + 12)
+    pygame.draw.rect(node.screen, (255, 255, 255), distance_bg)
+    pygame.draw.rect(node.screen, (0, 0, 0), distance_bg, 1)
+    node.screen.blit(distance_text, (distance_bg.x + 8, distance_bg.y + 6))
+    draw_lidar_status(node, distance_bg.bottom + 8)
 
     # Área lateral dos controles (painel)
     pygame.draw.rect(node.screen, (220, 220, 220), (WIDTH - CONTROL_WIDTH, 0, CONTROL_WIDTH, HEIGHT))

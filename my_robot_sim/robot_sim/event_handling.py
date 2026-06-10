@@ -86,6 +86,7 @@ def handle_events(node):
                     node.path.clear()
                     node.trailer_path.clear()
                     node.hitch_path.clear()
+                    node.distance_traveled = 0.0
 
                 # Botão "Treinar" — inicia processo de treinamento com Q-Learning
                 elif 320 <= my <= 360:
@@ -122,6 +123,7 @@ def handle_events(node):
                 node.path = [(node.x, node.y)]
                 node.trailer_path = [(node.trailer_x, node.trailer_y)]
                 node.hitch_path = [(node.hitch_x, node.hitch_y)]
+                node.distance_traveled = 0.0
 
                 # Inicializa também o estado do modelo cinemático a partir do ponto de engate
                 node.theta0 = node.theta
