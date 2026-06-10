@@ -82,7 +82,7 @@ class RobotSim(Node):
         self.path = []
         self.trailer_path = []
         self.hitch_path = []
-        # Distância acumulada pelo centro do trator na trajetória atual (pixels)
+        # Distância translacional acumulada pelo ponto de engate na trajetória atual (pixels)
         self.distance_traveled = 0.0
 
         # -----------------------------

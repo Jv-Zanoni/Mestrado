@@ -7,7 +7,13 @@ from .constants import (
     NUM_ANGLES, ACTIONS, LEARNING_RATE, DISCOUNT_FACTOR, INITIAL_EPSILON,
     MIN_EPSILON, EPSILON_DECAY, ROBOT_WIDTH, ROBOT_LENGTH, HITCH_ARM_LENGTH,
     TRAILER_WIDTH, TRAILER_LENGTH, V_FWD, DGAMMA, ROLLOUT_STEPS, Lh1,
-    LIDAR_SAFE_DISTANCE, LIDAR_IMMINENT_DISTANCE
+    LIDAR_SAFE_DISTANCE, LIDAR_IMMINENT_DISTANCE,
+    REWARD_COLLISION_PENALTY, REWARD_TRAILER_COLLISION_PENALTY,
+    REWARD_JACKKNIFE_PENALTY, REWARD_GOAL_REACHED, REWARD_STEP_PENALTY,
+    REWARD_TURN_PENALTY, REWARD_PROGRESS_SCALE, REWARD_DISTANCE_TRAVELED_SCALE,
+    REWARD_HEADING_ERROR_SCALE, REWARD_ARTICULATION_SCALE, MAX_SAFE_ARTICULATION,
+    MAX_ARTICULATION, LIDAR_IMMINENT_PENALTY, LIDAR_PROXIMITY_SCALE,
+    LIDAR_CLEARANCE_BONUS
 )
 from .model_kinematics import integrate_step, model_to_scene
 
@@ -65,58 +71,93 @@ def get_observation(node):
         return base_obs + list(getattr(node, "lidar_readings", []))
     return base_obs
 
-def get_reward(next_x, next_y, collided, action, trailer_collided, goal_x, goal_y, x, y, theta, min_lidar_distance=None):
-    """Calcula a recompensa com base na ação e estado."""
-    # Inicia recompensa em 0
-    reward = 0
-    # Se o trator colidir, punição forte
+def normalize_angle(angle):
+    """Normaliza um ângulo para o intervalo [-pi, pi]."""
+    return (angle + math.pi) % (2 * math.pi) - math.pi
+
+
+def articulation_angle(tractor_theta, trailer_theta):
+    """Retorna o ângulo absoluto entre trator e reboque."""
+    if tractor_theta is None or trailer_theta is None:
+        return 0.0
+    return abs(normalize_angle(tractor_theta - trailer_theta))
+
+
+def is_jackknife(tractor_theta, trailer_theta):
+    """Indica se a articulação excedeu o limite físico seguro."""
+    return articulation_angle(tractor_theta, trailer_theta) >= MAX_ARTICULATION
+
+
+def get_reward(
+    next_x, next_y, collided, action, trailer_collided, goal_x, goal_y, x, y, theta,
+    min_lidar_distance=None, trailer_theta=0.0, next_trailer_theta=0.0,
+    step_distance=0.0, jackknife=False, next_theta=None
+):
+    """Calcula recompensa priorizando segurança, avanço direto e suavidade."""
+    reward = 0.0
+
+    # Colisões e jackknife são eventos críticos/terminais para o aprendizado.
     if collided:
-        reward -= 200
-    # Se o trailer colidir, punição adicional
+        reward += REWARD_COLLISION_PENALTY
     if trailer_collided:
-        reward -= 50
-    # Penaliza ações de virar
+        reward += REWARD_TRAILER_COLLISION_PENALTY
+    evaluated_theta = theta if next_theta is None else next_theta
+    current_articulation = articulation_angle(theta, trailer_theta)
+    next_articulation = articulation_angle(evaluated_theta, next_trailer_theta)
+    if jackknife or next_articulation >= MAX_ARTICULATION:
+        reward += REWARD_JACKKNIFE_PENALTY
+
+    # Penaliza tempo, caminho longo e excesso de manobra para favorecer trajetórias diretas.
+    reward += REWARD_STEP_PENALTY
+    reward += REWARD_DISTANCE_TRAVELED_SCALE * max(0.0, step_distance)
     if action in ['turn_left', 'turn_right']:
-        reward -= 2
-    # Penaliza por cada passo (para incentivar trajetórias curtas)
-    reward -= 1
-    # Se não tiver objetivo definido, retorna a recompensa parcial
+        reward += REWARD_TURN_PENALTY
+
+    # Penaliza articulação crescente mesmo antes do limite de jackknife.
+    safe_ratio = min(next_articulation / MAX_SAFE_ARTICULATION, 2.0)
+    reward += REWARD_ARTICULATION_SCALE * (safe_ratio ** 2)
+    if next_articulation > current_articulation:
+        reward += REWARD_ARTICULATION_SCALE * (next_articulation - current_articulation) / MAX_SAFE_ARTICULATION
+
     if goal_x is None or goal_y is None:
         return reward
 
-    # Recompensa baseada na variação da distância em relação ao objetivo
-    # Calcula a posição da frente do robô (para considerar a "cabeça" do trator)
+    # Shaping por progresso ao objetivo: recompensa aproximar, pune afastar.
     front_x = x + (ROBOT_WIDTH / 2) * math.cos(theta)
     front_y = y + (ROBOT_WIDTH / 2) * math.sin(theta)
-    # Distância atual até o objetivo
     old_distance = math.hypot(goal_x - front_x, goal_y - front_y)
 
-    # Calcula posição futura da frente do robô
-    next_front_x = next_x + (ROBOT_WIDTH / 2) * math.cos(theta)
-    next_front_y = next_y + (ROBOT_WIDTH / 2) * math.sin(theta)
-    # Distância futura até o objetivo
+    next_front_x = next_x + (ROBOT_WIDTH / 2) * math.cos(evaluated_theta)
+    next_front_y = next_y + (ROBOT_WIDTH / 2) * math.sin(evaluated_theta)
     new_distance = math.hypot(goal_x - next_front_x, goal_y - next_front_y)
 
-    # Se aproximar do objetivo gera recompensa positiva; afastar gera punição
-    reward += (old_distance - new_distance) * 10.0
+    progress = old_distance - new_distance
+    reward += progress * REWARD_PROGRESS_SCALE
+    if progress < 0:
+        reward += progress * REWARD_PROGRESS_SCALE
 
-    # Se o robô atingiu o objetivo (dentro de uma distância de um passo)
+    # Penaliza apontar para longe do objetivo, reduzindo trajetórias curvas/desnecessárias.
+    desired_theta = math.atan2(goal_y - next_y, goal_x - next_x)
+    heading_error = abs(normalize_angle(desired_theta - evaluated_theta))
+    reward += REWARD_HEADING_ERROR_SCALE * (heading_error / math.pi)
+
     if new_distance < SPEED:
-        reward += 100
+        reward += REWARD_GOAL_REACHED
 
+    # LIDAR entra apenas como margem de segurança: perto demais é caro, longe é leve bônus.
     if min_lidar_distance is not None:
         if min_lidar_distance < LIDAR_IMMINENT_DISTANCE:
-            reward -= 60
+            reward += LIDAR_IMMINENT_PENALTY
         elif min_lidar_distance < LIDAR_SAFE_DISTANCE:
-            reward -= (LIDAR_SAFE_DISTANCE - min_lidar_distance) * 0.8
+            reward += LIDAR_PROXIMITY_SCALE * (LIDAR_SAFE_DISTANCE - min_lidar_distance)
         else:
-            reward += 0.5
+            reward += LIDAR_CLEARANCE_BONUS
 
     return reward
 
 
 def add_distance_traveled(node, old_x, old_y, new_x, new_y):
-    """Acumula a distância realmente percorrida pelo centro do trator."""
+    """Acumula a distância translacional percorrida pelo ponto de engate."""
     if None in (old_x, old_y, new_x, new_y):
         return
     step_distance = math.hypot(new_x - old_x, new_y - old_y)
@@ -172,11 +213,11 @@ def move_robot_straight_line(node):
 
     # Se está a menos de um passo de distância, "encaixa" no objetivo
     if distance < SPEED:
-        old_x, old_y = node.x, node.y
+        old_hitch_x, old_hitch_y = node.hitch_x, node.hitch_y
         node.x, node.y = node.goal_x, node.goal_y
-        add_distance_traveled(node, old_x, old_y, node.x, node.y)
         node.hitch_x = node.x - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
         node.hitch_y = node.y - (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
+        add_distance_traveled(node, old_hitch_x, old_hitch_y, node.hitch_x, node.hitch_y)
         node.trailer_x = node.hitch_x - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.cos(node.trailer_theta)
         node.trailer_y = node.hitch_y - (HITCH_ARM_LENGTH + TRAILER_WIDTH / 2) * math.sin(node.trailer_theta)
         node.path.append((node.x, node.y))
@@ -200,13 +241,13 @@ def move_robot_straight_line(node):
         node.theta = desired_theta
 
     # Move o robô na direção do objetivo (engate + trator + trailer)
-    old_x, old_y = node.x, node.y
+    old_hitch_x, old_hitch_y = node.hitch_x, node.hitch_y
     move_distance = min(SPEED, distance)
     node.hitch_x += move_distance * math.cos(node.theta)
     node.hitch_y += move_distance * math.sin(node.theta)
     node.x = node.hitch_x + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.cos(node.theta)
     node.y = node.hitch_y + (HITCH_ARM_LENGTH + ROBOT_WIDTH / 2) * math.sin(node.theta)
-    add_distance_traveled(node, old_x, old_y, node.x, node.y)
+    add_distance_traveled(node, old_hitch_x, old_hitch_y, node.hitch_x, node.hitch_y)
 
     dx_trailer = node.hitch_x - node.trailer_x
     dy_trailer = node.hitch_y - node.trailer_y
@@ -265,6 +306,7 @@ def move_robot_q_learning(node, obstacles):
     # Calcula posição futura do trailer
     next_trailer_x = node.trailer_x
     next_trailer_y = node.trailer_y
+    next_trailer_theta = node.trailer_theta
     if not collided:
         dx_trailer = next_hitch_x - node.trailer_x
         dy_trailer = next_hitch_y - node.trailer_y
@@ -278,19 +320,24 @@ def move_robot_q_learning(node, obstacles):
                                next_trailer_y - TRAILER_LENGTH / 2,
                                TRAILER_WIDTH, TRAILER_LENGTH)
     trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
+    jackknife = is_jackknife(next_theta, next_trailer_theta)
+    step_distance = math.hypot(next_hitch_x - node.hitch_x, next_hitch_y - node.hitch_y)
 
     # Calcula recompensa
-    reward = get_reward(next_x, next_y, collided, action, trailer_collided,
-                        node.goal_x, node.goal_y, node.x, node.y, node.theta,
-                        getattr(node, "min_lidar_distance", None))
+    reward = get_reward(
+        next_x, next_y, collided, action, trailer_collided,
+        node.goal_x, node.goal_y, node.x, node.y, node.theta,
+        getattr(node, "min_lidar_distance", None),
+        node.trailer_theta, next_trailer_theta, step_distance, jackknife, next_theta
+    )
 
 
-    # Se o robô não colidiu, atualiza o estado
-    if not collided:
-        old_x, old_y = node.x, node.y
+    # Se não houve colisão nem jackknife, atualiza o estado
+    if not collided and not trailer_collided and not jackknife:
+        old_hitch_x, old_hitch_y = node.hitch_x, node.hitch_y
         node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
         node.x, node.y = next_x, next_y
-        add_distance_traveled(node, old_x, old_y, node.x, node.y)
+        add_distance_traveled(node, old_hitch_x, old_hitch_y, node.hitch_x, node.hitch_y)
         node.theta = next_theta
         node.hitch_theta = node.theta
         node.path.append((node.x, node.y))
@@ -378,6 +425,8 @@ def predict_collision(node, first_action, obstacles):
             return True
         if any(tbox.colliderect(ob) for ob in obstacles):
             return True
+        if is_jackknife(rth, tth):
+            return True
 
     return False
 
@@ -444,6 +493,7 @@ def move_robot_q_learning_model(node, obstacles):
 
     next_trailer_x = node.trailer_x
     next_trailer_y = node.trailer_y
+    next_trailer_theta = node.trailer_theta
     if not collided:
         dx_trailer = next_hitch_x - node.trailer_x
         dy_trailer = next_hitch_y - node.trailer_y
@@ -457,22 +507,25 @@ def move_robot_q_learning_model(node, obstacles):
                                next_trailer_y - TRAILER_LENGTH / 2,
                                TRAILER_WIDTH, TRAILER_LENGTH)
     trailer_collided = any(trailer_rect.colliderect(ob) for ob in obstacles)
+    jackknife = is_jackknife(next_theta, next_trailer_theta)
+    step_distance = math.hypot(next_hitch_x - node.hitch_x, next_hitch_y - node.hitch_y)
 
     # Calcula recompensa compatível com o código original
     _update_lidar(node, obstacles)
     reward = get_reward(
         next_x, next_y, collided, chosen_action, trailer_collided,
         node.goal_x, node.goal_y, node.x, node.y, node.theta,
-        getattr(node, "min_lidar_distance", None)
+        getattr(node, "min_lidar_distance", None),
+        node.trailer_theta, next_trailer_theta, step_distance, jackknife, next_theta
     )
 
 
-    # Só atualiza estados se não houve colisão
-    if not collided and not trailer_collided:
-        old_x, old_y = node.x, node.y
+    # Só atualiza estados se não houve colisão nem jackknife
+    if not collided and not trailer_collided and not jackknife:
+        old_hitch_x, old_hitch_y = node.hitch_x, node.hitch_y
         node.hitch_x, node.hitch_y = next_hitch_x, next_hitch_y
         node.x, node.y = next_x, next_y
-        add_distance_traveled(node, old_x, old_y, node.x, node.y)
+        add_distance_traveled(node, old_hitch_x, old_hitch_y, node.hitch_x, node.hitch_y)
         node.theta = next_theta
         node.hitch_theta = node.theta
 

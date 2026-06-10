@@ -189,7 +189,7 @@ def draw_scene(node):
         # Desenha o ponto de destino como um pequeno círculo vermelho
         pygame.draw.circle(node.screen, (255, 0, 0), (int(node.goal_x), int(node.goal_y)), 5)
 
-    # Métrica: distância percorrida acumulada pelo centro do trator
+    # Métrica: distância percorrida acumulada pelo ponto de engate
     distance_text = node.font.render(
         f"Distância percorrida: {getattr(node, 'distance_traveled', 0.0):.1f} px",
         True,
