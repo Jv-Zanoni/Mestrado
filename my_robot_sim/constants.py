@@ -1,0 +1,55 @@
+import math
+
+# Dimensões gerais da janela de simulação
+WIDTH = 1000                                            # Largura total da janela (área de simulação + painel lateral)
+HEIGHT = 600                                            # Altura total da janela da simulação
+CONTROL_WIDTH = 200                                     # Largura reservada para o painel lateral com botões e controles
+
+# Dimensões físicas do trator e do reboque
+ROBOT_LENGTH = 40                                       # Comprimento do trator (em pixels)
+ROBOT_WIDTH = 40                                        # Largura do trator (em pixels)
+TRAILER_LENGTH = 40                                     # Comprimento do reboque (em pixels)
+TRAILER_WIDTH = 40                                      # Largura do reboque (em pixels)
+HITCH_ARM_LENGTH = 10                                   # Distância entre o ponto de engate (hitch) e o centro do trator/trailer
+
+# Parâmetros de movimento do robô
+SPEED = 2.0                                             # Velocidade linear do trator (pixels por atualização)
+ANGULAR_SPEED = 0.05                                    # Velocidade angular (radianos por atualização)
+
+# Parâmetros do Q-Learning (discretização em grid)
+GRID_WIDTH = 10                                         # Número de divisões do grid no eixo X para discretizar estados
+GRID_HEIGHT = 10                                        # Número de divisões do grid no eixo Y para discretizar estados
+CELL_WIDTH = (WIDTH - CONTROL_WIDTH) / GRID_WIDTH       # Largura de cada célula do grid (calculada automaticamente)
+CELL_HEIGHT = HEIGHT / GRID_HEIGHT                      # Altura de cada célula do grid
+NUM_ANGLES = 4                                          # Número de orientações discretas possíveis (theta) - 4 valores => 0°, 90°, 180°, 270°
+ACTIONS = ['move_forward', 'turn_left', 'turn_right']   # Lista das ações possíveis que o robô pode executar
+LEARNING_RATE = 0.1                                     # Taxa de aprendizado (alpha)
+DISCOUNT_FACTOR = 0.9                                   # Fator de desconto (gamma)
+INITIAL_EPSILON = 0.5                                   # Epsilon inicial (probabilidade inicial de explorar ações aleatórias)
+MIN_EPSILON = 0.05                                      # Menor epsilon permitido (mínimo de exploração)
+EPSILON_DECAY = 1500                                    # Taxa de decaimento do epsilon
+
+# -------------------------------------------------------------------
+# Parâmetros do modelo cinemático trator–reboque (Q-Learning Model)
+# -------------------------------------------------------------------
+L0 = 30.0        # Entre-eixos do trator (unidades compatíveis com a simulação)
+L1 = 30.0        # Entre-eixos do reboque
+Lh1 = 20.0       # Offset do engate medido a partir do eixo traseiro do trator
+
+DT = 0.03        # Passo de integração do modelo (deve casar com o timer da simulação)
+GAMMA_MAX = 0.6  # Limite de esterçamento (rad) ~ 34.4°
+DGAMMA = 0.10    # Incremento por ação turn_left/right (rad por ciclo)
+V_FWD = SPEED / DT   # Velocidade para frente padrão quando a ação é move_forward
+
+ROLLOUT_STEPS = 8  # Horizonte de predição de colisão (nº de passos simulados à frente)
+
+# Parâmetros do LIDAR (integração opcional)
+USE_LIDAR = False
+LIDAR_NUM_BEAMS = 72
+LIDAR_FOV_DEGREES = 360.0
+LIDAR_MAX_RANGE = 180.0
+LIDAR_NOISE_STD = 0.0
+LIDAR_NORMALIZE = True
+LIDAR_RENDER = False
+LIDAR_SAFE_DISTANCE = 35.0
+LIDAR_IMMINENT_DISTANCE = 15.0
